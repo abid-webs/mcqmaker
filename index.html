@@ -3022,6 +3022,10 @@
                         <span class="material-symbols-outlined">edit</span>
                         <span class="hide-sm">ইনলাইন</span>
                     </button>
+                    <button type="button" class="pv-icon-toggle active" id="pvClickSyncBtn" title="প্রিভিউতে ক্লিক করলে এডিটরের সেই নির্দিষ্ট জায়গায় নিয়ে যাবে ও হাইলাইট করবে">
+                        <span class="material-symbols-outlined">my_location</span>
+                        <span class="hide-sm">সিঙ্ক</span>
+                    </button>
                     <button type="button" class="pv-icon-toggle" id="pvSmartFit1Btn" title="১ পৃষ্ঠায় অটো-ফিট">১ পৃ.</button>
                     <button type="button" class="pv-icon-toggle" id="pvSmartFit2Btn" title="২ পৃষ্ঠায় অটো-ফিট">২ পৃ.</button>
                     <button type="button" class="pv-icon-toggle" id="pvFitBtn" title="স্ক্রিনে ফিট করুন">
@@ -8043,5 +8047,434 @@ button, input, select, textarea, optgroup, option,
   renderAll();
 })();
 </script>
+
+<!-- PDF Preview Click-to-Sync & Highlight Feature -->
+<style id="pv-click-sync-style">
+@media screen {
+  body.pv-sync-on .preview-stage .paper-sheet .mcq-item,
+  body.pv-sync-on .preview-stage .paper-sheet .mcq-stem-box,
+  body.pv-sync-on .preview-stage .paper-sheet .exam-header,
+  body.pv-sync-on .preview-stage .paper-sheet .sheet-footer,
+  body.pv-sync-on .preview-stage .paper-sheet .ans-header,
+  body.pv-sync-on .preview-stage .paper-sheet .ans-pill-item,
+  body.pv-sync-on .preview-stage .paper-sheet .ans-grid-table td,
+  body.pv-sync-on .preview-stage .paper-sheet .ans-list-table tbody tr,
+  body.pv-sync-on .preview-stage .paper-sheet .omr-header,
+  body.pv-sync-on .preview-stage .paper-sheet .omr-box,
+  body.pv-sync-on .preview-stage .paper-sheet .omr-answer-zone,
+  body.pv-sync-on .preview-stage .paper-sheet .omr-inst-note,
+  body.pv-sync-on .preview-stage .paper-sheet .mk-table {
+    cursor: pointer;
+    transition: box-shadow 0.16s ease, background-color 0.16s ease;
+  }
+
+  body.pv-sync-on .preview-stage .paper-sheet .mcq-item:hover,
+  body.pv-sync-on .preview-stage .paper-sheet .mcq-stem-box:hover,
+  body.pv-sync-on .preview-stage .paper-sheet .exam-header:hover,
+  body.pv-sync-on .preview-stage .paper-sheet .sheet-footer:hover,
+  body.pv-sync-on .preview-stage .paper-sheet .ans-pill-item:hover,
+  body.pv-sync-on .preview-stage .paper-sheet .ans-list-table tbody tr:hover,
+  body.pv-sync-on .preview-stage .paper-sheet .omr-header:hover,
+  body.pv-sync-on .preview-stage .paper-sheet .omr-box:hover,
+  body.pv-sync-on .preview-stage .paper-sheet .omr-answer-zone:hover {
+    box-shadow: 0 0 0 1.5px rgba(38, 163, 214, 0.52);
+    border-radius: 3px;
+  }
+
+  .pv-clicked-active {
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.92), 0 0 12px rgba(245, 158, 11, 0.35) !important;
+    background-color: rgba(245, 158, 11, 0.08) !important;
+    border-radius: 3px;
+  }
+
+  .pv-sync-highlight {
+    position: relative;
+    z-index: 6;
+    animation: pvSyncPulse 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  .pv-sync-highlight-field {
+    position: relative;
+    z-index: 7;
+    animation: pvSyncFieldPulse 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  @keyframes pvSyncPulse {
+    0% {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.45), 0 8px 28px rgba(245, 158, 11, 0.24);
+    }
+    25% {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-border), 0 8px 28px var(--accent-soft);
+    }
+    65% {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3), 0 4px 18px rgba(245, 158, 11, 0.16);
+    }
+    100% {
+      box-shadow: none;
+    }
+  }
+
+  @keyframes pvSyncFieldPulse {
+    0% {
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55) !important;
+      background-color: rgba(245, 158, 11, 0.14);
+    }
+    35% {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-border) !important;
+      background-color: var(--accent-soft);
+    }
+    70% {
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.32) !important;
+    }
+    100% {
+      box-shadow: none;
+    }
+  }
+}
+
+@media print {
+  .pv-clicked-active,
+  .pv-sync-highlight,
+  .pv-sync-highlight-field {
+    box-shadow: none !important;
+    animation: none !important;
+    background-color: transparent !important;
+  }
+}
+</style>
+
+<script id="pv-click-sync-script">
+(() => {
+  const BN_TO_EN = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+  const parseAnyInt = (txt) => {
+    const clean = String(txt || '').replace(/[০-৯]/g, d => BN_TO_EN[d] || d).replace(/[^\d]/g, '');
+    const n = parseInt(clean, 10);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+
+  let clickSyncEnabled = true;
+  let clearCardTimer = null;
+  let clearFieldTimer = null;
+  let clearPvTimer = null;
+
+  document.body.classList.add('pv-sync-on');
+
+  const syncBtn = document.getElementById('pvClickSyncBtn');
+  if (syncBtn) {
+    syncBtn.addEventListener('click', () => {
+      clickSyncEnabled = !clickSyncEnabled;
+      syncBtn.classList.toggle('active', clickSyncEnabled);
+      document.body.classList.toggle('pv-sync-on', clickSyncEnabled);
+      if (typeof toast === 'function') {
+        toast(clickSyncEnabled
+          ? 'প্রিভিউ ক্লিক-সিঙ্ক চালু — ক্লিক করলে এডিটরে হাইলাইট হবে'
+          : 'প্রিভিউ ক্লিক-সিঙ্ক বন্ধ করা হয়েছে');
+      }
+    });
+  }
+
+  function switchSidebarTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+  }
+
+  function switchMobileToEditorIfNeeded(isEditableClick) {
+    if (window.innerWidth > 960) return;
+    // If user explicitly clicked an editable inline text on mobile, let them type without yanking the screen away
+    if (isEditableClick && typeof pvState !== 'undefined' && pvState.inlineEdit) return;
+    document.body.dataset.mobileView = 'editor';
+    document.querySelectorAll('.mobile-switch button').forEach(b => {
+      b.classList.toggle('active', b.dataset.mview === 'editor');
+    });
+  }
+
+  function pulsePreviewEl(el) {
+    if (!el) return;
+    document.querySelectorAll('.pv-clicked-active').forEach(x => x.classList.remove('pv-clicked-active'));
+    el.classList.add('pv-clicked-active');
+    clearTimeout(clearPvTimer);
+    clearPvTimer = setTimeout(() => el.classList.remove('pv-clicked-active'), 1800);
+  }
+
+  function scrollAndHighlight(containerEl, fieldEl, keepInlineFocus) {
+    if (!containerEl && !fieldEl) return;
+    const scrollTarget = fieldEl || containerEl;
+
+    document.querySelectorAll('.pv-sync-highlight').forEach(x => x.classList.remove('pv-sync-highlight'));
+    document.querySelectorAll('.pv-sync-highlight-field').forEach(x => x.classList.remove('pv-sync-highlight-field'));
+
+    // Force reflow so repeated clicks on the same item replay the animation
+    if (containerEl) {
+      void containerEl.offsetWidth;
+      containerEl.classList.add('pv-sync-highlight');
+      clearTimeout(clearCardTimer);
+      clearCardTimer = setTimeout(() => containerEl.classList.remove('pv-sync-highlight'), 2700);
+    }
+
+    if (fieldEl && fieldEl !== containerEl) {
+      void fieldEl.offsetWidth;
+      fieldEl.classList.add('pv-sync-highlight-field');
+      clearTimeout(clearFieldTimer);
+      clearFieldTimer = setTimeout(() => fieldEl.classList.remove('pv-sync-highlight-field'), 2500);
+    }
+
+    // Wait one frame in case a tab just became visible
+    requestAnimationFrame(() => {
+      try {
+        scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      } catch (e) {
+        scrollTarget.scrollIntoView(true);
+      }
+      if (!keepInlineFocus && fieldEl && fieldEl.matches('input:not([type="checkbox"]), textarea, select')) {
+        setTimeout(() => {
+          try { fieldEl.focus({ preventScroll: true }); } catch (e) {}
+        }, 280);
+      }
+    });
+  }
+
+  function findQuestionCard(qid) {
+    if (!qid) return null;
+    let card = document.querySelector(`#questionEditorList .q-card[data-qid="${qid}"]`);
+    if (!card) {
+      const searchInput = document.getElementById('questionSearchInput');
+      if (searchInput && searchInput.value.trim()) {
+        searchInput.value = '';
+        if (typeof renderQuestionEditor === 'function') renderQuestionEditor();
+        card = document.querySelector(`#questionEditorList .q-card[data-qid="${qid}"]`);
+      }
+    }
+    return card;
+  }
+
+  function jumpToQuestion(qid, subSelectorOrElFinder, previewHighlightEl, isEditableClick) {
+    switchMobileToEditorIfNeeded(isEditableClick);
+    switchSidebarTab('questions');
+    const card = findQuestionCard(qid);
+    if (!card) return;
+    let fieldEl = null;
+    if (typeof subSelectorOrElFinder === 'function') {
+      fieldEl = subSelectorOrElFinder(card);
+    } else if (typeof subSelectorOrElFinder === 'string') {
+      fieldEl = card.querySelector(subSelectorOrElFinder);
+    }
+    pulsePreviewEl(previewHighlightEl || null);
+    scrollAndHighlight(card, fieldEl, isEditableClick);
+  }
+
+  function jumpToTabElement(tabName, targetIdOrSelector, previewHighlightEl, isEditableClick) {
+    switchMobileToEditorIfNeeded(isEditableClick);
+    switchSidebarTab(tabName);
+    const el = document.querySelector(targetIdOrSelector);
+    if (!el) return;
+    const card = el.closest('.card') || el;
+    pulsePreviewEl(previewHighlightEl || null);
+    scrollAndHighlight(card, el !== card ? el : null, isEditableClick);
+  }
+
+  const HEADER_KEY_MAP = {
+    instName: '#instNameInput',
+    instAddr: '#instAddrInput',
+    examName: '#examNameInput',
+    lblSubject: '#lblSubjectInput',
+    subject: '#subjectInput',
+    lblClass: '#lblClassInput',
+    className: '#classInput',
+    lblTime: '#lblTimeInput',
+    time: '#timeInput',
+    lblMarks: '#lblMarksInput',
+    marks: '#marksInput',
+    lblNote: '#lblNoteInput',
+    note: '#noteInput',
+    lblSet: '#lblSetInput',
+    lblStudent: '#lblStudentInput',
+    lblRoll: '#lblRollInput',
+    footerText: '#footerTextInput'
+  };
+
+  function handlePreviewClick(e) {
+    if (!clickSyncEnabled) return;
+    const target = e.target;
+    if (!target || !target.closest) return;
+    // Ignore toolbar/sheet action buttons
+    if (target.closest('.sheet-meta-bar, .sheet-action-btns, button')) return;
+    const sheet = target.closest('.paper-sheet');
+    if (!sheet) return;
+
+    const inlineEl = target.closest('[data-inline-role]');
+    const isEditableClick = Boolean(target.closest('[contenteditable="true"]'));
+
+    // 1. Custom page override text (header/footer/note)
+    if (inlineEl && inlineEl.dataset.inlineRole === 'pageOvr') {
+      const pKey = inlineEl.dataset.inlinePkey;
+      pulsePreviewEl(inlineEl);
+      if (pKey && typeof openPageEditModal === 'function' && !isEditableClick) {
+        openPageEditModal(pKey);
+      }
+      return;
+    }
+
+    // 2. OMR Sheet
+    if (sheet.classList.contains('omr-sheet')) {
+      if (target.closest('.omr-header-logo')) {
+        return jumpToTabElement('header', '#logoPreviewWrap', target.closest('.omr-header-logo'), isEditableClick);
+      }
+      if (target.closest('.omr-header')) {
+        return jumpToTabElement('sets', '#omrTitleInput', target.closest('.omr-header'), isEditableClick);
+      }
+      if (target.closest('.omr-sample-strip')) {
+        return jumpToTabElement('sets', '#omrShowSampleToggle', target.closest('.omr-sample-strip'), isEditableClick);
+      }
+      if (target.closest('.omr-inst-note')) {
+        return jumpToTabElement('sets', '#omrFooterWarnInput', target.closest('.omr-inst-note'), isEditableClick);
+      }
+      if (target.closest('.omr-answer-zone')) {
+        return jumpToTabElement('sets', '#omrColsAdvSel', target.closest('.omr-answer-zone'), isEditableClick);
+      }
+      if (target.closest('.omr-box')) {
+        return jumpToTabElement('sets', '#omrSettingsCard', target.closest('.omr-box'), isEditableClick);
+      }
+      return jumpToTabElement('sets', '#omrSettingsCard', sheet, isEditableClick);
+    }
+
+    // 3. Master Key Sheet
+    if (target.closest('.mk-table, .mk-summary-grid')) {
+      return jumpToTabElement('sets', '#setCountSel', target.closest('.mk-table, .mk-summary-grid'), isEditableClick);
+    }
+
+    // 4. Answer Key Sheet
+    if (target.closest('.ans-header')) {
+      return jumpToTabElement('sets', '#ansKeyStyleSel', target.closest('.ans-header'), isEditableClick);
+    }
+    const ansPill = target.closest('.ans-pill-item');
+    const ansListRow = target.closest('.ans-list-table tbody tr');
+    const ansGridTd = target.closest('.ans-grid-table tbody td');
+    if (ansPill || ansListRow || ansGridTd) {
+      let qNum = null;
+      let pvEl = ansPill || ansListRow || ansGridTd;
+      if (ansPill) {
+        qNum = parseAnyInt(ansPill.textContent);
+      } else if (ansListRow) {
+        qNum = parseAnyInt(ansListRow.cells[0]?.textContent);
+      } else if (ansGridTd) {
+        const idx = ansGridTd.cellIndex;
+        const row = ansGridTd.parentElement;
+        const numCell = (idx % 2 === 0) ? ansGridTd : row?.cells[idx - 1];
+        qNum = parseAnyInt(numCell?.textContent);
+      }
+      if (qNum && typeof buildGeneratedSets === 'function') {
+        const sets = buildGeneratedSets();
+        const activeSet = sets[state.activeSetIdx] || sets[0];
+        const item = activeSet?.items?.[qNum - 1];
+        if (item?.id) {
+          return jumpToQuestion(item.id, '.q-correct-box', pvEl, false);
+        }
+      }
+      return jumpToTabElement('sets', '#ansKeyStyleSel', pvEl, false);
+    }
+
+    // 5. Question Stem Box (উদ্দীপক)
+    const stemBox = target.closest('.mcq-stem-box');
+    if (stemBox) {
+      const stemInline = stemBox.querySelector('[data-inline-qid]') || (stemBox.dataset.inlineQid ? stemBox : null);
+      let qid = stemInline?.dataset?.inlineQid || '';
+      if (!qid) {
+        let sib = stemBox.nextElementSibling;
+        while (sib && !sib.classList.contains('mcq-item')) sib = sib.nextElementSibling;
+        qid = sib?.dataset?.itemQid || '';
+      }
+      if (qid) {
+        return jumpToQuestion(qid, (card) => card.querySelector('textarea[data-field="stemText"]') || card.querySelector('.q-stim-editor'), stemBox, isEditableClick);
+      }
+    }
+
+    // 6. Question Item & sub-elements
+    const mcqItem = target.closest('.mcq-item');
+    if (mcqItem && mcqItem.dataset.itemQid) {
+      const qid = mcqItem.dataset.itemQid;
+      if (inlineEl) {
+        const role = inlineEl.dataset.inlineRole;
+        if (role === 'q') {
+          return jumpToQuestion(qid, 'textarea[data-field="text"]', inlineEl, isEditableClick);
+        }
+        if (role === 'correct') {
+          return jumpToQuestion(qid, (card) => card.querySelector('input[data-field="correct"]') || card.querySelector('.q-correct-box'), inlineEl, isEditableClick);
+        }
+        if (role === 'dist') {
+          const orig = inlineEl.dataset.inlineOrig ?? '';
+          return jumpToQuestion(qid, (card) => {
+            const inputs = [...card.querySelectorAll('input[data-field="dist"]')];
+            return inputs.find(inp => inp.value === orig) || inputs[0] || card.querySelector('.q-distractors');
+          }, inlineEl, isEditableClick);
+        }
+        if (role === 'stmt') {
+          const si = inlineEl.dataset.inlineSi;
+          return jumpToQuestion(qid, `input[data-field="stmt"][data-si="${si}"]`, inlineEl, isEditableClick);
+        }
+        if (role === 'multiPrompt') {
+          return jumpToQuestion(qid, 'input[data-field="multiPrompt"]', inlineEl, isEditableClick);
+        }
+      }
+      if (target.closest('.mcq-q-fig')) {
+        return jumpToQuestion(qid, '.q-fig-preview', target.closest('.mcq-q-fig'), false);
+      }
+      if (target.closest('.mcq-meta-badge')) {
+        return jumpToQuestion(qid, '.q-meta-strip', target.closest('.mcq-meta-badge'), false);
+      }
+      return jumpToQuestion(qid, 'textarea[data-field="text"]', mcqItem, isEditableClick);
+    }
+
+    // 7. Exam Header
+    const headerEl = target.closest('.exam-header');
+    if (headerEl) {
+      if (target.closest('.eh-logo')) {
+        return jumpToTabElement('header', '#logoPreviewWrap', target.closest('.eh-logo'), false);
+      }
+      if (inlineEl && inlineEl.dataset.inlineRole === 'header') {
+        const key = inlineEl.dataset.inlineKey;
+        const sel = HEADER_KEY_MAP[key];
+        if (sel) return jumpToTabElement('header', sel, inlineEl, isEditableClick);
+      }
+      if (target.closest('.eh-set-pill')) {
+        return jumpToTabElement('header', '#lblSetInput', target.closest('.eh-set-pill'), isEditableClick);
+      }
+      if (target.closest('.eh-note')) {
+        return jumpToTabElement('header', '#noteInput', target.closest('.eh-note'), isEditableClick);
+      }
+      if (target.closest('.eh-student-line')) {
+        return jumpToTabElement('header', '#lblStudentInput', target.closest('.eh-student-line'), isEditableClick);
+      }
+      if (target.closest('.eh-inst')) {
+        return jumpToTabElement('header', '#instNameInput', target.closest('.eh-inst'), isEditableClick);
+      }
+      if (target.closest('.eh-addr')) {
+        return jumpToTabElement('header', '#instAddrInput', target.closest('.eh-addr'), isEditableClick);
+      }
+      if (target.closest('.eh-exam-name')) {
+        return jumpToTabElement('header', '#examNameInput', target.closest('.eh-exam-name'), isEditableClick);
+      }
+      return jumpToTabElement('header', '#instNameInput', headerEl, isEditableClick);
+    }
+
+    // 8. Sheet Footer
+    const footerEl = target.closest('.sheet-footer');
+    if (footerEl) {
+      return jumpToTabElement('header', '#footerTextInput', footerEl, isEditableClick);
+    }
+  }
+
+  const pvContainer = document.getElementById('previewZoomInner');
+  if (pvContainer) {
+    pvContainer.addEventListener('click', handlePreviewClick);
+  }
+})();
+</script>
+
 </body>
 </html>
