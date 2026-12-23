@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="reanime">
+<html lang="bn" data-theme="anikoto">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>MCQ প্রশ্নপত্র মেকার | Re:ABID</title>
+    <title>MCQ প্রশ্নপত্র জেনারেটর v2 | Re:ABID</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
@@ -1821,6 +1821,176 @@
                 break-after: auto;
             }
         }
+
+        /* === V3 PRO INNOVATIVE FEATURES === */
+        .m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 2px; font-size: 0.88em; }
+        .m-frac > .m-num { border-bottom: 1.1px solid currentColor; padding: 0 3px 1px; }
+        .m-frac > .m-den { padding: 1px 3px 0; }
+        .m-sqrt { display: inline-flex; align-items: baseline; white-space: nowrap; }
+        .m-sqrt-rad { font-size: 1.08em; line-height: 1; margin-right: 1px; }
+        .m-sqrt-body { border-top: 1.1px solid currentColor; padding: 0 2px; line-height: 1.12; }
+        .mcq-stem-box { margin: 2mm 0 2mm; padding: 2mm 3mm; border-left: 2.5px solid #0f172a; background: #f8fafc; font-size: 0.92em; line-height: 1.4; border-radius: 2px; break-inside: avoid; }
+        .mcq-meta-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 7.2pt; font-weight: 700; padding: 0.5px 4px; border-radius: 3px; border: 0.6px solid #cbd5e1; color: #334155; background: #f8fafc; margin-left: 4px; vertical-align: middle; }
+        .inline-edit-active .mcq-q-text > span[contenteditable="true"],
+        .inline-edit-active .mcq-opt > span[contenteditable="true"] {
+            outline: 1.2px dashed rgba(37, 99, 235, 0.55);
+            border-radius: 2px;
+            cursor: text;
+            transition: background 0.12s;
+        }
+        .inline-edit-active .mcq-q-text > span[contenteditable="true"]:focus,
+        .inline-edit-active .mcq-opt > span[contenteditable="true"]:focus {
+            outline: 1.5px solid #2563eb;
+            background: rgba(37, 99, 235, 0.08);
+        }
+        /* OMR Bubble Sheet */
+        .omr-sheet { position: relative; color: #0f172a; }
+        .omr-corner { position: absolute; width: 6.5mm; height: 6.5mm; background: #000000; }
+        .omr-corner.tl { top: 4mm; left: 4mm; }
+        .omr-corner.tr { top: 4mm; right: 4mm; }
+        .omr-corner.bl { bottom: 4mm; left: 4mm; }
+        .omr-corner.br { bottom: 4mm; right: 4mm; }
+        .omr-header { text-align: center; border-bottom: 1.6px solid #0f172a; padding-bottom: 2.5mm; margin-bottom: 3mm; }
+        .omr-title { font-size: 13pt; font-weight: 800; color: #0f172a; }
+        .omr-sub { font-size: 8.5pt; color: #334155; margin-top: 1px; }
+        .omr-top-grid { display: grid; grid-template-columns: 1.25fr 1fr 0.75fr; gap: 3mm; margin-bottom: 3.5mm; }
+        .omr-box { border: 1.1px solid #0f172a; border-radius: 2px; padding: 2mm 2.5mm; }
+        .omr-box-title { font-size: 7.5pt; font-weight: 700; text-align: center; border-bottom: 0.8px solid #0f172a; margin-bottom: 2mm; padding-bottom: 1px; background: #f1f5f9; }
+        .omr-info-line { border-bottom: 0.8px dotted #475569; font-size: 8pt; padding: 2.2mm 0 1mm; display: flex; justify-content: space-between; }
+        .omr-digit-grid { display: flex; justify-content: center; gap: 1.6mm; }
+        .omr-digit-col { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .omr-digit-input { width: 4.6mm; height: 4.6mm; border: 0.9px solid #0f172a; margin-bottom: 1mm; }
+        .omr-bub { width: 4.1mm; height: 4.1mm; border-radius: 50%; border: 0.95px solid #0f172a; display: inline-flex; align-items: center; justify-content: center; font-size: 6.2pt; font-weight: 700; color: #334155; line-height: 1; }
+        .omr-bub-lg { width: 4.9mm; height: 4.9mm; font-size: 7pt; }
+        .omr-answer-zone { border: 1.2px solid #0f172a; padding: 2.5mm 3mm; }
+        .omr-cols-grid { display: grid; gap: 3mm; }
+        .omr-cols-grid.oc-2 { grid-template-columns: repeat(2, 1fr); }
+        .omr-cols-grid.oc-3 { grid-template-columns: repeat(3, 1fr); }
+        .omr-row { display: flex; align-items: center; gap: 2mm; padding: 0.7mm 1mm; border-bottom: 0.4px solid #e2e8f0; }
+        .omr-row:nth-child(5n) { border-bottom: 0.9px solid #94a3b8; }
+        .omr-qnum { width: 7.5mm; font-size: 7.8pt; font-weight: 700; text-align: right; color: #0f172a; flex-shrink: 0; }
+        .omr-bubs-row { display: flex; align-items: center; gap: 1.8mm; flex: 1; justify-content: flex-start; }
+        .omr-inst-note { margin-top: 2.5mm; font-size: 7.2pt; color: #334155; display: flex; justify-content: space-between; align-items: center; border-top: 0.7px dashed #94a3b8; padding-top: 1.5mm; }
+        /* Master Key Table */
+        .mk-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 2.5mm; }
+        .mk-table th, .mk-table td { border: 0.8px solid #0f172a; padding: 1.4mm 2mm; text-align: center; }
+        .mk-table th { background: #0f172a; color: #ffffff; font-weight: 700; }
+        .mk-table tr:nth-child(even) td { background: #f8fafc; }
+        .mk-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(36mm, 1fr)); gap: 2.5mm; margin-top: 3mm; }
+        .mk-stat-card { border: 0.9px solid #cbd5e1; border-radius: 3px; padding: 2mm 2.5mm; background: #f8fafc; font-size: 7.8pt; }
+        /* Smart Pre-Flight & Grader UI */
+        .pf-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-panel-2); font-size: 12px; }
+        .pf-item.warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.08); }
+        .pf-item.err { border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.08); }
+        .pf-item.ok { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+        .pf-bar-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
+        .pf-bar-track { flex: 1; height: 10px; background: var(--bg-input); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+        .pf-bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+        .q-meta-strip { display: grid; grid-template-columns: 1fr 0.7fr 0.75fr 0.55fr; gap: 5px; margin-top: 4px; padding-top: 5px; border-top: 1px dashed var(--border); }
+        .q-meta-strip input, .q-meta-strip select { height: 24px; padding: 2px 5px; font-size: 10.5px; }
+        .grader-canvas-wrap { border: 1px solid var(--border); border-radius: 8px; overflow: auto; background: #0f172a; display: flex; justify-content: center; max-height: 360px; }
+        .grader-canvas-wrap canvas { max-width: 100%; height: auto; cursor: crosshair; }
+        .import-tabs { display: flex; gap: 6px; margin-bottom: 6px; }
+        @media print {
+            .omr-corner, .mk-table th { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+
+        /* === V2 UPGRADE: PAGE SIZES, BOOK-FOLD LANDSCAPE, BADGE & UX POLISH === */
+        .v2-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            background: var(--accent);
+            color: var(--accent-ink);
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+        .paper-sheet.size-A5.orient-portrait { width: 148mm; min-height: 210mm; }
+        .paper-sheet.size-A5.orient-landscape { width: 210mm; min-height: 148mm; }
+        .paper-sheet.size-B5.orient-portrait { width: 176mm; min-height: 250mm; }
+        .paper-sheet.size-B5.orient-landscape { width: 250mm; min-height: 176mm; }
+        .paper-sheet.size-Executive.orient-portrait { width: 184.1mm; min-height: 266.7mm; }
+        .paper-sheet.size-Executive.orient-landscape { width: 266.7mm; min-height: 184.1mm; }
+        .paper-sheet.size-Tabloid.orient-portrait { width: 279.4mm; min-height: 431.8mm; }
+        .paper-sheet.size-Tabloid.orient-landscape { width: 431.8mm; min-height: 279.4mm; }
+        /* Book-Fold Landscape Spread (2 half-pages side-by-side on 1 landscape sheet) */
+        .bookfold-sheet {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            background: #ffffff;
+            color: #0f172a;
+            box-sizing: border-box;
+            overflow: hidden;
+            page-break-after: always;
+            break-after: page;
+        }
+        .bookfold-sheet::after {
+            content: '';
+            position: absolute;
+            top: 4mm;
+            bottom: 4mm;
+            left: 50%;
+            border-left: 0.8px dashed rgba(100, 116, 139, 0.55);
+            pointer-events: none;
+        }
+        .bookfold-sheet.size-A4 { width: 297mm; height: 210mm; }
+        .bookfold-sheet.size-A5 { width: 210mm; height: 148mm; }
+        .bookfold-sheet.size-B5 { width: 250mm; height: 176mm; }
+        .bookfold-sheet.size-Legal { width: 355.6mm; height: 215.9mm; }
+        .bookfold-sheet.size-Letter { width: 279.4mm; height: 215.9mm; }
+        .bookfold-sheet.size-Executive { width: 266.7mm; height: 184.1mm; }
+        .bookfold-sheet.size-Tabloid { width: 431.8mm; height: 279.4mm; }
+        .bookfold-half {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .bookfold-half > .paper-sheet {
+            width: 100% !important;
+            min-height: 100% !important;
+            height: 100% !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+        }
+        .bookfold-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 9pt;
+            border: 0.6px dashed #e2e8f0;
+            margin: 10mm;
+            border-radius: 3mm;
+        }
+        /* v2 Update Modal */
+        .v2-feat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+        @media (max-width: 560px) { .v2-feat-list { grid-template-columns: 1fr; } }
+        .v2-feat-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-panel-2);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .v2-feat-item strong { color: var(--accent); display: block; font-size: 12px; margin-bottom: 1px; }
+        .top-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+        .top-actions::-webkit-scrollbar { display: none; }
+        @media print {
+            .bookfold-sheet { box-shadow: none !important; margin: 0 !important; }
+            .bookfold-sheet:last-child { page-break-after: auto; break-after: auto; }
+            .bookfold-empty { border: none !important; color: transparent !important; }
+        }
     </style>
 </head>
 <body data-mobile-view="editor">
@@ -1830,8 +2000,8 @@
             <div class="brand-mark">Q</div>
             <div class="brand-text">
                 <div class="brand-title">
-                    MCQ প্রশ্নপত্র maker
-                    <span class="brand-badge">Re:ABID</span>
+                    MCQ প্রশ্নপত্র জেনারেটর
+                    <span class="brand-badge">Re:ABID</span><span class="v2-badge" title="সংস্করণ ২.০">v2</span>
                 </div>
                 <div class="brand-sub hide-sm"><a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:4px;" title="Facebook: fb.com/abidaljamee">ডেভেলপার <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:-2px;display:inline-block;" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg> আবিদ আল জামী</a></div>
             </div>
@@ -1859,6 +2029,12 @@
             </button>
             <button type="button" class="btn hide-sm" id="topMathBtn" title="গণিত টাইপিং টুলবার খুলুন">
                 ∑ গণিত
+            </button>
+            <button type="button" class="btn hide-sm" id="openSmartAuditBtn" title="প্রশ্নপত্র চেকার ও অ্যানালিটিক্স">
+                <span class="material-symbols-outlined">fact_check</span>চেকার
+            </button>
+            <button type="button" class="btn hide-sm" id="openOmrGraderBtn" title="ছবি থেকে OMR উত্তরপত্র স্ক্যান ও মূল্যায়ন (Beta)">
+                <span class="material-symbols-outlined">document_scanner</span>OMR চেকার
             </button>
             <button type="button" class="btn btn-primary" id="openDownloadModalBtn">
                 <span class="material-symbols-outlined">picture_as_pdf</span>
@@ -2063,7 +2239,56 @@
                             <button type="button" class="btn" data-print-action="all-a">সব সেট (শুধু উত্তরপত্র)</button>
                             <button type="button" class="btn" data-print-action="all-both">সব সেট (প্রশ্ন+উত্তর)</button>
                             <button type="button" class="btn" data-print-action="cur-both">বর্তমান সেট (প্রশ্ন+উত্তর)</button>
+                            <button type="button" class="btn" data-print-action="omr-sheet">OMR বাবল শিট</button>
+                            <button type="button" class="btn" data-print-action="master-key">মাস্টার কি (সব সেট)</button>
                         </div>
+                        <div class="grid-2" style="margin-top:6px;">
+                            <button type="button" class="btn btn-primary" id="exportQuizHtmlBtn">
+                                <span class="material-symbols-outlined">quiz</span>ইন্টারঅ্যাকটিভ কুইজ HTML
+                            </button>
+                            <button type="button" class="btn" id="setsOpenGraderBtn">
+                                <span class="material-symbols-outlined">document_scanner</span>OMR অটো-গ্রেডার
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">
+                            <span class="card-title-left"><span class="material-symbols-outlined">scoring</span>নম্বর, নেগেটিভ মার্কিং ও ট্যাগ</span>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="marksPerQInput">প্রতি প্রশ্নের মান</label>
+                                <input type="number" id="marksPerQInput" min="0.25" max="20" step="0.25" value="1">
+                            </div>
+                            <div class="field">
+                                <label for="negativeMarkInput">নেগেটিভ মার্কিং (ভুল উত্তরে)</label>
+                                <select id="negativeMarkInput">
+                                    <option value="0">নেই (0)</option>
+                                    <option value="0.25">-0.25 (চারটি ভুলে ১)</option>
+                                    <option value="0.33">-0.33</option>
+                                    <option value="0.5">-0.50 (দুটি ভুলে ১)</option>
+                                    <option value="1">-1.00</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="omrColsSel">OMR শিটের কলাম</label>
+                                <select id="omrColsSel">
+                                    <option value="2">২ কলাম</option>
+                                    <option value="3">৩ কলাম</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="quizMinutesInput">কুইজ সময় (মিনিট)</label>
+                                <input type="number" id="quizMinutesInput" min="1" max="300" value="30">
+                            </div>
+                        </div>
+                        <label class="toggle-row">
+                            <span>PDF-এ প্রশ্নের নম্বর / কঠিনতা ট্যাগ দেখান</span>
+                            <input type="checkbox" id="showQMetaBadgeToggle">
+                        </label>
                     </div>
                 </div>
 
@@ -2253,13 +2478,33 @@
                         <div class="card-title">
                             <span class="card-title-left"><span class="material-symbols-outlined">font_download</span>ফন্ট ও কাস্টম ফন্ট আপলোড</span>
                         </div>
-                        <div class="field">
-                            <label for="headerFontSel">শিরোনামের ফন্ট</label>
-                            <select id="headerFontSel"></select>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="headerFontSel">হেডার / শিরোনামের ফন্ট</label>
+                                <select id="headerFontSel"></select>
+                            </div>
+                            <div class="field">
+                                <label for="metaFontSel">মেটা বার ও দ্রষ্টব্যের ফন্ট</label>
+                                <select id="metaFontSel"></select>
+                            </div>
+                            <div class="field">
+                                <label for="qFontSel">প্রশ্নের লেখার ফন্ট</label>
+                                <select id="qFontSel"></select>
+                            </div>
+                            <div class="field">
+                                <label for="optFontSel">অপশনের লেখার ফন্ট</label>
+                                <select id="optFontSel"></select>
+                            </div>
                         </div>
-                        <div class="field">
-                            <label for="bodyFontSel">প্রশ্ন ও অপশনের ফন্ট</label>
-                            <select id="bodyFontSel"></select>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="footerFontSel">ফুটার ও পৃষ্ঠা নম্বরের ফন্ট</label>
+                                <select id="footerFontSel"></select>
+                            </div>
+                            <div class="field">
+                                <label for="bodyFontSel">ডিফল্ট বডি ফন্ট (সব অংশে)</label>
+                                <select id="bodyFontSel"></select>
+                            </div>
                         </div>
                         <div class="field">
                             <label>নিজস্ব কাস্টম ফন্ট যোগ করুন (.ttf, .otf, .woff, .woff2)</label>
@@ -2309,15 +2554,20 @@
                                 <label for="paperSizeSel">পেপার সাইজ</label>
                                 <select id="paperSizeSel">
                                     <option value="A4">A4 (210×297mm)</option>
+                                    <option value="A5">A5 (148×210mm)</option>
+                                    <option value="B5">B5 (176×250mm)</option>
                                     <option value="Legal">Legal (216×356mm)</option>
                                     <option value="Letter">Letter (216×279mm)</option>
+                                    <option value="Executive">Executive (184×267mm)</option>
+                                    <option value="Tabloid">Tabloid (279×432mm)</option>
                                 </select>
                             </div>
                             <div class="field">
-                                <label for="orientationSel">অরিয়েন্টেশন</label>
+                                <label for="orientationSel">পৃষ্ঠা মোড (Orientation)</label>
                                 <select id="orientationSel">
-                                    <option value="portrait">Portrait (লম্বা)</option>
+                                    <option value="portrait">Portrait (লম্বালম্বি)</option>
                                     <option value="landscape">Landscape (আড়াআড়ি)</option>
+                                    <option value="bookfold">Book-Fold Landscape (২ পৃষ্ঠা ভাঁজ)</option>
                                 </select>
                             </div>
                         </div>
@@ -2526,6 +2776,12 @@
                         <span class="material-symbols-outlined">auto_stories</span>
                         <span class="hide-sm">পাশাপাশি</span>
                     </button>
+                    <button type="button" class="pv-icon-toggle" id="pvInlineEditBtn" title="প্রিভিউ পেজে সরাসরি ক্লিক করে প্রশ্ন ও অপশন এডিট করুন">
+                        <span class="material-symbols-outlined">edit</span>
+                        <span class="hide-sm">ইনলাইন</span>
+                    </button>
+                    <button type="button" class="pv-icon-toggle" id="pvSmartFit1Btn" title="১ পৃষ্ঠায় অটো-ফিট">১ পৃ.</button>
+                    <button type="button" class="pv-icon-toggle" id="pvSmartFit2Btn" title="২ পৃষ্ঠায় অটো-ফিট">২ পৃ.</button>
                     <button type="button" class="pv-icon-toggle" id="pvFitBtn" title="স্ক্রিনে ফিট করুন">
                         <span class="material-symbols-outlined">fit_screen</span>
                         <span class="hide-sm">ফিট</span>
@@ -2537,6 +2793,8 @@
                         <button type="button" class="view-pill active" data-pview="question">প্রশ্নপত্র</button>
                         <button type="button" class="view-pill" data-pview="answer">উত্তরপত্র</button>
                         <button type="button" class="view-pill" data-pview="both">উভয়</button>
+                        <button type="button" class="view-pill" data-pview="omr">OMR</button>
+                        <button type="button" class="view-pill" data-pview="master">মাস্টার কি</button>
                     </div>
                 </div>
             </div>
@@ -2596,6 +2854,18 @@
                         <strong><span class="material-symbols-outlined">check_circle</span>বর্তমান সেট: শুধু উত্তরপত্র</strong>
                         <span>কেবল বর্তমানে নির্বাচিত সেটের উত্তরপত্র।</span>
                     </button>
+                    <button type="button" class="dl-option-card" data-print-action="omr-sheet">
+                        <strong><span class="material-symbols-outlined">radio_button_unchecked</span>OMR বাবল শিট (A4)</strong>
+                        <span>রোল, সেট কোড ও কর্নার মার্কসহ প্রিন্টযোগ্য OMR।</span>
+                    </button>
+                    <button type="button" class="dl-option-card" data-print-action="master-key">
+                        <strong><span class="material-symbols-outlined">grid_view</span>শিক্ষকের মাস্টার কি (সব সেট)</strong>
+                        <span>সব সেটের উত্তর এক টেবিলে তুলনামূলকভাবে PDF করুন।</span>
+                    </button>
+                    <button type="button" class="dl-option-card" id="dlModalQuizHtmlBtn">
+                        <strong><span class="material-symbols-outlined">smart_display</span>অনলাইন কুইজ HTML ডাউনলোড</strong>
+                        <span>টাইমার ও নেগেটিভ মার্কিংসহ স্বয়ংসম্পূর্ণ কুইজ ফাইল।</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -2609,11 +2879,18 @@
                 <button type="button" class="mini-icon-btn" id="closeBulkModalBtn"><span class="material-symbols-outlined">close</span></button>
             </div>
             <div class="modal-body">
-                <div style="font-size:12px; color:var(--text-secondary); line-height:1.5;">
-                    প্রতি লাইনে একটি প্রশ্ন দিন এই ফরম্যাটে (<code>|</code> দিয়ে আলাদা):<br>
-                    <code>প্রশ্ন | সঠিক উত্তর | ভুল ১ | ভুল ২ | ভুল ৩</code>
+                <div class="import-tabs">
+                    <button type="button" class="btn btn-sm" id="bulkUploadCsvBtn">
+                        <span class="material-symbols-outlined" style="font-size:14px;">upload_file</span>CSV / TSV / Excel ফাইল আপলোড
+                    </button>
+                    <input type="file" id="bulkCsvFileInput" accept=".csv,.tsv,.txt" hidden>
+                    <span id="bulkImportHint" style="font-size:11px;color:var(--text-muted);align-self:center;"><code>|</code>, <code>Tab</code> অথবা <code>CSV</code> সাপোর্টেড</span>
                 </div>
-                <textarea id="bulkTextarea" rows="10" placeholder="বাংলাদেশের রাজধানী কী? | ঢাকা | চট্টগ্রাম | রাজশাহী | খুলনা&#10;পানির রাসায়নিক সংকেত কোনটি? | H2O | CO2 | O2 | NaCl"></textarea>
+                <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.5;">
+                    ফরম্যাট (<code>|</code> বা Excel Tab/CSV):<br>
+                    <code>প্রশ্ন | সঠিক উত্তর | ভুল ১ | ভুল ২ | ভুল ৩ | [টপিক] | [easy/med/hard] | [গ্রুপ] | [নম্বর]</code>
+                </div>
+                <textarea id="bulkTextarea" rows="9" placeholder="বাংলাদেশের রাজধানী কী? | ঢাকা | চট্টগ্রাম | রাজশাহী | খুলনা | ভূগোল | easy&#10;পানির রাসায়নিক সংকেত কোনটি? | H2O | CO2 | O2 | NaCl | রসায়ন | med"></textarea>
             </div>
             <div class="modal-foot">
                 <button type="button" class="btn" id="bulkAppendBtn">বিদ্যমান প্রশ্নের সাথে যোগ</button>
@@ -2694,9 +2971,13 @@
                     টিপস: যেকোনো রেডি চিত্র বেছে নিয়ে <strong>"লেবেল"</strong> টুল সিলেক্ট করুন, উপরের বক্সে <code>A</code>, <code>B</code>, <code>C</code>, <code>90°</code> বা <code>5 cm</code> লিখে চিত্রের যেকোনো স্থানে ক্লিক করুন।
                 </div>
             </div>
-            <div class="modal-foot">
-                <button type="button" class="btn" id="geoCancelBtn">বাতিল</button>
-                <button type="button" class="btn btn-primary" id="geoSaveBtn">প্রশ্নে চিত্রটি যুক্ত করুন</button>
+            <div class="modal-foot" style="justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <span style="font-size:10.5px;color:var(--text-muted);">Vector SVG হিসেবে যুক্ত করলে PDF-এ সর্বোচ্চ শার্প দেখাবে।</span>
+                <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn" id="geoCancelBtn">বাতিল</button>
+                    <button type="button" class="btn" id="geoSaveSvgBtn">Vector SVG</button>
+                    <button type="button" class="btn btn-primary" id="geoSaveBtn">প্রশ্নে চিত্রটি যুক্ত করুন</button>
+                </div>
             </div>
         </div>
     </div>
@@ -2729,6 +3010,95 @@
     </div>
 
     <!-- Per-Page Custom Header / Footer / Note Modal -->
+
+    <!-- Smart Pre-Flight Checker & Analytics Modal -->
+    <div class="modal-backdrop" id="smartAuditModal">
+        <div class="modal-card" style="max-width:680px;">
+            <div class="modal-head">
+                <span>প্রশ্নপত্র প্রি-ফ্লাইট চেকার ও অ্যানালিটিক্স</span>
+                <button type="button" class="mini-icon-btn" id="closeSmartAuditBtn"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div class="modal-body" id="smartAuditBody" style="max-height:70vh;overflow:auto;"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn" id="auditReshuffleBtn">
+                    <span class="material-symbols-outlined">casino</span>অটো রিশাফল (স্ট্রিক ভাঙুন)
+                </button>
+                <button type="button" class="btn btn-primary" id="auditRefreshBtn">পুনরায় চেক করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client-Side Image OMR Auto-Grader Modal -->
+    <div class="modal-backdrop" id="omrGraderModal">
+        <div class="modal-card" style="max-width:860px;">
+            <div class="modal-head">
+                <span>OMR উত্তরপত্র অটো-গ্রেডার (Beta — ব্রাউজার ভিত্তিক)</span>
+                <button type="button" class="mini-icon-btn" id="closeOmrGraderBtn"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div class="modal-body" style="gap:10px;">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                    <input type="file" id="omrImageInput" accept="image/*" hidden>
+                    <button type="button" class="btn btn-primary btn-sm" id="omrUploadImgBtn">
+                        <span class="material-symbols-outlined" style="font-size:15px;">add_a_photo</span>OMR ছবি আপলোড
+                    </button>
+                    <select id="omrGradeSetSel" style="width:auto;height:30px;font-size:12px;"></select>
+                    <select id="omrGradeColsSel" style="width:auto;height:30px;font-size:12px;">
+                        <option value="2">২ কলাম গ্রিড</option>
+                        <option value="3">৩ কলাম গ্রিড</option>
+                    </select>
+                    <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:5px;color:var(--text-secondary);">
+                        ডার্কনেস:
+                        <input type="range" id="omrThreshInput" min="25" max="200" value="110" style="width:90px;">
+                        <strong id="omrThreshVal">110</strong>
+                    </label>
+                    <button type="button" class="btn btn-sm" id="omrResetCornersBtn">কর্নার রিসেট</button>
+                    <button type="button" class="btn btn-sm btn-primary" id="omrRunGradeBtn">মূল্যায়ন করুন</button>
+                </div>
+                <div id="omrCornerStatus" style="font-size:11.5px;color:var(--text-secondary);">
+                    ধাপ: (১) OMR বাবল শিটের ছবি আপলোড → (২) প্রশ্ন গ্রিডের ৪ কোণায় ক্লিক করুন: <strong>বাম-উপর, ডান-উপর, ডান-নিচ, বাম-নিচ</strong> → (৩) "মূল্যায়ন করুন"।
+                </div>
+                <div class="grader-canvas-wrap">
+                    <canvas id="omrGraderCanvas" width="760" height="360"></canvas>
+                </div>
+                <div id="omrGradeResultBox" style="font-size:12.5px;color:var(--text-secondary);"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn" id="omrExportGradeCsvBtn">ফলাফল CSV</button>
+                <button type="button" class="btn btn-primary" id="omrCloseFootBtn">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- One-Time v2 Update Announcement Modal -->
+    <div class="modal-backdrop" id="v2NoticeModal" role="dialog" aria-labelledby="v2NoticeTitle">
+        <div class="modal-card" style="max-width:560px;">
+            <div class="modal-head">
+                <span id="v2NoticeTitle" style="display:inline-flex;align-items:center;gap:6px;">
+                    নতুন আপডেট! MCQ প্রশ্নপত্র জেনারেটর <span class="v2-badge">v2</span>
+                </span>
+                <button type="button" class="mini-icon-btn" id="closeV2NoticeBtn" title="বন্ধ করুন"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div class="modal-body">
+                <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">
+                    স্বাগতম! <strong>Re:ABID v2</strong> সংস্করণে বেশ কিছু শক্তিশালী নতুন ফিচার ও স্থায়িত্বের উন্নয়ন যুক্ত করা হয়েছে:
+                </div>
+                <div class="v2-feat-list">
+                    <div class="v2-feat-item"><span>🎨</span><div><strong>Re:ABID (ন্যাভি সায়ান)</strong>নতুন ডিফল্ট থিম হিসেবে চালু করা হয়েছে।</div></div>
+                    <div class="v2-feat-item"><span>📖</span><div><strong>Book-Fold ও Landscape</strong>Portrait, Landscape এবং ২ পৃষ্ঠার বুক-ফোল্ড ল্যান্ডস্কেপ মোড।</div></div>
+                    <div class="v2-feat-item"><span>📐</span><div><strong>৭টি পেজ সাইজ</strong>A4, A5, B5, Legal, Letter, Executive ও Tabloid।</div></div>
+                    <div class="v2-feat-item"><span>🔤</span><div><strong>আলাদা আলাদা ফন্ট</strong>হেডার, মেটা, প্রশ্ন, অপশন ও ফুটারে ভিন্ন ফন্ট বাছাই।</div></div>
+                    <div class="v2-feat-item"><span>🧾</span><div><strong>OMR ও মাস্টার কি</strong>প্রিন্টযোগ্য OMR বাবল শিট, অটো-গ্রেডার ও সব সেটের মাস্টার কি।</div></div>
+                    <div class="v2-feat-item"><span>⚡</span><div><strong>চেকার ও কুইজ HTML</strong>প্রি-ফ্লাইট চেকার, অটো-ফিট, ইনলাইন এডিট ও অনলাইন কুইজ।</div></div>
+                </div>
+            </div>
+            <div class="modal-foot" style="justify-content:space-between;align-items:center;">
+                <span style="font-size:11px;color:var(--text-muted);">ডেভেলপার: আবিদ আল জামী • fb.com/abidaljamee</span>
+                <button type="button" class="btn btn-primary" id="v2NoticeAckBtn">শুরু করুন (বুঝেছি)</button>
+            </div>
+        </div>
+    </div>
+
     <div class="modal-backdrop" id="pageEditModal">
         <div class="modal-card" style="max-width:480px;">
             <div class="modal-head">
@@ -2789,8 +3159,8 @@
         const STORAGE_KEY = 'reabid_mcq_maker_v2';
 
         const UI_THEMES = [
-            { id: 'reanime', name: 'Re:ABID (নিয়ন)', color: '#84cc16', icon: 'bolt' },
             { id: 'anikoto', name: 'Re:ABID (ন্যাভি সায়ান)', color: '#26a3d6', icon: 'water_drop' },
+            { id: 'reanime', name: 'Re:ABID (নিয়ন)', color: '#84cc16', icon: 'bolt' },
             { id: 'light', name: 'ক্ল্যাসিক লাইট', color: '#1d4ed8', icon: 'dark_mode' },
             { id: 'dark', name: 'ডার্ক মোড', color: '#60a5fa', icon: 'light_mode' },
             { id: 'emerald', name: 'এমেরাল্ড ডার্ক', color: '#10b981', icon: 'eco' },
@@ -2970,6 +3340,37 @@
             return esc(str).replace(/\n/g, '<br>');
         }
 
+        function formatMathText(raw) {
+            let s = esc(raw || '');
+            s = s.replace(/\$([^$]{2,120})\$/g, '$1');
+            s = s.replace(/\[\[frac:([^|\]]+)\|([^\]]+)\]\]/g, '<span class="m-frac"><span class="m-num">$1</span><span class="m-den">$2</span></span>');
+            s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="m-frac"><span class="m-num">$1</span><span class="m-den">$2</span></span>');
+            s = s.replace(/\[\[sqrt:([^\]]+)\]\]/g, '<span class="m-sqrt"><span class="m-sqrt-rad">√</span><span class="m-sqrt-body">$1</span></span>');
+            s = s.replace(/\\sqrt\{([^{}]+)\}/g, '<span class="m-sqrt"><span class="m-sqrt-rad">√</span><span class="m-sqrt-body">$1</span></span>');
+            s = s.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>');
+            s = s.replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>');
+            return s.replace(/\n/g, '<br>');
+        }
+
+        function shuffleQuestionsWithGroups(baseQs, rng) {
+            const units = [];
+            const groupMap = new Map();
+            baseQs.forEach(q => {
+                const gid = (q.groupId || '').trim();
+                if (!gid) {
+                    units.push([q]);
+                } else {
+                    if (!groupMap.has(gid)) {
+                        const bucket = [];
+                        groupMap.set(gid, bucket);
+                        units.push(bucket);
+                    }
+                    groupMap.get(gid).push(q);
+                }
+            });
+            return seededShuffle(units, rng).flat();
+        }
+
         function makeSampleQuestions(count = 30) {
             const arr = [];
             for (let i = 0; i < count; i++) {
@@ -2986,7 +3387,7 @@
 
         function getDefaultState() {
             return {
-                theme: 'reanime',
+                theme: 'anikoto',
                 zoom: 0.80,
                 activeSetIdx: 0,
                 previewView: 'question',
@@ -3002,6 +3403,11 @@
                 ansKeyStyle: 'grid',
                 ansShowText: false,
                 ansShowSetCode: true,
+                marksPerQ: 1,
+                negativeMark: 0,
+                omrCols: 2,
+                quizMinutes: 30,
+                showQMetaBadge: false,
                 header: {
                     instName: 'রাজশাহী মডেল স্কুল অ্যান্ড কলেজ',
                     instAddr: 'রাজশাহী-৬০০০ | স্থাপিত: ১৯৮৫',
@@ -3049,6 +3455,10 @@
                 },
                 style: {
                     headerFont: 'Anek Bangla',
+                    metaFont: 'Anek Bangla',
+                    qFont: 'Tiro Bangla',
+                    optFont: 'Tiro Bangla',
+                    footerFont: 'Anek Bangla',
                     bodyFont: 'Tiro Bangla',
                     customFonts: [],
                     titleFontSize: 17,
@@ -3106,11 +3516,23 @@
                 if (!raw) return getDefaultState();
                 const parsed = JSON.parse(raw);
                 const def = getDefaultState();
+                const mergedStyle = { ...def.style, ...(parsed.style || {}) };
+                if (!parsed.style?.metaFont) mergedStyle.metaFont = mergedStyle.headerFont || def.style.metaFont;
+                if (!parsed.style?.qFont) mergedStyle.qFont = mergedStyle.bodyFont || def.style.qFont;
+                if (!parsed.style?.optFont) mergedStyle.optFont = mergedStyle.bodyFont || def.style.optFont;
+                if (!parsed.style?.footerFont) mergedStyle.footerFont = mergedStyle.headerFont || def.style.footerFont;
+                let chosenTheme = parsed.theme || def.theme;
+                try {
+                    if (!localStorage.getItem('reabid_mcq_v2_notice_seen') && chosenTheme === 'reanime') {
+                        chosenTheme = 'anikoto';
+                    }
+                } catch (e) {}
                 return {
                     ...def,
                     ...parsed,
+                    theme: chosenTheme,
                     header: { ...def.header, ...(parsed.header || {}) },
-                    style: { ...def.style, ...(parsed.style || {}) },
+                    style: mergedStyle,
                     questions: Array.isArray(parsed.questions) && parsed.questions.length ? parsed.questions : def.questions
                 };
             } catch (e) {
@@ -3210,13 +3632,14 @@
             const baseQs = state.questions.slice(0, state.totalQuestions);
             for (let s = 0; s < state.setCount; s++) {
                 const rng = mulberry32(state.shuffleSeed + s * 7919);
-                const orderedQs = state.shuffleQuestions && s >= 0 ? seededShuffle(baseQs, rng) : [...baseQs];
+                const orderedQs = state.shuffleQuestions && s >= 0 ? shuffleQuestionsWithGroups(baseQs, rng) : [...baseQs];
                 const items = orderedQs.map((q, qIdx) => {
                     const rawOpts = [{ text: q.correct, isCorrect: true }];
                     (q.distractors || []).forEach(d => rawOpts.push({ text: d, isCorrect: false }));
                     const opts = state.shuffleOptions ? seededShuffle(rawOpts, rng) : rawOpts;
                     const correctIndex = opts.findIndex(o => o.isCorrect);
                     return {
+                        id: q.id,
                         num: qIdx + 1,
                         text: q.text,
                         options: opts,
@@ -3227,7 +3650,12 @@
                         align: q.align || 'auto',
                         pageBreakBefore: Boolean(q.pageBreakBefore),
                         imageDataUrl: q.imageDataUrl || '',
-                        imageWidthMm: q.imageWidthMm || 52
+                        imageWidthMm: q.imageWidthMm || 52,
+                        groupId: q.groupId || '',
+                        stemText: q.stemText || '',
+                        topic: q.topic || '',
+                        difficulty: q.difficulty || '',
+                        marks: q.marks !== undefined && q.marks !== '' ? Number(q.marks) : (Number(state.marksPerQ) || 1)
                     };
                 });
                 sets.push({
@@ -3244,7 +3672,8 @@
            ========================================================= */
         function applyDynamicPageCSS() {
             const st = state.style;
-            const css = `@page { size: ${st.paperSize} ${st.orientation}; margin: 0; }`;
+            const printOrient = st.orientation === 'bookfold' ? 'landscape' : st.orientation;
+            const css = `@page { size: ${st.paperSize} ${printOrient}; margin: 0; }`;
             document.getElementById('dynamicPageStyle').textContent = css;
         }
 
@@ -3256,17 +3685,25 @@
         }
 
         function populateFontSelectors() {
-            const hSel = document.getElementById('headerFontSel');
-            const bSel = document.getElementById('bodyFontSel');
+            const fontMap = [
+                ['headerFontSel', 'headerFont'],
+                ['metaFontSel', 'metaFont'],
+                ['qFontSel', 'qFont'],
+                ['optFontSel', 'optFont'],
+                ['footerFontSel', 'footerFont'],
+                ['bodyFontSel', 'bodyFont']
+            ];
             const all = [
                 ...BUILTIN_FONTS,
                 ...(state.style.customFonts || []).map(f => ({ name: f.name, label: `${f.name} (কাস্টম)` }))
             ];
             const html = all.map(f => `<option value="${esc(f.name)}">${esc(f.label)}</option>`).join('');
-            hSel.innerHTML = html;
-            bSel.innerHTML = html;
-            hSel.value = state.style.headerFont;
-            bSel.value = state.style.bodyFont;
+            fontMap.forEach(([id, key]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.innerHTML = html;
+                el.value = state.style[key] || state.style.bodyFont || 'Tiro Bangla';
+            });
 
             const list = document.getElementById('customFontsList');
             list.innerHTML = (state.style.customFonts || []).map((f, idx) =>
@@ -3318,10 +3755,16 @@
         function getPaperDimsMm(paperSize, orientation) {
             const dims = {
                 A4: [210, 297],
+                A5: [148, 210],
+                B5: [176, 250],
                 Legal: [215.9, 355.6],
-                Letter: [215.9, 279.4]
+                Letter: [215.9, 279.4],
+                Executive: [184.1, 266.7],
+                Tabloid: [279.4, 431.8]
             }[paperSize] || [210, 297];
-            return orientation === 'landscape' ? { w: dims[1], h: dims[0] } : { w: dims[0], h: dims[1] };
+            if (orientation === 'landscape') return { w: dims[1], h: dims[0] };
+            if (orientation === 'bookfold') return { w: dims[1] / 2, h: dims[0] };
+            return { w: dims[0], h: dims[1] };
         }
 
         function paginateQuestions(items) {
@@ -3406,7 +3849,7 @@
                         ${h.logoPos === 'both' ? logoRight : ''}
                     </div>
                     ${hasMetaRow ? `
-                    <div class="eh-meta" style="font-size:${st.metaFontSize}pt;justify-content:${st.metaAlign || 'space-between'};${h.showMetaDivider === false ? 'border-top:none;' : `border-top-color:${bCol}55;`}">
+                    <div class="eh-meta" style="font-family:'${esc(st.metaFont || st.headerFont)}','Anek Bangla',sans-serif;font-size:${st.metaFontSize}pt;justify-content:${st.metaAlign || 'space-between'};${h.showMetaDivider === false ? 'border-top:none;' : `border-top-color:${bCol}55;`}">
                         ${h.showSubject !== false ? `<span>${esc(h.lblSubject || 'বিষয়:')} ${esc(h.subject || '—')}</span>` : ''}
                         ${h.showClass !== false && h.className ? `<span>${esc(h.lblClass || 'শ্রেণি:')} ${esc(h.className)}</span>` : ''}
                         ${h.showTime !== false ? `<span>${esc(h.lblTime || 'সময়:')} ${esc(h.time || '—')}</span>` : ''}
@@ -3418,7 +3861,7 @@
                         <span>${esc(h.lblStudent || 'শিক্ষার্থীর নাম:')} </span>
                         <span style="max-width:45mm;">${esc(h.lblRoll || 'রোল:')} </span>
                     </div>` : ''}
-                    ${h.showNote !== false && h.note ? `<div class="eh-note" style="font-size:${Math.max(7.5, st.metaFontSize - 0.5)}pt;text-align:${st.noteAlign || 'left'};border-left-color:${st.accentPrintColor};">${esc(h.lblNote || 'দ্রষ্টব্য:')} ${escBr(h.note)}</div>` : ''}
+                    ${h.showNote !== false && h.note ? `<div class="eh-note" style="font-family:'${esc(st.metaFont || st.bodyFont)}','Anek Bangla',sans-serif;font-size:${Math.max(7.5, st.metaFontSize - 0.5)}pt;text-align:${st.noteAlign || 'left'};border-left-color:${st.accentPrintColor};">${esc(h.lblNote || 'দ্রষ্টব্য:')} ${escBr(h.note)}</div>` : ''}
                 </div>
             `;
 
@@ -3432,19 +3875,30 @@
             const qSep = h.qNumSep || '।';
             const questionsHTML = pageItems.map(item => {
                 const effLayout = (item.optLayout && item.optLayout !== 'auto') ? item.optLayout : st.optLayout;
+                const diffMap = { easy: 'সহজ', med: 'মধ্যম', hard: 'কঠিন' };
+                const metaBits = [];
+                if (state.showQMetaBadge) {
+                    if (item.topic) metaBits.push(esc(item.topic));
+                    if (item.difficulty && diffMap[item.difficulty]) metaBits.push(diffMap[item.difficulty]);
+                    if (item.marks && item.marks !== 1) metaBits.push(toBnDigits(item.marks) + ' নম্বর');
+                }
+                const metaHTML = metaBits.length ? `<span class="mcq-meta-badge">${metaBits.join(' • ')}</span>` : '';
+                const stemHTML = item.stemText ? `<div class="mcq-stem-box" style="border-left-color:${st.accentPrintColor};">${formatMathText(item.stemText)}</div>` : '';
+                const editableAttr = (typeof pvState !== 'undefined' && pvState.inlineEdit) ? 'contenteditable="true" spellcheck="false"' : '';
                 return `
-                <div class="mcq-item${st.qDivider ? ' has-divider' : ''}" style="margin-bottom:${st.qGap}px;">
-                    <div class="mcq-q-text" style="font-size:${st.qFontSize}pt;line-height:${st.lineHeight};color:${st.qTextColor};font-weight:${st.qBold !== false ? 700 : 400};text-align:${(item.align && item.align !== 'auto') ? item.align : (st.qAlign || 'left')};justify-content:${((item.align && item.align !== 'auto') ? item.align : (st.qAlign || 'left')) === 'center' ? 'center' : (((item.align && item.align !== 'auto') ? item.align : (st.qAlign || 'left')) === 'right' ? 'flex-end' : 'flex-start')};">
+                ${stemHTML}
+                <div class="mcq-item${st.qDivider ? ' has-divider' : ''}" style="margin-bottom:${st.qGap}px;" data-item-qid="${esc(item.id || '')}">
+                    <div class="mcq-q-text" style="font-family:'${esc(st.qFont || st.bodyFont)}','Tiro Bangla','Anek Bangla',serif;font-size:${st.qFontSize}pt;line-height:${st.lineHeight};color:${st.qTextColor};font-weight:${st.qBold !== false ? 700 : 400};text-align:${(item.align && item.align !== 'auto') ? item.align : (st.qAlign || 'left')};justify-content:${((item.align && item.align !== 'auto') ? item.align : (st.qAlign || 'left')) === 'center' ? 'center' : (((item.align && item.align !== 'auto') ? item.align : (st.qAlign || 'left')) === 'right' ? 'flex-end' : 'flex-start')};">
                         <span class="mcq-q-num${st.qNumBadge === 'box' ? ' badge-box' : (st.qNumBadge === 'circle' ? ' badge-circle' : '')}" style="color:${st.qNumPrintColor || st.qTextColor};">${formatQNum(item.num)}${st.qNumBadge === 'plain' || !st.qNumBadge ? esc(qSep) : ''}</span>
-                        <span>${escBr(item.text || 'প্রশ্ন লিখুন...')}</span>
+                        <span ${editableAttr} data-inline-role="q" data-inline-qid="${esc(item.id || '')}">${formatMathText(item.text || 'প্রশ্ন লিখুন...')}</span>${metaHTML}
                     </div>
                     ${item.imageDataUrl ? `<div class="mcq-q-fig"><img src="${item.imageDataUrl}" style="width:${item.imageWidthMm || 52}mm;" alt="চিত্র"></div>` : ''}
-                    <div class="mcq-options layout-${effLayout}" style="font-size:${st.optFontSize}pt;line-height:${st.lineHeight};margin-top:${st.optTopGap ?? 4}px;gap:${st.optRowGap ?? 2}px 4mm;padding-left:${st.optIndent ?? 4.5}mm;color:${st.optPrintColor || '#1e293b'};font-weight:${st.optBold ? 600 : 400};text-align:${st.optAlign || 'left'};">
+                    <div class="mcq-options layout-${effLayout}" style="font-family:'${esc(st.optFont || st.bodyFont)}','Tiro Bangla','Anek Bangla',serif;font-size:${st.optFontSize}pt;line-height:${st.lineHeight};margin-top:${st.optTopGap ?? 4}px;gap:${st.optRowGap ?? 2}px 4mm;padding-left:${st.optIndent ?? 4.5}mm;color:${st.optPrintColor || '#1e293b'};font-weight:${st.optBold ? 600 : 400};text-align:${st.optAlign || 'left'};">
                         ${item.options.map((opt, oi) => `
                             <div class="mcq-opt${opt.isCorrect ? ' is-correct-opt' : ''}">
                                 ${isOmr ? '<span class="omr-circle"></span>' : ''}
                                 <span class="mcq-opt-lbl" style="color:${st.optLblPrintColor || st.qNumPrintColor || '#0f172a'};font-weight:${st.optLblBold !== false ? 700 : 400};">${esc(getOptionLabel(oi, state.optionStyle))}</span>
-                                <span>${escBr(opt.text || '—')}</span>
+                                <span ${editableAttr} data-inline-role="${opt.isCorrect ? 'correct' : 'dist'}" data-inline-qid="${esc(item.id || '')}" data-inline-orig="${esc(opt.text || '')}">${formatMathText(opt.text || '—')}</span>
                             </div>
                         `).join('')}
                     </div>
@@ -3477,7 +3931,7 @@
                             const shouldShow = fm === 'show' || fm === 'custom' || (h.showFooter !== false && (pageNum === 1 || h.repeatFooterOnNext !== false));
                             if (!shouldShow) return '';
                             const fText = fm === 'custom' ? (pOvr.customFtr || '') : (h.footerText || '');
-                            return `<div class="sheet-footer" style="font-size:${st.footerSize ?? 8.5}pt;justify-content:${st.footerAlign || 'space-between'};gap:4mm;${st.showFooterLine === false ? 'border-top:none;' : `border-top-color:${bCol}55;`}">
+                            return `<div class="sheet-footer" style="font-family:'${esc(st.footerFont || st.headerFont)}','Anek Bangla',sans-serif;font-size:${st.footerSize ?? 8.5}pt;justify-content:${st.footerAlign || 'space-between'};gap:4mm;${st.showFooterLine === false ? 'border-top:none;' : `border-top-color:${bCol}55;`}">
                                 <span>${escBr(fText)}</span>
                                 <span>${esc(setBadgeText)}${h.showPageNumInFooter !== false ? ` • পৃষ্ঠা ${formatQNum(pageNum)} / ${formatQNum(totalPages)}` : ''}</span>
                             </div>`;
@@ -3688,8 +4142,44 @@
                 pageEntries.push({ pKey, domId, lbl });
                 wrappedPages.push(wrapPreviewSheet(aHtml, lbl, setBadge, pKey, false, domId));
             }
+            if (state.previewView === 'omr') {
+                const oHtml = renderOmrSheetHTML();
+                const pKey = `s${activeSet.index}_omr`;
+                const domId = `pvSheet_${pKey}`;
+                window.__pvSheetCache[pKey] = oHtml;
+                pageEntries.push({ pKey, domId, lbl: 'OMR শিট' });
+                wrappedPages.push(wrapPreviewSheet(oHtml, 'OMR বাবল শিট', setBadge, pKey, false, domId));
+            }
+            if (state.previewView === 'master') {
+                const mHtml = renderMasterKeyHTML(sets);
+                const pKey = 'all_master';
+                const domId = `pvSheet_${pKey}`;
+                window.__pvSheetCache[pKey] = mHtml;
+                pageEntries.push({ pKey, domId, lbl: 'মাস্টার কি' });
+                wrappedPages.push(wrapPreviewSheet(mHtml, 'মাস্টার কি (সব সেট)', 'সব সেট', pKey, false, domId));
+            }
 
-            inner.innerHTML = wrappedPages.join('');
+            if (state.style.orientation === 'bookfold' && state.previewView !== 'omr' && state.previewView !== 'master') {
+                const rawList = [];
+                if (state.previewView === 'question' || state.previewView === 'both') {
+                    renderQuestionSheetPages(activeSet).forEach((pHtml, idx) => {
+                        if (!pvState.hiddenPages[getPageKey(activeSet.index, 'q', idx)]) rawList.push(pHtml);
+                    });
+                }
+                if (state.previewView === 'answer' || state.previewView === 'both') {
+                    if (!pvState.hiddenPages[getPageKey(activeSet.index, 'a', 0)]) rawList.push(renderAnswerSheetHTML(activeSet));
+                }
+                const spreads = [];
+                for (let i = 0; i < rawList.length; i += 2) {
+                    const left = rawList[i] || '';
+                    const right = rawList[i + 1] || '<div class="bookfold-empty">খালি পৃষ্ঠা</div>';
+                    const sp = `<div class="bookfold-sheet size-${state.style.paperSize}"><div class="bookfold-half">${left}</div><div class="bookfold-half">${right}</div></div>`;
+                    spreads.push(`<div class="preview-sheet-wrap" style="display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="font-size:11px;color:var(--text-secondary);font-weight:700;">বুক-ফোল্ড শিট ${formatQNum(Math.floor(i / 2) + 1)} (মাঝখানে ভাঁজ করুন)</div>${sp}</div>`);
+                }
+                inner.innerHTML = spreads.join('');
+            } else {
+                inner.innerHTML = wrappedPages.join('');
+            }
             inner.style.transform = 'none';
             const visibleCount = pageEntries.filter(p => !pvState.hiddenPages[p.pKey]).length;
             document.getElementById('pageCountBadge').textContent = `${formatQNum(visibleCount)}/${formatQNum(pageEntries.length)} পৃষ্ঠা`;
@@ -3841,7 +4331,19 @@
                                 <button type="button" class="mini-icon-btn del" data-act="del" title="মুছুন"><span class="material-symbols-outlined">delete</span></button>
                             </div>
                         </div>
-                        <textarea data-field="text" rows="2" placeholder="এখানে প্রশ্নটি লিখুন...">${esc(q.text)}</textarea>
+                        <textarea data-field="text" rows="2" placeholder="এখানে প্রশ্নটি লিখুন... (ভগ্নাংশ: [[frac:a|b]], রুট: [[sqrt:x]], পাওয়ার: x^{2})">${esc(q.text)}</textarea>
+                        <div class="q-meta-strip">
+                            <input type="text" data-field="topic" value="${esc(q.topic || '')}" placeholder="টপিক / অধ্যায়" title="টপিক বা অধ্যায়ের নাম">
+                            <input type="text" data-field="groupId" value="${esc(q.groupId || '')}" placeholder="গ্রুপ (G1)" title="একই গ্রুপ আইডি দিলে মিক্স করার সময় প্রশ্নগুলো একসাথে থাকবে">
+                            <select data-field="difficulty" title="কঠিনতার স্তর">
+                                <option value="" ${!q.difficulty ? 'selected' : ''}>স্তর: অটো</option>
+                                <option value="easy" ${q.difficulty === 'easy' ? 'selected' : ''}>সহজ</option>
+                                <option value="med" ${q.difficulty === 'med' ? 'selected' : ''}>মধ্যম</option>
+                                <option value="hard" ${q.difficulty === 'hard' ? 'selected' : ''}>কঠিন</option>
+                            </select>
+                            <input type="number" step="0.25" min="0.25" data-field="marks" value="${q.marks !== undefined && q.marks !== '' ? esc(q.marks) : ''}" placeholder="মান" title="প্রশ্নের নম্বর">
+                        </div>
+                        ${q.groupId ? `<input type="text" data-field="stemText" value="${esc(q.stemText || '')}" placeholder="উদ্দীপক লিখুন (ঐচ্ছিক — এই প্রশ্নের উপরে বক্স আকারে দেখাবে)" style="height:26px;font-size:11px;margin-top:3px;">` : ''}
                         ${q.imageDataUrl ? `
                         <div class="q-fig-preview">
                             <img src="${q.imageDataUrl}" alt="figure">
@@ -4069,7 +4571,17 @@
             const cur = sets[state.activeSetIdx] || sets[0];
             let html = '';
 
-            const filterQPages = s => renderQuestionSheetPages(s).filter((_, i) => !pvState.hiddenPages[getPageKey(s.index, 'q', i)]).join('');
+            const wrapIfBookFold = (arr) => {
+                if (state.style.orientation !== 'bookfold') return arr.join('');
+                const pairs = [];
+                for (let i = 0; i < arr.length; i += 2) {
+                    const left = arr[i] || '';
+                    const right = arr[i + 1] || '<div class="bookfold-empty">খালি পৃষ্ঠা</div>';
+                    pairs.push(`<div class="bookfold-sheet size-${state.style.paperSize}"><div class="bookfold-half">${left}</div><div class="bookfold-half">${right}</div></div>`);
+                }
+                return pairs.join('');
+            };
+            const filterQPages = s => wrapIfBookFold(renderQuestionSheetPages(s).filter((_, i) => !pvState.hiddenPages[getPageKey(s.index, 'q', i)]));
             const filterAPage = s => pvState.hiddenPages[getPageKey(s.index, 'a', 0)] ? '' : renderAnswerSheetHTML(s);
 
             if (mode === 'all-q') {
@@ -4082,6 +4594,10 @@
                 html = filterQPages(cur);
             } else if (mode === 'cur-a') {
                 html = filterAPage(cur);
+            } else if (mode === 'omr-sheet') {
+                html = renderOmrSheetHTML();
+            } else if (mode === 'master-key') {
+                html = renderMasterKeyHTML(sets);
             } else {
                 html = filterQPages(cur) + filterAPage(cur);
             }
@@ -4638,7 +5154,11 @@
                         id: uid(),
                         text: parts[0] || '',
                         correct: parts[1] || '',
-                        distractors: parts.slice(2).length ? parts.slice(2) : ['', '', '']
+                        distractors: parts.slice(2, parts.length >= 6 ? 5 : parts.length).length ? parts.slice(2, parts.length >= 6 ? 5 : parts.length) : ['', '', ''],
+                        topic: parts[5] || '',
+                        difficulty: ['easy','med','hard'].includes((parts[6] || '').toLowerCase()) ? parts[6].toLowerCase() : '',
+                        groupId: parts[7] || '',
+                        marks: parts[8] || ''
                     };
                 });
             };
@@ -5058,8 +5578,886 @@
         syncSidebarInputs();
         bindEvents();
         initMathAndGeoTools();
+
+        /* =========================================================
+           V3 PRO INNOVATIVE FEATURES ENGINE
+           ========================================================= */
+        function renderOmrSheetHTML() {
+            const h = state.header;
+            const st = state.style;
+            const cols = Number(state.omrCols) === 3 ? 3 : 2;
+            const totalQ = Math.min(state.totalQuestions, state.questions.length);
+            const optCount = Math.max(2, Math.min(6, Number(state.defaultOptions) || 4));
+            const setOpts = [];
+            for (let s = 0; s < state.setCount; s++) setOpts.push(getSetLabel(s));
+            const digits = [0,1,2,3,4,5,6,7,8,9];
+            const perCol = Math.ceil(totalQ / cols);
+            const colBlocks = [];
+            for (let c = 0; c < cols; c++) {
+                const start = c * perCol;
+                const end = Math.min(totalQ, start + perCol);
+                if (start >= end) continue;
+                let rows = '';
+                for (let i = start; i < end; i++) {
+                    const bubs = [];
+                    for (let oi = 0; oi < optCount; oi++) {
+                        bubs.push(`<span class="omr-bub omr-bub-lg">${esc(getOptionLabel(oi, state.optionStyle).replace(/[().,]/g, '').trim())}</span>`);
+                    }
+                    rows += `<div class="omr-row"><span class="omr-qnum">${formatQNum(i + 1)}.</span><div class="omr-bubs-row">${bubs.join('')}</div></div>`;
+                }
+                colBlocks.push(`<div>${rows}</div>`);
+            }
+            const rollCols = [0,1,2,3,4,5].map(() => `
+                <div class="omr-digit-col">
+                    <div class="omr-digit-input"></div>
+                    ${digits.map(d => `<span class="omr-bub">${toBnDigits(d)}</span>`).join('')}
+                </div>
+            `).join('');
+            const setBubs = setOpts.map(lbl => `
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+                    <span class="omr-bub omr-bub-lg">${esc(lbl)}</span>
+                    <span style="font-size:6.5pt;font-weight:700;">${esc(lbl)}</span>
+                </div>
+            `).join('');
+            return `
+                <div class="paper-sheet size-${st.paperSize} orient-${st.orientation} omr-sheet" style="background:#ffffff !important;padding:12mm 13mm;font-family:'${esc(st.headerFont)}','Anek Bangla',sans-serif;">
+                    <div class="omr-corner tl"></div><div class="omr-corner tr"></div>
+                    <div class="omr-corner bl"></div><div class="omr-corner br"></div>
+                    <div class="omr-header">
+                        <div class="omr-title">${esc(h.instName || 'OMR উত্তরপত্র (Answer Sheet)')}</div>
+                        <div class="omr-sub">${esc(h.examName || '')}${h.subject ? ' • বিষয়: ' + esc(h.subject) : ''}${h.className ? ' • শ্রেণি: ' + esc(h.className) : ''}</div>
+                    </div>
+                    <div class="omr-top-grid">
+                        <div class="omr-box">
+                            <div class="omr-box-title">শিক্ষার্থীর তথ্য</div>
+                            <div class="omr-info-line"><span>নাম:</span><span></span></div>
+                            <div class="omr-info-line"><span>রোল / আইডি:</span><span></span></div>
+                            <div class="omr-info-line"><span>শাখা / শ্রেণি:</span><span>${esc(h.className || '')}</span></div>
+                            <div class="omr-info-line"><span>তারিখ:</span><span></span></div>
+                            <div style="display:flex;justify-content:space-between;margin-top:7mm;font-size:7pt;border-top:0.7px solid #64748b;padding-top:1mm;">
+                                <span>শিক্ষার্থীর স্বাক্ষর</span><span>পরিদর্শকের স্বাক্ষর</span>
+                            </div>
+                        </div>
+                        <div class="omr-box">
+                            <div class="omr-box-title">রোল নম্বর (বৃত্ত ভরাট করুন)</div>
+                            <div class="omr-digit-grid">${rollCols}</div>
+                        </div>
+                        <div class="omr-box" style="display:flex;flex-direction:column;justify-content:space-between;">
+                            <div>
+                                <div class="omr-box-title">সেট কোড</div>
+                                <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2.5mm;margin-top:3mm;">${setBubs}</div>
+                            </div>
+                            <div style="border-top:0.8px solid #0f172a;padding-top:2mm;text-align:center;">
+                                <div style="font-size:7pt;font-weight:700;">প্রাপ্ত নম্বর</div>
+                                <div style="height:8mm;border:0.8px solid #94a3b8;margin-top:1mm;border-radius:2px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="omr-answer-zone">
+                        <div style="font-size:8pt;font-weight:700;margin-bottom:2mm;display:flex;justify-content:space-between;">
+                            <span>সঠিক উত্তরের বৃত্তটি কালো বা নীল বলপয়েন্ট কলম দিয়ে সম্পূর্ণ ভরাট করুন (●)</span>
+                            <span>মোট প্রশ্ন: ${formatQNum(totalQ)}${Number(state.negativeMark) > 0 ? ' • নেগেটিভ: -' + state.negativeMark : ''}</span>
+                        </div>
+                        <div class="omr-cols-grid oc-${cols}">${colBlocks.join('')}</div>
+                    </div>
+                    <div class="omr-inst-note">
+                        <span>সতর্কতা: OMR শিট ভাঁজ করবেন না এবং প্রতিটি প্রশ্নে একটির বেশি বৃত্ত ভরাট করবেন না।</span>
+                        <span>ডেভেলপার: আবিদ আল জামী</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMasterKeyHTML(sets) {
+            const h = state.header;
+            const st = state.style;
+            const maxLen = sets[0]?.items.length || 0;
+            const totalMarks = (sets[0]?.items || []).reduce((acc, it) => acc + (Number(it.marks) || 1), 0);
+            const rows = [];
+            for (let i = 0; i < maxLen; i++) {
+                rows.push(`<tr>
+                    <td style="font-weight:700;">${formatQNum(i + 1)}</td>
+                    ${sets.map(s => `<td style="font-weight:700;color:${st.accentPrintColor};">${esc(s.items[i]?.correctLabel || '—')}</td>`).join('')}
+                    <td style="text-align:left;font-size:7.6pt;">${esc((sets[0]?.items[i]?.correctText || '').slice(0, 42))}</td>
+                </tr>`);
+            }
+            const setStats = sets.map(s => {
+                const counts = {};
+                s.items.forEach(it => { counts[it.correctLabel] = (counts[it.correctLabel] || 0) + 1; });
+                return `<div class="mk-stat-card"><strong>সেট ${esc(s.label)}</strong><div style="margin-top:2px;">${Object.entries(counts).map(([k, v]) => `${esc(k)}: <b>${toBnDigits(v)}</b>`).join(' • ')}</div></div>`;
+            }).join('');
+            return `
+                <div class="paper-sheet size-${st.paperSize} orient-${st.orientation}" style="background:#ffffff !important;padding:12mm 13mm;font-family:'${esc(st.headerFont)}','Anek Bangla',sans-serif;color:#0f172a;">
+                    <div class="omr-header">
+                        <div class="omr-title">শিক্ষকের মাস্টার উত্তরপত্র (Master Key — সব সেট)</div>
+                        <div class="omr-sub">${esc(h.instName || '')} • ${esc(h.examName || '')} • ${esc(h.subject || '')} • পূর্ণমান: ${toBnDigits(totalMarks)}${Number(state.negativeMark) > 0 ? ' • নেগেটিভ: -' + state.negativeMark : ''}</div>
+                    </div>
+                    <table class="mk-table">
+                        <thead>
+                            <tr>
+                                <th style="width:12mm;">নং</th>
+                                ${sets.map(s => `<th>সেট ${esc(s.label)}</th>`).join('')}
+                                <th style="text-align:left;">সেট ${esc(sets[0]?.label || '')} সঠিক উত্তর (সংক্ষিপ্ত)</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows.join('')}</tbody>
+                    </table>
+                    <div class="mk-summary-grid">${setStats}</div>
+                </div>
+            `;
+        }
+
+        function runSmartAudit() {
+            const body = document.getElementById('smartAuditBody');
+            const qs = state.questions.slice(0, state.totalQuestions);
+            const sets = buildGeneratedSets();
+            const issues = [];
+            const seen = new Map();
+            let totalMarks = 0;
+            const diffCount = { easy: 0, med: 0, hard: 0, none: 0 };
+
+            qs.forEach((q, i) => {
+                totalMarks += (q.marks !== undefined && q.marks !== '') ? Number(q.marks) : (Number(state.marksPerQ) || 1);
+                if (q.difficulty && diffCount[q.difficulty] !== undefined) diffCount[q.difficulty]++; else diffCount.none++;
+                const qt = (q.text || '').trim();
+                if (!qt) issues.push({ level: 'err', msg: `প্রশ্ন ${formatQNum(i + 1)}: প্রশ্নের লেখা ফাঁকা।` });
+                if (!(q.correct || '').trim()) issues.push({ level: 'err', msg: `প্রশ্ন ${formatQNum(i + 1)}: সঠিক উত্তর দেওয়া হয়নি।` });
+                const dists = (q.distractors || []).map(d => (d || '').trim()).filter(Boolean);
+                if (dists.length < 1) issues.push({ level: 'err', msg: `প্রশ্ন ${formatQNum(i + 1)}: কমপক্ষে ১টি বিকল্প অপশন প্রয়োজন।` });
+                const optSet = new Set([(q.correct || '').trim().toLowerCase()]);
+                dists.forEach(d => {
+                    const dl = d.toLowerCase();
+                    if (optSet.has(dl)) issues.push({ level: 'warn', msg: `প্রশ্ন ${formatQNum(i + 1)}: একই অপশন একাধিকবার আছে ("${esc(d)}")।` });
+                    optSet.add(dl);
+                });
+                if (qt) {
+                    const key = qt.toLowerCase().replace(/\s+/g, ' ');
+                    if (seen.has(key)) issues.push({ level: 'warn', msg: `প্রশ্ন ${formatQNum(i + 1)} ও প্রশ্ন ${formatQNum(seen.get(key))}: হুবহু ডুপ্লিকেট প্রশ্ন!` });
+                    else seen.set(key, i + 1);
+                }
+            });
+
+            sets.forEach(s => {
+                let streak = 1;
+                for (let i = 1; i < s.items.length; i++) {
+                    if (s.items[i].correctIndex === s.items[i - 1].correctIndex) {
+                        streak++;
+                        if (streak === 3) {
+                            issues.push({ level: 'warn', msg: `সেট ${esc(s.label)}: প্রশ্ন ${formatQNum(i - 1)}–${formatQNum(i + 1)} টানা একই উত্তর (${esc(s.items[i].correctLabel)})!` });
+                        }
+                    } else streak = 1;
+                }
+            });
+
+            const curSet = sets[state.activeSetIdx] || sets[0];
+            const distMap = {};
+            (curSet?.items || []).forEach(it => { distMap[it.correctLabel] = (distMap[it.correctLabel] || 0) + 1; });
+            const maxBar = Math.max(1, ...Object.values(distMap));
+            const barsHTML = Object.entries(distMap).map(([lbl, cnt]) => `
+                <div class="pf-bar-row">
+                    <span style="width:36px;font-weight:700;">${esc(lbl)}</span>
+                    <div class="pf-bar-track"><div class="pf-bar-fill" style="width:${Math.round((cnt / maxBar) * 100)}%;"></div></div>
+                    <span style="width:30px;text-align:right;font-weight:700;">${toBnDigits(cnt)}</span>
+                </div>
+            `).join('');
+
+            body.innerHTML = `
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;">
+                    <div class="pf-item ok" style="flex-direction:column;gap:2px;text-align:center;"><strong style="font-size:16px;">${toBnDigits(qs.length)}</strong><span>মোট প্রশ্ন</span></div>
+                    <div class="pf-item ok" style="flex-direction:column;gap:2px;text-align:center;"><strong style="font-size:16px;">${toBnDigits(totalMarks)}</strong><span>মোট নম্বর</span></div>
+                    <div class="pf-item" style="flex-direction:column;gap:2px;text-align:center;"><strong style="font-size:16px;">${toBnDigits(diffCount.easy)}/${toBnDigits(diffCount.med)}/${toBnDigits(diffCount.hard)}</strong><span>সহজ/মধ্যম/কঠিন</span></div>
+                    <div class="pf-item ${issues.length ? 'warn' : 'ok'}" style="flex-direction:column;gap:2px;text-align:center;"><strong style="font-size:16px;">${toBnDigits(issues.length)}</strong><span>সতর্কতা/ত্রুটি</span></div>
+                </div>
+                <div style="margin-bottom:10px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-panel-2);">
+                    <div style="font-size:12px;font-weight:700;margin-bottom:6px;">সেট ${esc(curSet?.label || '')} — সঠিক উত্তরের বণ্টন (Balance)</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">${barsHTML}</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                    ${issues.length ? issues.map(it => `<div class="pf-item ${it.level}"><span>${it.level === 'err' ? '⛔' : '⚠️'}</span><span>${it.msg}</span></div>`).join('') : '<div class="pf-item ok"><span>✅</span><span>দারুণ! কোনো ফাঁকা প্রশ্ন, ডুপ্লিকেট বা টানা একই উত্তরের স্ট্রিক পাওয়া যায়নি।</span></div>'}
+                </div>
+            `;
+            document.getElementById('smartAuditModal').classList.add('open');
+        }
+
+        function smartFitToPages(targetPages) {
+            const st = state.style;
+            const sets = buildGeneratedSets();
+            const cur = sets[state.activeSetIdx] || sets[0];
+            if (!cur || !cur.items.length) return;
+            const orig = { qFontSize: st.qFontSize, optFontSize: st.optFontSize, lineHeight: st.lineHeight, qGap: st.qGap, marginV: st.marginV };
+            let fitted = false;
+            const candidates = [
+                { q: 11, o: 10.5, lh: 1.5, g: 12, mv: 14 },
+                { q: 10.5, o: 10, lh: 1.45, g: 10, mv: 12 },
+                { q: 10, o: 9.5, lh: 1.4, g: 8, mv: 12 },
+                { q: 9.5, o: 9, lh: 1.32, g: 6, mv: 10 },
+                { q: 9, o: 8.5, lh: 1.25, g: 4.5, mv: 9 },
+                { q: 8.5, o: 8, lh: 1.2, g: 3.5, mv: 8 },
+                { q: 8, o: 7.5, lh: 1.15, g: 2.5, mv: 7 },
+                { q: 7.5, o: 7, lh: 1.12, g: 2, mv: 6 }
+            ];
+            for (const c of candidates) {
+                st.qFontSize = c.q; st.optFontSize = c.o; st.lineHeight = c.lh; st.qGap = c.g; st.marginV = c.mv;
+                const pc = paginateQuestions(cur.items).length;
+                if (pc <= targetPages) { fitted = true; break; }
+            }
+            if (!fitted) Object.assign(st, orig);
+            syncSidebarInputs();
+            saveState();
+            renderPreview();
+            toast(fitted ? `${formatQNum(targetPages)} পৃষ্ঠায় অটো-ফিট হয়েছে!` : `${formatQNum(targetPages)} পৃষ্ঠায় ফিট করা সম্ভব হয়নি — কলাম সংখ্যা বাড়িয়ে চেষ্টা করুন।`);
+        }
+
+        function exportInteractiveQuizHTML() {
+            const sets = buildGeneratedSets();
+            const cur = sets[state.activeSetIdx] || sets[0];
+            const quizData = {
+                title: (state.header.examName || 'MCQ অনলাইন কুইজ') + (state.header.subject ? ' — ' + state.header.subject : ''),
+                inst: state.header.instName || '',
+                setLabel: cur.label,
+                minutes: Math.max(1, Number(state.quizMinutes) || 30),
+                marksPerQ: Number(state.marksPerQ) || 1,
+                negativeMark: Number(state.negativeMark) || 0,
+                items: cur.items.map(it => ({
+                    q: it.text,
+                    stem: it.stemText || '',
+                    img: it.imageDataUrl || '',
+                    marks: Number(it.marks) || (Number(state.marksPerQ) || 1),
+                    opts: it.options.map(o => o.text),
+                    ans: it.correctIndex
+                }))
+            };
+            const safeJson = JSON.stringify(quizData).replace(/</g, '\\u003c');
+            const html = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(quizData.title)}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Anek Bangla','Hind Siliguri',system-ui,sans-serif}
+body{background:#0b1220;color:#e2e8f0;min-height:100vh;padding:18px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:760px}
+.hdr{background:#111c30;border:1px solid #23334f;border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:10px;z-index:10;margin-bottom:16px}
+.timer{background:#0f172a;border:1px solid #84cc16;color:#84cc16;padding:6px 12px;border-radius:10px;font-weight:800;font-size:16px;white-space:nowrap}
+.card{background:#111c30;border:1px solid #23334f;border-radius:14px;padding:18px;margin-bottom:14px}
+.stem{background:#0f172a;border-left:3px solid #84cc16;padding:8px 12px;margin-bottom:10px;font-size:13.5px;border-radius:4px;color:#cbd5e1}
+.qtxt{font-size:16px;font-weight:700;margin-bottom:12px;line-height:1.45}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+.opt{padding:10px 14px;border:1px solid #2a3b5c;border-radius:10px;background:#0f172a;color:#e2e8f0;text-align:left;cursor:pointer;font-size:14.5px;transition:.15s}
+.opt:hover{border-color:#84cc16}
+.opt.sel{background:rgba(132,204,22,.16);border-color:#84cc16;color:#ecfccb;font-weight:700}
+.opt.ok{background:rgba(16,185,129,.22);border-color:#10b981;color:#d1fae5}
+.opt.bad{background:rgba(244,63,94,.22);border-color:#f43f5e;color:#ffe4e6}
+.btn{background:#84cc16;color:#052e16;border:none;border-radius:10px;padding:11px 20px;font-weight:800;font-size:15px;cursor:pointer}
+.btn-sec{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:#0f172a;border:1px solid #23334f;border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:#84cc16}
+.qimg{max-width:260px;background:#fff;border-radius:6px;padding:4px;margin-bottom:10px;display:block}
+.foot{text-align:center;color:#64748b;font-size:12px;margin:18px 0}
+</style></head><body><div class="wrap">
+<div class="hdr"><div><div style="font-weight:800;font-size:17px" id="qTitle"></div><div style="font-size:12px;color:#94a3b8" id="qSub"></div></div><div class="timer" id="qTimer">--:--</div></div>
+<div id="resBox"></div><div id="qList"></div>
+<div style="display:flex;gap:10px;justify-content:center;margin:16px 0"><button class="btn" id="submitBtn">ফলাফল দেখুন</button><button class="btn btn-sec" id="resetBtn" style="display:none">আবার পরীক্ষা দিন</button></div>
+<div class="foot">তৈরি হয়েছে MCQ প্রশ্নপত্র জেনারেটর দিয়ে • ডেভেলপার: আবিদ আল জামী</div>
+</div><script>
+const D=${safeJson};
+let sel={},done=false,left=D.minutes*60,tmr=null;
+document.getElementById('qTitle').textContent=D.title;
+document.getElementById('qSub').textContent=(D.inst?D.inst+' • ':'')+'সেট: '+D.setLabel+' • মোট প্রশ্ন: '+D.items.length+(D.negativeMark>0?' • নেগেটিভ: -'+D.negativeMark:'');
+function render(){
+  document.getElementById('qList').innerHTML=D.items.map((it,i)=>{
+    return '<div class="card">'+(it.stem?'<div class="stem">'+it.stem+'</div>':'')+'<div class="qtxt">'+(i+1)+'. '+it.q+'</div>'+(it.img?'<img class="qimg" src="'+it.img+'">':'')+'<div class="opts">'+it.opts.map((o,oi)=>{
+      let cls='opt';if(!done&&sel[i]===oi)cls+=' sel';
+      if(done){if(oi===it.ans)cls+=' ok';else if(sel[i]===oi&&oi!==it.ans)cls+=' bad';}
+      return '<button type="button" class="'+cls+'" onclick="pick('+i+','+oi+')">'+['ক','খ','গ','ঘ','ঙ','চ'][oi]+') '+o+'</button>';
+    }).join('')+'</div></div>';
+  }).join('');
+}
+window.pick=function(i,oi){if(done)return;sel[i]=oi;render();};
+function grade(){
+  if(done)return;done=true;clearInterval(tmr);
+  let r=0,w=0,sk=0,sc=0,tot=0;
+  D.items.forEach((it,i)=>{tot+=it.marks;if(sel[i]===undefined)sk++;else if(sel[i]===it.ans){r++;sc+=it.marks;}else{w++;sc-=D.negativeMark;}});
+  document.getElementById('resBox').innerHTML='<div class="card"><h3 style="margin-bottom:6px">ফলাফল সারসংক্ষেপ</h3><div class="stats"><div class="stat"><b>'+sc.toFixed(2)+' / '+tot+'</b><span>মোট স্কোর</span></div><div class="stat"><b style="color:#10b981">'+r+'</b><span>সঠিক</span></div><div class="stat"><b style="color:#f43f5e">'+w+'</b><span>ভুল</span></div><div class="stat"><b style="color:#fbbf24">'+sk+'</b><span>উত্তর দেননি</span></div></div></div>';
+  document.getElementById('submitBtn').style.display='none';document.getElementById('resetBtn').style.display='inline-block';
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function tick(){const m=Math.floor(left/60),s=left%60;document.getElementById('qTimer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(left<=0)grade();left--;}
+document.getElementById('submitBtn').onclick=grade;
+document.getElementById('resetBtn').onclick=()=>{sel={};done=false;left=D.minutes*60;document.getElementById('resBox').innerHTML='';document.getElementById('submitBtn').style.display='inline-block';document.getElementById('resetBtn').style.display='none';clearInterval(tmr);tick();tmr=setInterval(tick,1000);render();};
+render();tick();tmr=setInterval(tick,1000);
+<\/script></body></html>`;
+            const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mcq-online-quiz-set-${cur.label}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            toast('ইন্টারঅ্যাকটিভ অনলাইন কুইজ HTML ডাউনলোড হয়েছে!');
+        }
+
+        function exportGeoAsVectorSvg() {
+            const c = document.getElementById('geoCanvas');
+            if (!c) return;
+            const w = c.width, h = c.height;
+            const pngUrl = c.toDataURL('image/png');
+            const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><image href="${pngUrl}" width="${w}" height="${h}" /></svg>`;
+            const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+            const q = state.questions.find(item => item.id === geoState.targetQid);
+            if (!q) return;
+            q.imageDataUrl = dataUrl;
+            q.imageWidthMm = q.imageWidthMm || 52;
+            saveState();
+            document.getElementById('geoModal').classList.remove('open');
+            renderQuestionEditor();
+            renderPreview();
+            toast('চিত্রটি Vector SVG হিসেবে প্রশ্নে যুক্ত হয়েছে!');
+        }
+
+        const omrGraderState = { img: null, corners: [], lastResults: [] };
+        function drawOmrGraderCanvas() {
+            const c = document.getElementById('omrGraderCanvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, c.width, c.height);
+            if (!omrGraderState.img) {
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('এখানে OMR বাবল শিটের ছবি আপলোড করুন', c.width / 2, c.height / 2);
+                return;
+            }
+            const img = omrGraderState.img;
+            const scale = Math.min(c.width / img.width, c.height / img.height);
+            const dw = img.width * scale, dh = img.height * scale;
+            const ox = (c.width - dw) / 2, oy = (c.height - dh) / 2;
+            ctx.drawImage(img, ox, oy, dw, dh);
+            const labels = ['১: বাম-উপর', '২: ডান-উপর', '৩: ডান-নিচ', '৪: বাম-নিচ'];
+            omrGraderState.corners.forEach((pt, idx) => {
+                ctx.fillStyle = '#22c55e';
+                ctx.beginPath(); ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px sans-serif';
+                ctx.fillText(labels[idx] || String(idx + 1), pt.x + 8, pt.y - 6);
+            });
+            if (omrGraderState.corners.length === 4) {
+                ctx.strokeStyle = 'rgba(34,197,94,0.85)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(omrGraderState.corners[0].x, omrGraderState.corners[0].y);
+                for (let i = 1; i < 4; i++) ctx.lineTo(omrGraderState.corners[i].x, omrGraderState.corners[i].y);
+                ctx.closePath(); ctx.stroke();
+            }
+        }
+        function bilerp(corners, u, v) {
+            const [tl, tr, br, bl] = corners;
+            const topX = tl.x + (tr.x - tl.x) * u, topY = tl.y + (tr.y - tl.y) * u;
+            const botX = bl.x + (br.x - bl.x) * u, botY = bl.y + (br.y - bl.y) * u;
+            return { x: topX + (botX - topX) * v, y: topY + (botY - topY) * v };
+        }
+        function runOmrAutoGrade() {
+            if (!omrGraderState.img) return toast('আগে একটি OMR ছবি আপলোড করুন');
+            if (omrGraderState.corners.length < 4) return toast('গ্রিডের ৪টি কোণায় ক্লিক করুন');
+            const c = document.getElementById('omrGraderCanvas');
+            drawOmrGraderCanvas();
+            const ctx = c.getContext('2d');
+            const imgData = ctx.getImageData(0, 0, c.width, c.height);
+            const thresh = Number(document.getElementById('omrThreshInput').value) || 110;
+            const setIdx = Number(document.getElementById('omrGradeSetSel').value) || 0;
+            const sets = buildGeneratedSets();
+            const targetSet = sets[setIdx] || sets[0];
+            const cols = Number(document.getElementById('omrGradeColsSel').value) || 2;
+            const totalQ = targetSet.items.length;
+            const optCount = Math.max(2, Number(state.defaultOptions) || 4);
+            const perCol = Math.ceil(totalQ / cols);
+            const neg = Number(state.negativeMark) || 0;
+            let right = 0, wrong = 0, blank = 0, dbl = 0, score = 0;
+            omrGraderState.lastResults = [];
+
+            const sampleDarkness = (cx, cy, r = 4) => {
+                let sum = 0, n = 0;
+                for (let dy = -r; dy <= r; dy++) {
+                    for (let dx = -r; dx <= r; dx++) {
+                        if (dx * dx + dy * dy > r * r) continue;
+                        const px = Math.round(cx + dx), py = Math.round(cy + dy);
+                        if (px < 0 || py < 0 || px >= c.width || py >= c.height) continue;
+                        const idx = (py * c.width + px) * 4;
+                        const lum = 0.299 * imgData.data[idx] + 0.587 * imgData.data[idx + 1] + 0.114 * imgData.data[idx + 2];
+                        sum += (255 - lum); n++;
+                    }
+                }
+                return n ? sum / n : 0;
+            };
+
+            for (let qi = 0; qi < totalQ; qi++) {
+                const col = Math.floor(qi / perCol);
+                const row = qi % perCol;
+                const uBase = (col + 0.22) / cols;
+                const uSpan = 0.70 / cols;
+                const v = (row + 0.5) / perCol;
+                const filled = [];
+                for (let oi = 0; oi < optCount; oi++) {
+                    const u = uBase + (oi / Math.max(1, optCount - 1)) * uSpan;
+                    const pt = bilerp(omrGraderState.corners, u, v);
+                    const dark = sampleDarkness(pt.x, pt.y, 4);
+                    const isFilled = dark >= thresh;
+                    if (isFilled) filled.push(oi);
+                    ctx.beginPath(); ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
+                    ctx.strokeStyle = isFilled ? (oi === targetSet.items[qi].correctIndex ? '#22c55e' : '#ef4444') : 'rgba(148,163,184,0.5)';
+                    ctx.lineWidth = isFilled ? 2 : 1; ctx.stroke();
+                }
+                const item = targetSet.items[qi];
+                const m = Number(item.marks) || (Number(state.marksPerQ) || 1);
+                let status = 'blank';
+                if (filled.length === 0) { blank++; status = 'blank'; }
+                else if (filled.length > 1) { dbl++; wrong++; score -= neg; status = 'double'; }
+                else if (filled[0] === item.correctIndex) { right++; score += m; status = 'correct'; }
+                else { wrong++; score -= neg; status = 'wrong'; }
+                omrGraderState.lastResults.push({ q: qi + 1, status, detected: filled.map(i => getOptionLabel(i, state.optionStyle)).join('+') || '-', correct: item.correctLabel });
+            }
+            document.getElementById('omrGradeResultBox').innerHTML = `
+                <div class="pf-item ok" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                    <span><strong>সেট ${esc(targetSet.label)} ফলাফল:</strong> স্কোর <strong>${score.toFixed(2)}</strong></span>
+                    <span>✅ সঠিক: <b>${right}</b> • ❌ ভুল: <b>${wrong}</b> • ⚠️ ডাবল: <b>${dbl}</b> • ⬜ ফাঁকা: <b>${blank}</b></span>
+                </div>`;
+        }
+
+        function initV3ProFeatures() {
+            const marksEl = document.getElementById('marksPerQInput');
+            const negEl = document.getElementById('negativeMarkInput');
+            const omrColsEl = document.getElementById('omrColsSel');
+            const quizMinEl = document.getElementById('quizMinutesInput');
+            const metaBadgeEl = document.getElementById('showQMetaBadgeToggle');
+            if (marksEl) { marksEl.value = state.marksPerQ ?? 1; marksEl.addEventListener('input', () => { state.marksPerQ = Number(marksEl.value) || 1; saveState(); renderPreview(); }); }
+            if (negEl) { negEl.value = String(state.negativeMark ?? 0); negEl.addEventListener('change', () => { state.negativeMark = Number(negEl.value) || 0; saveState(); renderPreview(); }); }
+            if (omrColsEl) { omrColsEl.value = String(state.omrCols ?? 2); omrColsEl.addEventListener('change', () => { state.omrCols = Number(omrColsEl.value) || 2; saveState(); renderPreview(); }); }
+            if (quizMinEl) { quizMinEl.value = state.quizMinutes ?? 30; quizMinEl.addEventListener('input', () => { state.quizMinutes = Number(quizMinEl.value) || 30; saveState(); }); }
+            if (metaBadgeEl) { metaBadgeEl.checked = Boolean(state.showQMetaBadge); metaBadgeEl.addEventListener('change', () => { state.showQMetaBadge = metaBadgeEl.checked; saveState(); renderPreview(); }); }
+
+            const inlineBtn = document.getElementById('pvInlineEditBtn');
+            if (inlineBtn) {
+                inlineBtn.addEventListener('click', () => {
+                    pvState.inlineEdit = !pvState.inlineEdit;
+                    inlineBtn.classList.toggle('active', pvState.inlineEdit);
+                    document.getElementById('previewStage').classList.toggle('inline-edit-active', pvState.inlineEdit);
+                    renderPreview();
+                    toast(pvState.inlineEdit ? 'ইনলাইন এডিট চালু — প্রিভিউতে ক্লিক করে লিখুন' : 'ইনলাইন এডিট বন্ধ হয়েছে');
+                });
+            }
+            document.getElementById('previewZoomInner').addEventListener('focusout', e => {
+                const el = e.target;
+                if (!el || !el.dataset || !el.dataset.inlineRole) return;
+                const qid = el.dataset.inlineQid;
+                const q = state.questions.find(item => item.id === qid);
+                if (!q) return;
+                const val = (el.innerText || '').trim();
+                if (el.dataset.inlineRole === 'q') q.text = val;
+                else if (el.dataset.inlineRole === 'correct') q.correct = val;
+                else if (el.dataset.inlineRole === 'dist') {
+                    const orig = el.dataset.inlineOrig;
+                    const idx = (q.distractors || []).findIndex(d => d === orig);
+                    if (idx >= 0) q.distractors[idx] = val;
+                }
+                saveState();
+                renderQuestionEditor();
+            });
+
+            document.getElementById('pvSmartFit1Btn')?.addEventListener('click', () => smartFitToPages(1));
+            document.getElementById('pvSmartFit2Btn')?.addEventListener('click', () => smartFitToPages(2));
+
+            document.getElementById('openSmartAuditBtn')?.addEventListener('click', runSmartAudit);
+            document.getElementById('closeSmartAuditBtn')?.addEventListener('click', () => document.getElementById('smartAuditModal').classList.remove('open'));
+            document.getElementById('auditRefreshBtn')?.addEventListener('click', runSmartAudit);
+            document.getElementById('auditReshuffleBtn')?.addEventListener('click', () => {
+                state.shuffleSeed = Math.floor(Math.random() * 999999) + 1;
+                saveState(); renderPreview(); runSmartAudit();
+                toast('নতুন করে মিক্স করে আবার চেক করা হয়েছে');
+            });
+
+            document.getElementById('exportQuizHtmlBtn')?.addEventListener('click', exportInteractiveQuizHTML);
+            document.getElementById('dlModalQuizHtmlBtn')?.addEventListener('click', () => {
+                document.getElementById('downloadModal').classList.remove('open');
+                exportInteractiveQuizHTML();
+            });
+
+            document.getElementById('geoSaveSvgBtn')?.addEventListener('click', exportGeoAsVectorSvg);
+
+            const bulkCsvInput = document.getElementById('bulkCsvFileInput');
+            document.getElementById('bulkUploadCsvBtn')?.addEventListener('click', () => bulkCsvInput.click());
+            bulkCsvInput?.addEventListener('change', e => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    document.getElementById('bulkTextarea').value = String(ev.target.result || '');
+                    toast(`${file.name} লোড হয়েছে — এখন যোগ/প্রতিস্থাপন চাপুন`);
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            document.getElementById('questionEditorList').addEventListener('input', e => {
+                const t = e.target;
+                const field = t.dataset?.field;
+                if (!['topic', 'groupId', 'difficulty', 'marks', 'stemText'].includes(field)) return;
+                const card = t.closest('.q-card');
+                if (!card) return;
+                const q = state.questions.find(item => item.id === card.dataset.qid);
+                if (!q) return;
+                q[field] = t.value;
+                saveState();
+                if (field === 'groupId') renderQuestionEditor();
+                renderPreview();
+            });
+
+            const openGrader = () => {
+                const sel = document.getElementById('omrGradeSetSel');
+                const sets = buildGeneratedSets();
+                sel.innerHTML = sets.map((s, i) => `<option value="${i}">সেট ${esc(s.label)}</option>`).join('');
+                sel.value = String(state.activeSetIdx || 0);
+                document.getElementById('omrGradeColsSel').value = String(state.omrCols || 2);
+                document.getElementById('omrGraderModal').classList.add('open');
+                drawOmrGraderCanvas();
+            };
+            document.getElementById('openOmrGraderBtn')?.addEventListener('click', openGrader);
+            document.getElementById('setsOpenGraderBtn')?.addEventListener('click', openGrader);
+            document.getElementById('closeOmrGraderBtn')?.addEventListener('click', () => document.getElementById('omrGraderModal').classList.remove('open'));
+            document.getElementById('omrCloseFootBtn')?.addEventListener('click', () => document.getElementById('omrGraderModal').classList.remove('open'));
+            document.getElementById('omrUploadImgBtn')?.addEventListener('click', () => document.getElementById('omrImageInput').click());
+            document.getElementById('omrImageInput')?.addEventListener('change', e => {
+                const file = e.target.files?.[0]; if (!file) return;
+                const r = new FileReader();
+                r.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => { omrGraderState.img = img; omrGraderState.corners = []; drawOmrGraderCanvas(); toast('ছবি লোড হয়েছে — ৪টি কোণায় ক্লিক করুন'); };
+                    img.src = ev.target.result;
+                };
+                r.readAsDataURL(file);
+                e.target.value = '';
+            });
+            document.getElementById('omrGraderCanvas')?.addEventListener('click', e => {
+                if (!omrGraderState.img || omrGraderState.corners.length >= 4) return;
+                const c = e.currentTarget;
+                const rect = c.getBoundingClientRect();
+                const x = (e.clientX - rect.left) * (c.width / rect.width);
+                const y = (e.clientY - rect.top) * (c.height / rect.height);
+                omrGraderState.corners.push({ x, y });
+                drawOmrGraderCanvas();
+            });
+            document.getElementById('omrThreshInput')?.addEventListener('input', e => {
+                document.getElementById('omrThreshVal').textContent = e.target.value;
+            });
+            document.getElementById('omrResetCornersBtn')?.addEventListener('click', () => { omrGraderState.corners = []; drawOmrGraderCanvas(); });
+            document.getElementById('omrRunGradeBtn')?.addEventListener('click', runOmrAutoGrade);
+            document.getElementById('omrExportGradeCsvBtn')?.addEventListener('click', () => {
+                if (!omrGraderState.lastResults.length) return toast('আগে মূল্যায়ন করুন');
+                const rows = ['Question,Status,Detected,Correct', ...omrGraderState.lastResults.map(r => `${r.q},${r.status},"${r.detected}","${r.correct}"`)];
+                const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = 'omr-grade-report.csv'; a.click(); URL.revokeObjectURL(url);
+                toast('OMR ফলাফল CSV ডাউনলোড হয়েছে');
+            });
+
+            const mathGrid = document.getElementById('mathPopGrid');
+            if (mathGrid && mathGrid.parentElement) {
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex;gap:6px;margin-bottom:6px;padding:0 10px;';
+                [['ভগ্নাংশ', '[[frac:a|b]]'], ['রুট', '[[sqrt:x]]'], ['পাওয়ার', '^{2}'], ['সাবস্ক্রিপ্ট', '_{1}']].forEach(([lbl, tpl]) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'btn btn-sm'; b.style.cssText = 'flex:1;font-size:10.5px;padding:0 4px;height:24px;';
+                    b.textContent = lbl;
+                    b.addEventListener('click', () => {
+                        const el = activeMathInput;
+                        if (!el) return toast('আগে কোনো প্রশ্নের ঘরে ক্লিক করুন');
+                        const s = el.selectionStart || el.value.length;
+                        el.value = el.value.slice(0, s) + tpl + el.value.slice(el.selectionEnd || s);
+                        el.dispatchEvent(new Event('input', { bubbles: true }));
+                    });
+                    row.appendChild(b);
+                });
+                mathGrid.parentElement.insertBefore(row, mathGrid);
+            }
+        }
+
         initShareAndPageEdit();
+
+        /* =========================================================
+           V2 UPGRADE: PER-ELEMENT FONTS, BOOK-FOLD & ONE-TIME POPUP
+           ========================================================= */
+        function initV2Upgrades() {
+            // Wire per-element font dropdowns
+            const extraFontPairs = [
+                ['metaFontSel', 'metaFont'],
+                ['qFontSel', 'qFont'],
+                ['optFontSel', 'optFont'],
+                ['footerFontSel', 'footerFont']
+            ];
+            extraFontPairs.forEach(([id, key]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('change', () => {
+                    state.style[key] = el.value;
+                    saveState();
+                    renderPreview();
+                });
+            });
+            // Sync bodyFont change across qFont & optFont only if user wants quick bulk change
+            const bSel = document.getElementById('bodyFontSel');
+            if (bSel) {
+                bSel.addEventListener('change', () => {
+                    state.style.qFont = bSel.value;
+                    state.style.optFont = bSel.value;
+                    const qEl = document.getElementById('qFontSel');
+                    const oEl = document.getElementById('optFontSel');
+                    if (qEl) qEl.value = bSel.value;
+                    if (oEl) oEl.value = bSel.value;
+                    saveState();
+                    renderPreview();
+                });
+            }
+
+            // One-time v2 update popup modal
+            const v2Modal = document.getElementById('v2NoticeModal');
+            const V2_KEY = 'reabid_mcq_v2_notice_seen';
+            const dismissV2 = () => {
+                try { localStorage.setItem(V2_KEY, '1'); } catch (e) {}
+                v2Modal?.classList.remove('open');
+            };
+            document.getElementById('closeV2NoticeBtn')?.addEventListener('click', dismissV2);
+            document.getElementById('v2NoticeAckBtn')?.addEventListener('click', dismissV2);
+            v2Modal?.addEventListener('click', e => { if (e.target === v2Modal) dismissV2(); });
+            let seen = false;
+            try { seen = localStorage.getItem(V2_KEY) === '1'; } catch (e) { seen = false; }
+            if (!seen && v2Modal) {
+                setTimeout(() => v2Modal.classList.add('open'), 260);
+            }
+        }
+
+        initV3ProFeatures();
+        initV2Upgrades();
         renderAll();
     </script>
+
+<!-- MCQ v2 bugfix patch: paste just above the LAST </body> in your file -->
+<style>
+:root { --border: var(--border-color); --bg-panel-2: var(--bg-surface-2); }
+#previewZoomInner .bookfold-sheet { zoom: var(--pz, 1); }
+[contenteditable="true"]:focus { white-space: pre-wrap; }
+@media screen {
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  .top-bar, .mobile-switch { flex-shrink: 0; }
+  .workspace { flex: 1; min-height: 0; height: auto; grid-template-rows: minmax(0, 1fr); }
+  .preview-stage, .preview-zoom-inner { align-items: safe center; }
+  .top-actions { min-width: 0; }
+}
+@media screen and (max-width: 960px) {
+  .top-actions .btn.hide-sm, .top-actions .zoom-cluster.hide-sm { display: inline-flex !important; flex-shrink: 0; }
+  .brand-text { display: none; }
+  .preview-toolbar { max-height: 30dvh; overflow-y: auto; }
+  input, select, textarea { font-size: 16px !important; }
+  #smartAuditBody > div:first-child { grid-template-columns: 1fr 1fr !important; }
+}
+</style>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const str = v => String(v ?? '');
+  const safeImg = v => /^data:image\/[^"<>]*$/.test(v || '') ? v : '';
+
+  // Broken or hand-edited JSON / old saves can no longer crash the app
+  function normalize() {
+    state.questions = (Array.isArray(state.questions) ? state.questions : [])
+      .filter(q => q && typeof q === 'object');
+    state.questions.forEach(q => {
+      if (!/^[\w-]+$/.test(q.id || '')) q.id = uid();
+      q.text = str(q.text);
+      q.correct = str(q.correct);
+      q.distractors = Array.isArray(q.distractors) ? q.distractors.map(str) : [''];
+      q.imageDataUrl = safeImg(q.imageDataUrl);
+      q.imageWidthMm = Number(q.imageWidthMm) || 52;
+    });
+    state.header.logoDataUrl = safeImg(state.header.logoDataUrl);
+    ensureQuestionSlots();
+  }
+  const oldRenderAll = renderAll;
+  renderAll = () => { normalize(); oldRenderAll(); };
+
+  // Save: report a full storage instead of failing silently; flush on close
+  let timer, warned = false;
+  const write = () => {
+    clearTimeout(timer);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); warned = false; }
+    catch (e) {
+      if (!warned) toast('অটো-সেভ ব্যর্থ! "সেভ" বাটনে JSON ডাউনলোড করুন');
+      warned = true;
+    }
+  };
+  saveState = () => { clearTimeout(timer); timer = setTimeout(write, 250); };
+  addEventListener('pagehide', write);
+
+  // Preview: debounce re-renders (smooth typing and sliders), scale book-fold
+  const oldPreview = renderPreview;
+  let pvTimer;
+  renderPreview = () => {
+    clearTimeout(pvTimer);
+    pvTimer = setTimeout(() => {
+      $('previewZoomInner').style.setProperty('--pz', state.zoom);
+      oldPreview();
+    }, 90);
+  };
+  fitPreviewToStage = () => {
+    const width = $('previewStage').clientWidth;
+    if (!width) return;
+    let { w } = getPaperDimsMm(state.style.paperSize, state.style.orientation);
+    if (state.style.orientation === 'bookfold') w *= 2;
+    state.zoom = Math.min(1.4, Math.max(0.2, +((width - 48) / (w * 3.7795)).toFixed(2)));
+    renderPreview();
+  };
+  document.querySelector('[data-mview="preview"]').addEventListener('click', () => setTimeout(fitPreviewToStage, 50));
+  let lastW = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth !== lastW) { lastW = innerWidth; fitPreviewToStage(); }
+  });
+
+  // Vector SVG button (crashed: geoState did not exist). Note: it wraps a bitmap.
+  const svgBtn = $('geoSaveSvgBtn');
+  const newSvgBtn = svgBtn.cloneNode(true);
+  svgBtn.replaceWith(newSvgBtn);
+  newSvgBtn.addEventListener('click', () => {
+    const q = state.questions[geoTargetQIdx], c = $('geoCanvas');
+    if (!q) return;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${c.width}" height="${c.height}"><image href="${c.toDataURL()}" width="${c.width}" height="${c.height}"/></svg>`;
+    q.imageDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    $('geoModal').classList.remove('open');
+    renderAll(); saveState();
+  });
+  // Fraction / root buttons (crashed: activeMathInput did not exist)
+  Object.defineProperty(window, 'activeMathInput', {
+    get: () => lastFocusedMathInput?.isConnected ? lastFocusedMathInput : null
+  });
+
+  // Bulk import: | , Tab and quoted CSV, as the dialog promises
+  function splitLine(line) {
+    const sep = line.includes('\t') ? '\t' : line.includes('|') ? '|' : ',';
+    if (sep !== ',') return line.split(sep).map(s => s.trim());
+    const out = ['']; let quoted = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (quoted && line[i + 1] === '"') { out[out.length - 1] += '"'; i++; }
+        else quoted = !quoted;
+      } else if (ch === ',' && !quoted) out.push('');
+      else out[out.length - 1] += ch;
+    }
+    return out.map(s => s.trim());
+  }
+  function importBulk(replace) {
+    const items = $('bulkTextarea').value.split('\n').filter(l => l.trim()).map(line => {
+      const p = splitLine(line.trim());
+      const level = (p[6] || '').toLowerCase();
+      return { id: uid(), text: p[0], correct: p[1] || '', distractors: p.slice(2, 5),
+        topic: p[5] || '', difficulty: ['easy', 'med', 'hard'].includes(level) ? level : '',
+        groupId: p[7] || '', marks: p[8] || '' };
+    });
+    if (!items.length) return toast('কোনো বৈধ লাইন পাওয়া যায়নি');
+    state.questions = replace ? items : state.questions.slice(0, state.totalQuestions).concat(items);
+    state.totalQuestions = Math.min(200, state.questions.length);
+    $('bulkTextarea').value = '';
+    $('bulkModal').classList.remove('open');
+    syncSidebarInputs(); renderAll(); saveState();
+    toast(`${toBnDigits(items.length)}টি প্রশ্ন নেওয়া হয়েছে`);
+  }
+  [['bulkAppendBtn', false], ['bulkReplaceBtn', true]].forEach(([id, replace]) => {
+    const b = $(id).cloneNode(true);
+    $(id).replaceWith(b);
+    b.addEventListener('click', () => importBulk(replace));
+  });
+
+  // Duplicate keeps every field; delete keeps the count right
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('#questionEditorList [data-act="dup"], #questionEditorList [data-act="del"]');
+    if (!btn) return;
+    e.stopPropagation();
+    const i = state.questions.findIndex(q => q.id === btn.closest('.q-card').dataset.qid);
+    if (i < 0) return;
+    if (btn.dataset.act === 'dup') {
+      if (state.questions.length >= 200) return toast('সর্বোচ্চ ২০০টি প্রশ্ন');
+      state.questions.splice(i + 1, 0, { ...structuredClone(state.questions[i]), id: uid() });
+      if (i < state.totalQuestions) state.totalQuestions++;
+    } else {
+      if (state.questions.length <= 1) return toast('অন্তত ১টি প্রশ্ন থাকতে হবে');
+      state.questions.splice(i, 1);
+      if (i < state.totalQuestions) state.totalQuestions = Math.max(1, state.totalQuestions - 1);
+    }
+    syncSidebarInputs(); renderAll(); saveState();
+  }, true);
+
+  // Lowering the option count no longer deletes typed options
+  document.addEventListener('change', e => {
+    if (e.target.id !== 'defaultOptCount') return;
+    const keep = Math.max(2, Math.min(8, Number(e.target.value) || 4)) - 1;
+    if (state.questions.some(q => q.distractors.slice(keep).some(d => d.trim()))) {
+      e.stopPropagation();
+      e.target.value = state.defaultOptions;
+      toast('আগে অতিরিক্ত লেখা অপশনগুলো মুছুন');
+    }
+  }, true);
+
+  // Inline edit: edit the source text so fractions, roots and powers survive
+  document.addEventListener('focusin', e => {
+    const d = e.target.dataset;
+    if (!d?.inlineRole) return;
+    const q = state.questions.find(x => x.id === d.inlineQid);
+    if (q) e.target.textContent = d.inlineRole === 'q' ? q.text : d.inlineRole === 'correct' ? q.correct : d.inlineOrig;
+  });
+  document.addEventListener('focusout', e => {
+    if (!e.target.dataset?.inlineRole) return;
+    e.target.dataset.inlineOrig = e.target.innerText.trim();
+    setTimeout(() => { if (!document.activeElement?.dataset?.inlineRole) renderPreview(); }, 0);
+  });
+
+  // Answer sheet shows math properly
+  const oldAnswer = renderAnswerSheetHTML;
+  renderAnswerSheetHTML = set => set.items.reduce((html, it) => [it.text, it.correctText]
+    .filter(Boolean)
+    .reduce((h, t) => h.split(`<td>${esc(t)}</td>`).join(`<td>${formatMathText(t)}</td>`), html), oldAnswer(set));
+
+  // Online quiz: "<" in a question or option no longer breaks the page
+  const oldQuiz = exportInteractiveQuizHTML;
+  const runQuiz = () => {
+    const build = buildGeneratedSets;
+    buildGeneratedSets = () => build().map(s => ({ ...s, items: s.items.map(it => ({ ...it,
+      text: esc(it.text), stemText: esc(it.stemText),
+      options: it.options.map(o => ({ ...o, text: esc(o.text) })) })) }));
+    try { oldQuiz(); } finally { buildGeneratedSets = build; }
+  };
+  ['exportQuizHtmlBtn', 'dlModalQuizHtmlBtn'].forEach(id => {
+    const b = $(id).cloneNode(true);
+    $(id).replaceWith(b);
+    b.addEventListener('click', () => { $('downloadModal').classList.remove('open'); runQuiz(); });
+  });
+
+  // Reset / load also refreshes the marking and OMR controls
+  const oldSync = syncSidebarInputs;
+  syncSidebarInputs = () => {
+    oldSync();
+    $('marksPerQInput').value = state.marksPerQ ?? 1;
+    $('negativeMarkInput').value = String(state.negativeMark ?? 0);
+    $('omrColsSel').value = String(state.omrCols ?? 2);
+    $('quizMinutesInput').value = state.quizMinutes ?? 30;
+    $('showQMetaBadgeToggle').checked = Boolean(state.showQMetaBadge);
+  };
+
+  // Esc closes dialogs
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const m = [...document.querySelectorAll('.modal-backdrop.open')].pop();
+    if (m?.id === 'confirmModal') $('confirmCancelBtn').click();
+    else if (m) m.classList.remove('open');
+    else $('mathPopover').classList.remove('open');
+  });
+
+  renderAll();
+})();
+</script>
 </body>
 </html>
