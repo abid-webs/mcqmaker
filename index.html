@@ -1843,34 +1843,58 @@
             outline: 1.5px solid #2563eb;
             background: rgba(37, 99, 235, 0.08);
         }
-        /* OMR Bubble Sheet */
-        .omr-sheet { position: relative; color: #0f172a; }
-        .omr-corner { position: absolute; width: 6.5mm; height: 6.5mm; background: #000000; }
+        /* OMR Bubble Sheet (Enhanced Full Customization) */
+        .omr-sheet { position: relative; color: #0f172a; box-sizing: border-box; }
+        .omr-corner { position: absolute; width: 6.5mm; height: 6.5mm; background: #000000; z-index: 3; }
         .omr-corner.tl { top: 4mm; left: 4mm; }
         .omr-corner.tr { top: 4mm; right: 4mm; }
         .omr-corner.bl { bottom: 4mm; left: 4mm; }
         .omr-corner.br { bottom: 4mm; right: 4mm; }
-        .omr-header { text-align: center; border-bottom: 1.6px solid #0f172a; padding-bottom: 2.5mm; margin-bottom: 3mm; }
-        .omr-title { font-size: 13pt; font-weight: 800; color: #0f172a; }
-        .omr-sub { font-size: 8.5pt; color: #334155; margin-top: 1px; }
-        .omr-top-grid { display: grid; grid-template-columns: 1.25fr 1fr 0.75fr; gap: 3mm; margin-bottom: 3.5mm; }
-        .omr-box { border: 1.1px solid #0f172a; border-radius: 2px; padding: 2mm 2.5mm; }
-        .omr-box-title { font-size: 7.5pt; font-weight: 700; text-align: center; border-bottom: 0.8px solid #0f172a; margin-bottom: 2mm; padding-bottom: 1px; background: #f1f5f9; }
-        .omr-info-line { border-bottom: 0.8px dotted #475569; font-size: 8pt; padding: 2.2mm 0 1mm; display: flex; justify-content: space-between; }
-        .omr-digit-grid { display: flex; justify-content: center; gap: 1.6mm; }
-        .omr-digit-col { display: flex; flex-direction: column; align-items: center; gap: 1px; }
-        .omr-digit-input { width: 4.6mm; height: 4.6mm; border: 0.9px solid #0f172a; margin-bottom: 1mm; }
-        .omr-bub { width: 4.1mm; height: 4.1mm; border-radius: 50%; border: 0.95px solid #0f172a; display: inline-flex; align-items: center; justify-content: center; font-size: 6.2pt; font-weight: 700; color: #334155; line-height: 1; }
-        .omr-bub-lg { width: 4.9mm; height: 4.9mm; font-size: 7pt; }
-        .omr-answer-zone { border: 1.2px solid #0f172a; padding: 2.5mm 3mm; }
-        .omr-cols-grid { display: grid; gap: 3mm; }
+        .omr-timing-track { position: absolute; top: 18mm; bottom: 18mm; width: 3.2mm; display: flex; flex-direction: column; justify-content: space-between; align-items: center; pointer-events: none; z-index: 2; }
+        .omr-timing-track.left { left: 2.8mm; }
+        .omr-timing-track.right { right: 2.8mm; }
+        .omr-timing-tick { width: 2.8mm; height: 1.2mm; background: #000000; }
+        .omr-header { display: flex; align-items: center; justify-content: center; gap: 3.5mm; text-align: center; border-bottom: 1.6px solid #0f172a; padding-bottom: 2.2mm; margin-bottom: 3mm; }
+        .omr-header-logo { width: 13mm; height: 13mm; object-fit: contain; flex-shrink: 0; }
+        .omr-header-text { flex: 1; min-width: 0; }
+        .omr-title { font-size: 13pt; font-weight: 800; color: #0f172a; line-height: 1.2; }
+        .omr-sub { font-size: 8.5pt; color: #334155; margin-top: 1px; line-height: 1.25; }
+        .omr-top-grid { display: grid; gap: 2.8mm; margin-bottom: 3mm; }
+        .omr-box { border: 1.1px solid #0f172a; border-radius: 2px; padding: 2mm 2.3mm; box-sizing: border-box; }
+        .omr-box-title { font-size: 7.4pt; font-weight: 700; text-align: center; border-bottom: 0.8px solid #0f172a; margin: -2mm -2.3mm 2mm; padding: 1mm 2mm; background: #f1f5f9; }
+        .omr-info-line { border-bottom: 0.8px dotted #475569; font-size: 7.8pt; padding: 2mm 0 0.8mm; display: flex; justify-content: space-between; gap: 4px; }
+        .omr-digit-grid { display: flex; justify-content: center; gap: 1.3mm; }
+        .omr-digit-col { display: flex; flex-direction: column; align-items: center; gap: 0.9px; }
+        .omr-digit-input { width: 4.3mm; height: 4.3mm; border: 0.9px solid #0f172a; margin-bottom: 0.8mm; }
+        .omr-bub { width: 3.9mm; height: 3.9mm; border-radius: 50%; border: 0.95px solid #0f172a; display: inline-flex; align-items: center; justify-content: center; font-size: 6pt; font-weight: 700; color: #334155; line-height: 1; box-sizing: border-box; flex-shrink: 0; }
+        .omr-bub.shape-oval { border-radius: 999px; width: calc(var(--omr-bub-sz, 4.8mm) * 1.28) !important; height: calc(var(--omr-bub-sz, 4.8mm) * 0.78) !important; }
+        .omr-bub.shape-square { border-radius: 1.2px; }
+        .omr-bub.is-filled { background: #0f172a !important; color: #ffffff !important; border-color: #0f172a !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        .omr-bub-lg { width: var(--omr-bub-sz, 4.8mm); height: var(--omr-bub-sz, 4.8mm); font-size: 6.8pt; }
+        .omr-sample-strip { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4mm; margin-bottom: 2.5mm; padding: 1.3mm 2.5mm; border: 0.7px dashed #94a3b8; border-radius: 2px; font-size: 6.9pt; color: #334155; background: #f8fafc; }
+        .omr-sample-item { display: inline-flex; align-items: center; gap: 1.2mm; font-weight: 600; }
+        .omr-answer-zone { border: 1.2px solid #0f172a; padding: 2.2mm 2.8mm; }
+        .omr-cols-grid { display: grid; gap: 2.8mm; }
+        .omr-cols-grid.oc-1 { grid-template-columns: 1fr; }
         .omr-cols-grid.oc-2 { grid-template-columns: repeat(2, 1fr); }
         .omr-cols-grid.oc-3 { grid-template-columns: repeat(3, 1fr); }
-        .omr-row { display: flex; align-items: center; gap: 2mm; padding: 0.7mm 1mm; border-bottom: 0.4px solid #e2e8f0; }
-        .omr-row:nth-child(5n) { border-bottom: 0.9px solid #94a3b8; }
-        .omr-qnum { width: 7.5mm; font-size: 7.8pt; font-weight: 700; text-align: right; color: #0f172a; flex-shrink: 0; }
-        .omr-bubs-row { display: flex; align-items: center; gap: 1.8mm; flex: 1; justify-content: flex-start; }
-        .omr-inst-note { margin-top: 2.5mm; font-size: 7.2pt; color: #334155; display: flex; justify-content: space-between; align-items: center; border-top: 0.7px dashed #94a3b8; padding-top: 1.5mm; }
+        .omr-cols-grid.oc-4 { grid-template-columns: repeat(4, 1fr); }
+        .omr-col-block { border-right: 0.6px dashed #cbd5e1; padding-right: 2mm; }
+        .omr-col-block:last-child { border-right: none; padding-right: 0; }
+        .omr-row { display: flex; align-items: center; gap: 1.8mm; padding: var(--omr-row-pad, 0.7mm) 1mm; border-bottom: 0.4px solid #e2e8f0; }
+        .omr-row.zebra-grp { background: #f8fafc; }
+        .omr-row:nth-child(5n) { border-bottom: 0.9px solid #64748b; }
+        .omr-qnum { min-width: 7mm; font-size: var(--omr-fs, 7.8pt); font-weight: 700; text-align: right; color: #0f172a; flex-shrink: 0; }
+        .omr-bubs-row { display: flex; align-items: center; gap: var(--omr-bub-gap, 1.8mm); flex: 1; justify-content: flex-start; }
+        .omr-inst-note { margin-top: 2.4mm; font-size: 7.2pt; color: #334155; display: flex; justify-content: space-between; align-items: center; gap: 4mm; border-top: 0.7px dashed #94a3b8; padding-top: 1.5mm; }
+        .omr-section-mini-lbl { font-size: 10.5px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; border-bottom: 1px dashed var(--border-color); padding-bottom: 2px; }
+        .omr-sheet.omr-preset-compact { --omr-row-pad: 0.4mm; }
+        .omr-sheet.omr-preset-modern .omr-header { border-radius: 3px; padding: 2.2mm 3mm; border-bottom-width: 2.2px; }
+        .omr-sheet.omr-preset-modern .omr-box { border-radius: 4px; overflow: hidden; }
+        .omr-sheet.omr-preset-modern .omr-answer-zone { border-radius: 4px; }
+        @media print {
+            .omr-corner, .omr-timing-tick, .omr-box-title, .omr-row.zebra-grp, .omr-bub.is-filled, .omr-sample-strip { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
         /* Master Key Table */
         .mk-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 2.5mm; }
         .mk-table th, .mk-table td { border: 0.8px solid #0f172a; padding: 1.4mm 2mm; text-align: center; }
@@ -2297,6 +2321,185 @@
                         <label class="toggle-row">
                             <span>PDF-এ প্রশ্নের নম্বর / কঠিনতা ট্যাগ দেখান</span>
                             <input type="checkbox" id="showQMetaBadgeToggle">
+                        </label>
+                    </div>
+
+                    <div class="card" id="omrSettingsCard">
+                        <div class="card-title">
+                            <span class="card-title-left"><span class="material-symbols-outlined">radio_button_unchecked</span>OMR বাবল শিট ডিজাইন ও সেটিংস</span>
+                            <button type="button" class="btn btn-sm" id="omrResetSettingsBtn" title="OMR সেটিংস ডিফল্টে রিসেট করুন">রিসেট</button>
+                        </div>
+                        <div class="chip-group">
+                            <button type="button" class="btn btn-sm btn-primary" id="omrOpenPreviewBtn">
+                                <span class="material-symbols-outlined" style="font-size:15px;">visibility</span>OMR প্রিভিউ
+                            </button>
+                            <button type="button" class="btn btn-sm" data-print-action="omr-sheet">
+                                <span class="material-symbols-outlined" style="font-size:15px;">print</span>OMR PDF / প্রিন্ট
+                            </button>
+                        </div>
+
+                        <div class="omr-section-mini-lbl">ডিজাইন প্রিসেট ও শিরোনাম</div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="omrPresetSel">OMR টেমপ্লেট</label>
+                                <select id="omrPresetSel">
+                                    <option value="board">বোর্ড স্ট্যান্ডার্ড</option>
+                                    <option value="modern">আধুনিক (কালার্ড)</option>
+                                    <option value="compact">কম্প্যাক্ট (বেশি প্রশ্ন)</option>
+                                    <option value="admission">ভর্তি পরীক্ষা (রেজি.সহ)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="omrFontSel">OMR ফন্ট</label>
+                                <select id="omrFontSel">
+                                    <option value="inherit">হেডার ফন্ট অনুযায়ী</option>
+                                    <option value="Anek Bangla">Anek Bangla</option>
+                                    <option value="Hind Siliguri">Hind Siliguri</option>
+                                    <option value="Tiro Bangla">Tiro Bangla</option>
+                                    <option value="Noto Sans Bengali">Noto Sans Bengali</option>
+                                    <option value="Inter">Inter (ইংরেজি)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="omrTitleInput">কাস্টম OMR শিরোনাম (ফাঁকা = প্রতিষ্ঠানের নাম)</label>
+                            <input type="text" id="omrTitleInput" placeholder="যেমন: OMR উত্তরপত্র (Answer Sheet)">
+                        </div>
+                        <div class="field">
+                            <label for="omrSubtitleInput">উপ-শিরোনাম (ফাঁকা = পরীক্ষা/বিষয়/শ্রেণি)</label>
+                            <input type="text" id="omrSubtitleInput" placeholder="যেমন: মডেল টেস্ট ২০২৬ • বিষয়: বাংলা">
+                        </div>
+                        <div class="field">
+                            <label for="omrInstructionInput">নির্দেশনা টেক্সট</label>
+                            <input type="text" id="omrInstructionInput" placeholder="সঠিক উত্তরের বৃত্তটি কালো বা নীল বলপয়েন্ট কলম দিয়ে সম্পূর্ণ ভরাট করুন (●)">
+                        </div>
+                        <div class="field">
+                            <label for="omrFooterWarnInput">ফুটার সতর্কতা টেক্সট</label>
+                            <input type="text" id="omrFooterWarnInput" placeholder="সতর্কতা: OMR শিট ভাঁজ করবেন না...">
+                        </div>
+
+                        <div class="omr-section-mini-lbl">কলাম, প্রশ্ন ও বাবল গ্রিড</div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="omrColsAdvSel">কলাম সংখ্যা</label>
+                                <select id="omrColsAdvSel">
+                                    <option value="1">১ কলাম</option>
+                                    <option value="2">২ কলাম</option>
+                                    <option value="3">৩ কলাম</option>
+                                    <option value="4">৪ কলাম</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="omrQCountInput">প্রশ্ন সংখ্যা (0 = অটো)</label>
+                                <input type="number" id="omrQCountInput" min="0" max="200" value="0" placeholder="0">
+                            </div>
+                            <div class="field">
+                                <label for="omrRollDigitsSel">রোল ডিজিট</label>
+                                <select id="omrRollDigitsSel">
+                                    <option value="4">৪ ডিজিট</option>
+                                    <option value="5">৫ ডিজিট</option>
+                                    <option value="6">৬ ডিজিট</option>
+                                    <option value="8">৮ ডিজিট</option>
+                                    <option value="10">১০ ডিজিট</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="omrRegDigitsSel">রেজি. ডিজিট</label>
+                                <select id="omrRegDigitsSel">
+                                    <option value="4">৪ ডিজিট</option>
+                                    <option value="6">৬ ডিজিট</option>
+                                    <option value="8">৮ ডিজিট</option>
+                                    <option value="10">১০ ডিজিট</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="omrOptLabelSel">বাবল অক্ষরের ধরন</label>
+                                <select id="omrOptLabelSel">
+                                    <option value="inherit">প্রশ্নপত্র অনুযায়ী</option>
+                                    <option value="bn">ক, খ, গ, ঘ</option>
+                                    <option value="en-upper">A, B, C, D</option>
+                                    <option value="en-lower">a, b, c, d</option>
+                                    <option value="empty">ফাঁকা বৃত্ত (লেখা ছাড়া)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="omrQNumStyleSel">নম্বরের ভাষা</label>
+                                <select id="omrQNumStyleSel">
+                                    <option value="inherit">প্রশ্নপত্র অনুযায়ী</option>
+                                    <option value="bn">বাংলা (১, ২, ৩)</option>
+                                    <option value="en">ইংরেজি (1, 2, 3)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="omr-section-mini-lbl">বাবল আকার, স্পেসিং ও রঙ</div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="omrBubbleShapeSel">বাবলের আকৃতি</label>
+                                <select id="omrBubbleShapeSel">
+                                    <option value="circle">বৃত্ত (○)</option>
+                                    <option value="oval">ওভাল (⬭)</option>
+                                    <option value="square">বর্গ (□)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="omrBubbleSizeRange">বাবল সাইজ <span class="val-chip" id="omrBubbleSizeVal">4.8mm</span></label>
+                                <input type="range" id="omrBubbleSizeRange" min="3.4" max="6.2" step="0.1" value="4.8">
+                            </div>
+                            <div class="field">
+                                <label for="omrBubbleGapRange">বাবলের ফাঁকা <span class="val-chip" id="omrBubbleGapVal">1.8mm</span></label>
+                                <input type="range" id="omrBubbleGapRange" min="0.8" max="4.5" step="0.1" value="1.8">
+                            </div>
+                            <div class="field">
+                                <label for="omrRowPadRange">সারির ফাঁকা <span class="val-chip" id="omrRowPadVal">0.7mm</span></label>
+                                <input type="range" id="omrRowPadRange" min="0.2" max="2.5" step="0.1" value="0.7">
+                            </div>
+                            <div class="field">
+                                <label for="omrFontSizeRange">নম্বর ফন্ট <span class="val-chip" id="omrFontSizeVal">7.8pt</span></label>
+                                <input type="range" id="omrFontSizeRange" min="6.5" max="11" step="0.2" value="7.8">
+                            </div>
+                            <div class="field">
+                                <label for="omrPadVRange">উপর-নিচ মার্জিন <span class="val-chip" id="omrPadVVal">11mm</span></label>
+                                <input type="range" id="omrPadVRange" min="6" max="20" step="1" value="11">
+                            </div>
+                            <div class="field">
+                                <label for="omrPadHRange">ডান-বাম মার্জিন <span class="val-chip" id="omrPadHVal">12mm</span></label>
+                                <input type="range" id="omrPadHRange" min="6" max="20" step="1" value="12">
+                            </div>
+                            <div class="field">
+                                <label for="omrAccentColor">অ্যাকসেন্ট রঙ</label>
+                                <input type="color" id="omrAccentColor" value="#0f172a">
+                            </div>
+                            <div class="field">
+                                <label for="omrBorderColor">বর্ডার / রেখার রঙ</label>
+                                <input type="color" id="omrBorderColor" value="#0f172a">
+                            </div>
+                            <div class="field">
+                                <label for="omrBoxBgColor">বক্স হেডার রঙ</label>
+                                <input type="color" id="omrBoxBgColor" value="#f1f5f9">
+                            </div>
+                        </div>
+
+                        <div class="omr-section-mini-lbl">সেকশন চালু / বন্ধ ও সমাধান মোড</div>
+                        <div class="grid-2">
+                            <label class="toggle-row"><span>হেডার দেখান</span><input type="checkbox" id="omrShowHeaderToggle" checked></label>
+                            <label class="toggle-row"><span>লোগো দেখান</span><input type="checkbox" id="omrShowLogoToggle" checked></label>
+                            <label class="toggle-row"><span>শিক্ষার্থীর তথ্য বক্স</span><input type="checkbox" id="omrShowInfoToggle" checked></label>
+                            <label class="toggle-row"><span>রোল বাবল গ্রিড</span><input type="checkbox" id="omrShowRollToggle" checked></label>
+                            <label class="toggle-row"><span>রেজি. বাবল গ্রিড</span><input type="checkbox" id="omrShowRegToggle"></label>
+                            <label class="toggle-row"><span>সেট কোড বক্স</span><input type="checkbox" id="omrShowSetToggle" checked></label>
+                            <label class="toggle-row"><span>প্রাপ্ত নম্বর বক্স</span><input type="checkbox" id="omrShowMarksToggle" checked></label>
+                            <label class="toggle-row"><span>স্বাক্ষরের ঘর</span><input type="checkbox" id="omrShowSigToggle" checked></label>
+                            <label class="toggle-row"><span>কর্নার মার্ক (স্ক্যান)</span><input type="checkbox" id="omrShowCornerToggle" checked></label>
+                            <label class="toggle-row"><span>টাইমিং মার্কস</span><input type="checkbox" id="omrShowTimingToggle"></label>
+                            <label class="toggle-row"><span>ভরাটের উদাহরণ</span><input type="checkbox" id="omrShowSampleToggle" checked></label>
+                            <label class="toggle-row"><span>নেগেটিভ মার্ক তথ্য</span><input type="checkbox" id="omrShowNegToggle" checked></label>
+                            <label class="toggle-row"><span>৫টি পর হাইলাইট</span><input type="checkbox" id="omrZebraToggle" checked></label>
+                            <label class="toggle-row"><span>ফুটার সতর্কতা</span><input type="checkbox" id="omrShowFooterToggle" checked></label>
+                        </div>
+                        <label class="toggle-row" style="margin-top:4px;padding:6px 8px;border:1px dashed var(--accent-border);border-radius:6px;background:var(--accent-soft);">
+                            <span style="font-weight:700;color:var(--accent);">সমাধানকৃত OMR (সঠিক উত্তর ভরাট দেখান)</span>
+                            <input type="checkbox" id="omrFillKeyToggle">
                         </label>
                     </div>
                 </div>
@@ -2824,6 +3027,10 @@
                     <button type="button" class="pv-icon-toggle" id="pvFitBtn" title="স্ক্রিনে ফিট করুন">
                         <span class="material-symbols-outlined">fit_screen</span>
                         <span class="hide-sm">ফিট</span>
+                    </button>
+                    <button type="button" class="pv-icon-toggle" id="pvOmrSettingsJumpBtn" title="OMR বাবল শিট ডিজাইন ও সেটিংস খুলুন" style="display:none;">
+                        <span class="material-symbols-outlined">tune</span>
+                        <span class="hide-sm">OMR সেটিংস</span>
                     </button>
                     <button type="button" class="pv-icon-toggle" id="pvFullscreenBtn" title="পূর্ণস্ক্রিন প্রিভিউ">
                         <span class="material-symbols-outlined" id="pvFullscreenIcon">open_in_full</span>
@@ -3565,6 +3772,45 @@
                 omrCols: 2,
                 quizMinutes: 30,
                 showQMetaBadge: false,
+                omr: {
+                    preset: 'board',
+                    fontFamily: 'inherit',
+                    title: '',
+                    subtitle: '',
+                    instruction: 'সঠিক উত্তরের বৃত্তটি কালো বা নীল বলপয়েন্ট কলম দিয়ে সম্পূর্ণ ভরাট করুন (●)',
+                    footerWarning: 'সতর্কতা: OMR শিট ভাঁজ করবেন না এবং প্রতিটি প্রশ্নে একটির বেশি বৃত্ত ভরাট করবেন না।',
+                    cols: 2,
+                    questionCount: 0,
+                    rollDigits: 6,
+                    regDigits: 6,
+                    optLabelMode: 'inherit',
+                    qNumStyle: 'inherit',
+                    bubbleShape: 'circle',
+                    bubbleSize: 4.8,
+                    bubbleGap: 1.8,
+                    rowPadding: 0.7,
+                    fontSize: 7.8,
+                    paddingV: 11,
+                    paddingH: 12,
+                    accentColor: '#0f172a',
+                    borderColor: '#0f172a',
+                    boxBgColor: '#f1f5f9',
+                    showHeader: true,
+                    showLogo: true,
+                    showInfo: true,
+                    showRoll: true,
+                    showReg: false,
+                    showSet: true,
+                    showMarks: true,
+                    showSig: true,
+                    showCorner: true,
+                    showTiming: false,
+                    showSample: true,
+                    showNeg: true,
+                    zebraGroup: true,
+                    showFooter: true,
+                    fillAnswerKey: false
+                },
                 header: {
                     instName: 'রাজশাহী মডেল স্কুল অ্যান্ড কলেজ',
                     instAddr: 'রাজশাহী-৬০০০ | স্থাপিত: ১৯৮৫',
@@ -3693,6 +3939,7 @@
                     theme: chosenTheme,
                     header: { ...def.header, ...(parsed.header || {}) },
                     style: mergedStyle,
+                    omr: { ...def.omr, ...(parsed.omr || {}), cols: (parsed.omr?.cols ?? parsed.omrCols ?? def.omr.cols) },
                     questions: Array.isArray(parsed.questions) && parsed.questions.length ? parsed.questions : def.questions
                 };
             } catch (e) {
@@ -3819,22 +4066,24 @@
                 };
             });
 
-            sets.push({
-                index: 0,
-                label: state.setLabelStyle === 'en' ? 'Original' : 'আসল',
-                isOriginal: true,
-                items: buildItems([...baseQs], null, true)
-            });
-
             for (let s = 0; s < state.setCount; s++) {
-                const rng = mulberry32(state.shuffleSeed + s * 7919);
-                const orderedQs = state.shuffleQuestions ? shuffleQuestionsWithGroups(baseQs, rng) : [...baseQs];
-                sets.push({
-                    index: s + 1,
-                    label: getSetLabel(s),
-                    isOriginal: false,
-                    items: buildItems(orderedQs, rng, false)
-                });
+                if (s === 0) {
+                    sets.push({
+                        index: 0,
+                        label: getSetLabel(0),
+                        isOriginal: true,
+                        items: buildItems([...baseQs], null, true)
+                    });
+                } else {
+                    const rng = mulberry32(state.shuffleSeed + s * 7919);
+                    const orderedQs = state.shuffleQuestions ? shuffleQuestionsWithGroups(baseQs, rng) : [...baseQs];
+                    sets.push({
+                        index: s,
+                        label: getSetLabel(s),
+                        isOriginal: false,
+                        items: buildItems(orderedQs, rng, false)
+                    });
+                }
             }
             return sets;
         }
@@ -4302,7 +4551,7 @@
             const switcher = document.getElementById('setSwitcherBar');
             switcher.innerHTML = sets.map(s => `
                 <button type="button" class="chip ${s.index === state.activeSetIdx ? 'active' : ''}" data-set-idx="${s.index}">
-                    ${s.isOriginal ? (state.setLabelStyle === 'en' ? 'Original Set' : 'আসল সেট') : (state.setLabelStyle === 'en' ? `Set ${s.label}` : `সেট ${s.label}`)}
+                    ${state.setLabelStyle === 'en' ? `Set ${s.label}` : `সেট ${s.label}`}
                 </button>
             `).join('');
             switcher.querySelectorAll('[data-set-idx]').forEach(btn => {
@@ -4352,13 +4601,15 @@
                 pageEntries.push({ pKey, domId, lbl });
                 wrappedPages.push(wrapPreviewSheet(aHtml, lbl, setBadge, pKey, false, domId));
             }
+            const omrJumpBtn = document.getElementById('pvOmrSettingsJumpBtn');
+            if (omrJumpBtn) omrJumpBtn.style.display = state.previewView === 'omr' ? 'inline-flex' : 'none';
             if (state.previewView === 'omr') {
-                const oHtml = renderOmrSheetHTML();
+                const oHtml = renderOmrSheetHTML(activeSet);
                 const pKey = `s${activeSet.index}_omr`;
                 const domId = `pvSheet_${pKey}`;
                 window.__pvSheetCache[pKey] = oHtml;
                 pageEntries.push({ pKey, domId, lbl: 'OMR শিট' });
-                wrappedPages.push(wrapPreviewSheet(oHtml, 'OMR বাবল শিট', setBadge, pKey, false, domId));
+                wrappedPages.push(wrapPreviewSheet(oHtml, state.omr?.fillAnswerKey ? `OMR উত্তরপত্র (${setBadge})` : 'OMR বাবল শিট', setBadge, pKey, false, domId));
             }
             if (state.previewView === 'master') {
                 const mHtml = renderMasterKeyHTML(sets);
@@ -4840,7 +5091,7 @@
             } else if (mode === 'cur-a') {
                 html = filterAPage(cur);
             } else if (mode === 'omr-sheet') {
-                html = renderOmrSheetHTML();
+                html = renderOmrSheetHTML(cur);
             } else if (mode === 'master-key') {
                 html = renderMasterKeyHTML(sets);
             } else {
@@ -5895,14 +6146,45 @@
         /* =========================================================
            V3 PRO INNOVATIVE FEATURES ENGINE
            ========================================================= */
-        function renderOmrSheetHTML() {
+        function getOmrConfig() {
+            const def = getDefaultState().omr;
+            const cfg = { ...def, ...(state.omr || {}) };
+            if (!state.omr || state.omr.cols === undefined) cfg.cols = Number(state.omrCols) || 2;
+            return cfg;
+        }
+
+        function renderOmrSheetHTML(activeSetOverride = null) {
             const h = state.header;
             const st = state.style;
-            const cols = Number(state.omrCols) === 3 ? 3 : 2;
-            const totalQ = Math.min(state.totalQuestions, state.questions.length);
+            const oc = getOmrConfig();
+            const sets = buildGeneratedSets();
+            const activeSet = activeSetOverride || sets[state.activeSetIdx] || sets[0];
+            const cols = Math.max(1, Math.min(4, Number(oc.cols) || 2));
+            const autoTotalQ = Math.min(state.totalQuestions, state.questions.length);
+            const customQ = Number(oc.questionCount) || 0;
+            const totalQ = customQ > 0 ? Math.min(200, customQ) : autoTotalQ;
             const optCount = Math.max(2, Math.min(6, Number(state.defaultOptions) || 4));
-            const setOpts = [state.setLabelStyle === 'en' ? 'Orig' : 'আসল'];
+            const setOpts = [];
             for (let s = 0; s < state.setCount; s++) setOpts.push(getSetLabel(s));
+
+            const qNumMode = oc.qNumStyle === 'inherit' ? state.qNumStyle : oc.qNumStyle;
+            const fmtNum = n => qNumMode === 'en' ? String(n) : toBnDigits(n);
+            const fmtDigit = d => qNumMode === 'en' ? String(d) : toBnDigits(d);
+
+            const getOmrOptLabel = (oi) => {
+                if (oc.optLabelMode === 'empty') return '';
+                if (oc.optLabelMode === 'bn') return BN_LETTERS[oi] || toBnDigits(oi + 1);
+                if (oc.optLabelMode === 'en-upper') return EN_UPPER[oi] || String(oi + 1);
+                if (oc.optLabelMode === 'en-lower') return EN_LOWER[oi] || String(oi + 1);
+                return getOptionLabel(oi, state.optionStyle).replace(/[().,]/g, '').trim();
+            };
+
+            const shapeCls = oc.bubbleShape === 'oval' ? ' shape-oval' : (oc.bubbleShape === 'square' ? ' shape-square' : '');
+            const ac = oc.accentColor || '#0f172a';
+            const bc = oc.borderColor || '#0f172a';
+            const boxBg = oc.boxBgColor || '#f1f5f9';
+            const fontFam = oc.fontFamily && oc.fontFamily !== 'inherit' ? oc.fontFamily : (st.headerFont || 'Anek Bangla');
+
             const digits = [0,1,2,3,4,5,6,7,8,9];
             const perCol = Math.ceil(totalQ / cols);
             const colBlocks = [];
@@ -5912,71 +6194,124 @@
                 if (start >= end) continue;
                 let rows = '';
                 for (let i = start; i < end; i++) {
+                    const ansItem = activeSet?.items?.[i];
+                    const fillIdx = (oc.fillAnswerKey && ansItem) ? ansItem.correctIndex : -1;
                     const bubs = [];
                     for (let oi = 0; oi < optCount; oi++) {
-                        bubs.push(`<span class="omr-bub omr-bub-lg">${esc(getOptionLabel(oi, state.optionStyle).replace(/[().,]/g, '').trim())}</span>`);
+                        const isFilled = oi === fillIdx;
+                        const lbl = getOmrOptLabel(oi);
+                        bubs.push(`<span class="omr-bub omr-bub-lg${shapeCls}${isFilled ? ' is-filled' : ''}" style="border-color:${bc};${isFilled ? `background:${ac} !important;border-color:${ac} !important;` : ''}">${esc(lbl)}</span>`);
                     }
-                    rows += `<div class="omr-row"><span class="omr-qnum">${formatQNum(i + 1)}.</span><div class="omr-bubs-row">${bubs.join('')}</div></div>`;
+                    const isZebra = oc.zebraGroup && (Math.floor(i / 5) % 2 === 1);
+                    rows += `<div class="omr-row${isZebra ? ' zebra-grp' : ''}"><span class="omr-qnum" style="color:${ac};">${fmtNum(i + 1)}.</span><div class="omr-bubs-row">${bubs.join('')}</div></div>`;
                 }
-                colBlocks.push(`<div>${rows}</div>`);
+                colBlocks.push(`<div class="omr-col-block">${rows}</div>`);
             }
-            const rollCols = [0,1,2,3,4,5].map(() => `
+
+            const makeDigitGrid = (count) => Array.from({ length: Math.max(2, Math.min(12, Number(count) || 6)) }).map(() => `
                 <div class="omr-digit-col">
-                    <div class="omr-digit-input"></div>
-                    ${digits.map(d => `<span class="omr-bub">${toBnDigits(d)}</span>`).join('')}
+                    <div class="omr-digit-input" style="border-color:${bc};"></div>
+                    ${digits.map(d => `<span class="omr-bub${shapeCls}" style="border-color:${bc};">${fmtDigit(d)}</span>`).join('')}
                 </div>
             `).join('');
-            const setBubs = setOpts.map(lbl => `
-                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
-                    <span class="omr-bub omr-bub-lg">${esc(lbl)}</span>
-                    <span style="font-size:6.5pt;font-weight:700;">${esc(lbl)}</span>
-                </div>
-            `).join('');
+
+            const setBubs = setOpts.map((lbl, sIdx) => {
+                const isFilled = Boolean(oc.fillAnswerKey && activeSet && sIdx === activeSet.index);
+                return `<div style="display:flex;flex-direction:column;align-items:center;gap:1.5px;">
+                    <span class="omr-bub omr-bub-lg${shapeCls}${isFilled ? ' is-filled' : ''}" style="border-color:${bc};${isFilled ? `background:${ac} !important;border-color:${ac} !important;` : ''}">${esc(oc.optLabelMode === 'empty' ? '' : lbl)}</span>
+                    <span style="font-size:6.5pt;font-weight:700;color:${ac};">${esc(lbl)}</span>
+                </div>`;
+            }).join('');
+
+            const topBoxes = [];
+            const topColsTemplate = [];
+            if (oc.showInfo) {
+                topColsTemplate.push('1.25fr');
+                topBoxes.push(`
+                    <div class="omr-box" style="border-color:${bc};">
+                        <div class="omr-box-title" style="background:${boxBg};border-color:${bc};color:${ac};">শিক্ষার্থীর তথ্য</div>
+                        <div class="omr-info-line"><span>নাম:</span><span></span></div>
+                        <div class="omr-info-line"><span>রোল / আইডি:</span><span></span></div>
+                        <div class="omr-info-line"><span>শাখা / শ্রেণি:</span><span>${esc(h.className || '')}</span></div>
+                        <div class="omr-info-line"><span>তারিখ:</span><span></span></div>
+                        ${oc.showSig ? `<div style="display:flex;justify-content:space-between;margin-top:6mm;font-size:6.8pt;border-top:0.7px solid #64748b;padding-top:1mm;"><span>শিক্ষার্থীর স্বাক্ষর</span><span>পরিদর্শকের স্বাক্ষর</span></div>` : ''}
+                    </div>
+                `);
+            }
+            if (oc.showRoll) {
+                topColsTemplate.push(oc.rollDigits >= 8 ? '1.15fr' : '1fr');
+                topBoxes.push(`
+                    <div class="omr-box" style="border-color:${bc};">
+                        <div class="omr-box-title" style="background:${boxBg};border-color:${bc};color:${ac};">রোল নম্বর (বৃত্ত ভরাট করুন)</div>
+                        <div class="omr-digit-grid">${makeDigitGrid(oc.rollDigits)}</div>
+                    </div>
+                `);
+            }
+            if (oc.showReg) {
+                topColsTemplate.push(oc.regDigits >= 8 ? '1.15fr' : '1fr');
+                topBoxes.push(`
+                    <div class="omr-box" style="border-color:${bc};">
+                        <div class="omr-box-title" style="background:${boxBg};border-color:${bc};color:${ac};">রেজিস্ট্রেশন নম্বর</div>
+                        <div class="omr-digit-grid">${makeDigitGrid(oc.regDigits)}</div>
+                    </div>
+                `);
+            }
+            if (oc.showSet || oc.showMarks) {
+                topColsTemplate.push('0.78fr');
+                topBoxes.push(`
+                    <div class="omr-box" style="border-color:${bc};display:flex;flex-direction:column;justify-content:space-between;gap:2mm;">
+                        ${oc.showSet ? `<div>
+                            <div class="omr-box-title" style="background:${boxBg};border-color:${bc};color:${ac};">সেট কোড</div>
+                            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2.2mm;margin-top:2.5mm;">${setBubs}</div>
+                        </div>` : ''}
+                        ${oc.showMarks ? `<div style="${oc.showSet ? `border-top:0.8px solid ${bc};padding-top:1.8mm;` : ''}text-align:center;">
+                            <div style="font-size:7pt;font-weight:700;color:${ac};">প্রাপ্ত নম্বর</div>
+                            <div style="height:8.5mm;border:0.8px solid #94a3b8;margin-top:1mm;border-radius:2px;"></div>
+                        </div>` : ''}
+                    </div>
+                `);
+            }
+
+            const titleText = (oc.title || '').trim() || h.instName || 'OMR উত্তরপত্র (Answer Sheet)';
+            const subText = (oc.subtitle || '').trim() || [h.examName, h.subject ? 'বিষয়: ' + h.subject : '', h.className ? 'শ্রেণি: ' + h.className : ''].filter(Boolean).join(' • ');
+            const timingTicks = Array.from({ length: 24 }).map(() => '<span class="omr-timing-tick"></span>').join('');
+            const presetCls = `omr-preset-${oc.preset || 'board'}`;
+            const headerStyleExtra = oc.preset === 'modern' ? `background:${boxBg};border-bottom-color:${ac};` : `border-bottom-color:${bc};`;
+            const cssVars = `--omr-bub-sz:${Number(oc.bubbleSize) || 4.8}mm;--omr-bub-gap:${Number(oc.bubbleGap) || 1.8}mm;--omr-row-pad:${Number(oc.rowPadding) || 0.7}mm;--omr-fs:${Number(oc.fontSize) || 7.8}pt;`;
+
             return `
-                <div class="paper-sheet size-${st.paperSize} orient-${st.orientation} omr-sheet" style="background:#ffffff !important;padding:12mm 13mm;font-family:'${esc(st.headerFont)}','Anek Bangla',sans-serif;">
-                    <div class="omr-corner tl"></div><div class="omr-corner tr"></div>
-                    <div class="omr-corner bl"></div><div class="omr-corner br"></div>
-                    <div class="omr-header">
-                        <div class="omr-title">${esc(h.instName || 'OMR উত্তরপত্র (Answer Sheet)')}</div>
-                        <div class="omr-sub">${esc(h.examName || '')}${h.subject ? ' • বিষয়: ' + esc(h.subject) : ''}${h.className ? ' • শ্রেণি: ' + esc(h.className) : ''}</div>
-                    </div>
-                    <div class="omr-top-grid">
-                        <div class="omr-box">
-                            <div class="omr-box-title">শিক্ষার্থীর তথ্য</div>
-                            <div class="omr-info-line"><span>নাম:</span><span></span></div>
-                            <div class="omr-info-line"><span>রোল / আইডি:</span><span></span></div>
-                            <div class="omr-info-line"><span>শাখা / শ্রেণি:</span><span>${esc(h.className || '')}</span></div>
-                            <div class="omr-info-line"><span>তারিখ:</span><span></span></div>
-                            <div style="display:flex;justify-content:space-between;margin-top:7mm;font-size:7pt;border-top:0.7px solid #64748b;padding-top:1mm;">
-                                <span>শিক্ষার্থীর স্বাক্ষর</span><span>পরিদর্শকের স্বাক্ষর</span>
-                            </div>
+                <div class="paper-sheet size-${st.paperSize} orient-${st.orientation} omr-sheet ${presetCls}" style="background:#ffffff !important;padding:${Number(oc.paddingV) || 11}mm ${Number(oc.paddingH) || 12}mm;font-family:'${esc(fontFam)}','Anek Bangla',sans-serif;${cssVars}">
+                    ${oc.showCorner ? '<div class="omr-corner tl"></div><div class="omr-corner tr"></div><div class="omr-corner bl"></div><div class="omr-corner br"></div>' : ''}
+                    ${oc.showTiming ? `<div class="omr-timing-track left">${timingTicks}</div><div class="omr-timing-track right">${timingTicks}</div>` : ''}
+                    ${oc.showHeader ? `
+                    <div class="omr-header" style="${headerStyleExtra}">
+                        ${(oc.showLogo && h.logoDataUrl) ? `<img src="${h.logoDataUrl}" class="omr-header-logo" alt="Logo">` : ''}
+                        <div class="omr-header-text">
+                            <div class="omr-title" style="color:${ac};">${esc(titleText)}${oc.fillAnswerKey ? ` <span style="font-size:8.5pt;padding:1px 6px;border-radius:3px;border:1px solid ${ac};vertical-align:middle;">সমাধানকৃত — ${state.setLabelStyle === 'en' ? 'Set ' : 'সেট '}${esc(activeSet?.label || '')}</span>` : ''}</div>
+                            ${subText ? `<div class="omr-sub">${esc(subText)}</div>` : ''}
                         </div>
-                        <div class="omr-box">
-                            <div class="omr-box-title">রোল নম্বর (বৃত্ত ভরাট করুন)</div>
-                            <div class="omr-digit-grid">${rollCols}</div>
-                        </div>
-                        <div class="omr-box" style="display:flex;flex-direction:column;justify-content:space-between;">
-                            <div>
-                                <div class="omr-box-title">সেট কোড</div>
-                                <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2.5mm;margin-top:3mm;">${setBubs}</div>
-                            </div>
-                            <div style="border-top:0.8px solid #0f172a;padding-top:2mm;text-align:center;">
-                                <div style="font-size:7pt;font-weight:700;">প্রাপ্ত নম্বর</div>
-                                <div style="height:8mm;border:0.8px solid #94a3b8;margin-top:1mm;border-radius:2px;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="omr-answer-zone">
-                        <div style="font-size:8pt;font-weight:700;margin-bottom:2mm;display:flex;justify-content:space-between;">
-                            <span>সঠিক উত্তরের বৃত্তটি কালো বা নীল বলপয়েন্ট কলম দিয়ে সম্পূর্ণ ভরাট করুন (●)</span>
-                            <span>মোট প্রশ্ন: ${formatQNum(totalQ)}${Number(state.negativeMark) > 0 ? ' • নেগেটিভ: -' + state.negativeMark : ''}</span>
+                    </div>` : ''}
+                    ${topBoxes.length ? `<div class="omr-top-grid" style="grid-template-columns:${topColsTemplate.join(' ')};">${topBoxes.join('')}</div>` : ''}
+                    ${oc.showSample ? `
+                    <div class="omr-sample-strip">
+                        <span style="font-weight:700;color:${ac};">ভরাটের নিয়ম:</span>
+                        <span class="omr-sample-item">সঠিক: <span class="omr-bub${shapeCls} is-filled" style="width:3.4mm;height:3.4mm;font-size:0;background:${ac} !important;"></span></span>
+                        <span class="omr-sample-item">ভুল: <span class="omr-bub${shapeCls}" style="width:3.4mm;height:3.4mm;font-size:7pt;color:#dc2626;border-color:#dc2626;">✓</span></span>
+                        <span class="omr-sample-item"><span class="omr-bub${shapeCls}" style="width:3.4mm;height:3.4mm;font-size:7pt;color:#dc2626;border-color:#dc2626;">×</span></span>
+                        <span class="omr-sample-item"><span class="omr-bub${shapeCls}" style="width:3.4mm;height:3.4mm;background:linear-gradient(90deg,#0f172a 50%,transparent 50%);border-color:#dc2626;"></span></span>
+                    </div>` : ''}
+                    <div class="omr-answer-zone" style="border-color:${bc};">
+                        <div style="font-size:7.8pt;font-weight:700;margin-bottom:2mm;display:flex;justify-content:space-between;flex-wrap:wrap;gap:2mm;color:${ac};">
+                            <span>${esc(oc.instruction || 'সঠিক উত্তরের বৃত্তটি সম্পূর্ণ ভরাট করুন (●)')}</span>
+                            <span>মোট প্রশ্ন: ${fmtNum(totalQ)}${(oc.showNeg && Number(state.negativeMark) > 0) ? ' • নেগেটিভ: -' + state.negativeMark : ''}</span>
                         </div>
                         <div class="omr-cols-grid oc-${cols}">${colBlocks.join('')}</div>
                     </div>
+                    ${oc.showFooter ? `
                     <div class="omr-inst-note">
-                        <span>সতর্কতা: OMR শিট ভাঁজ করবেন না এবং প্রতিটি প্রশ্নে একটির বেশি বৃত্ত ভরাট করবেন না।</span>
-                        <a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:3px;">ডেভেলপার <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg> আবিদ আল জামী</a>
-                    </div>
+                        <span>${esc(oc.footerWarning || 'সতর্কতা: OMR শিট ভাঁজ করবেন না এবং প্রতিটি প্রশ্নে একটির বেশি বৃত্ত ভরাট করবেন না।')}</span>
+                        <a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:3px;flex-shrink:0;">ডেভেলপার <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg> আবিদ আল জামী</a>
+                    </div>` : ''}
                 </div>
             `;
         }
@@ -6346,7 +6681,186 @@ render();tick();tmr=setInterval(tick,1000);
                 </div>`;
         }
 
-        function initV3ProFeatures() {
+        function applyOmrPreset(preset) {
+            const def = getDefaultState().omr;
+            state.omr = state.omr || { ...def };
+            state.omr.preset = preset;
+            if (preset === 'board') {
+                Object.assign(state.omr, { accentColor: '#0f172a', borderColor: '#0f172a', boxBgColor: '#f1f5f9', rowPadding: 0.7, bubbleSize: 4.8, bubbleGap: 1.8, showReg: false, showCorner: true, showTiming: false, showSample: true, zebraGroup: true });
+            } else if (preset === 'modern') {
+                Object.assign(state.omr, { accentColor: '#1d4ed8', borderColor: '#1e40af', boxBgColor: '#eff6ff', rowPadding: 0.8, bubbleSize: 4.9, bubbleGap: 2.0, showCorner: true, showTiming: false, showSample: true, zebraGroup: true });
+            } else if (preset === 'compact') {
+                Object.assign(state.omr, { accentColor: '#0f172a', borderColor: '#334155', boxBgColor: '#f8fafc', cols: 3, rowPadding: 0.35, bubbleSize: 4.1, bubbleGap: 1.2, fontSize: 7.1, paddingV: 8, paddingH: 9, showSample: false, showReg: false, showSig: false, zebraGroup: true });
+                state.omrCols = 3;
+            } else if (preset === 'admission') {
+                Object.assign(state.omr, { accentColor: '#0f172a', borderColor: '#0f172a', boxBgColor: '#f1f5f9', rollDigits: 6, regDigits: 6, showRoll: true, showReg: true, showInfo: true, showSet: true, showMarks: true, showSig: true, showCorner: true, showTiming: true, showSample: true });
+            }
+            syncOmrControls();
+            saveState();
+            renderPreview();
+        }
+
+        function syncOmrControls() {
+            const oc = getOmrConfig();
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setVal('omrPresetSel', oc.preset || 'board');
+            setVal('omrFontSel', oc.fontFamily || 'inherit');
+            setVal('omrTitleInput', oc.title || '');
+            setVal('omrSubtitleInput', oc.subtitle || '');
+            setVal('omrInstructionInput', oc.instruction || '');
+            setVal('omrFooterWarnInput', oc.footerWarning || '');
+            setVal('omrColsAdvSel', String(oc.cols || 2));
+            setVal('omrColsSel', String(oc.cols === 3 ? 3 : 2));
+            setVal('omrQCountInput', oc.questionCount || 0);
+            setVal('omrRollDigitsSel', String(oc.rollDigits || 6));
+            setVal('omrRegDigitsSel', String(oc.regDigits || 6));
+            setVal('omrOptLabelSel', oc.optLabelMode || 'inherit');
+            setVal('omrQNumStyleSel', oc.qNumStyle || 'inherit');
+            setVal('omrBubbleShapeSel', oc.bubbleShape || 'circle');
+            setVal('omrBubbleSizeRange', oc.bubbleSize ?? 4.8);
+            setTxt('omrBubbleSizeVal', (oc.bubbleSize ?? 4.8) + 'mm');
+            setVal('omrBubbleGapRange', oc.bubbleGap ?? 1.8);
+            setTxt('omrBubbleGapVal', (oc.bubbleGap ?? 1.8) + 'mm');
+            setVal('omrRowPadRange', oc.rowPadding ?? 0.7);
+            setTxt('omrRowPadVal', (oc.rowPadding ?? 0.7) + 'mm');
+            setVal('omrFontSizeRange', oc.fontSize ?? 7.8);
+            setTxt('omrFontSizeVal', (oc.fontSize ?? 7.8) + 'pt');
+            setVal('omrPadVRange', oc.paddingV ?? 11);
+            setTxt('omrPadVVal', (oc.paddingV ?? 11) + 'mm');
+            setVal('omrPadHRange', oc.paddingH ?? 12);
+            setTxt('omrPadHVal', (oc.paddingH ?? 12) + 'mm');
+            setVal('omrAccentColor', oc.accentColor || '#0f172a');
+            setVal('omrBorderColor', oc.borderColor || '#0f172a');
+            setVal('omrBoxBgColor', oc.boxBgColor || '#f1f5f9');
+            setChk('omrShowHeaderToggle', oc.showHeader);
+            setChk('omrShowLogoToggle', oc.showLogo);
+            setChk('omrShowInfoToggle', oc.showInfo);
+            setChk('omrShowRollToggle', oc.showRoll);
+            setChk('omrShowRegToggle', oc.showReg);
+            setChk('omrShowSetToggle', oc.showSet);
+            setChk('omrShowMarksToggle', oc.showMarks);
+            setChk('omrShowSigToggle', oc.showSig);
+            setChk('omrShowCornerToggle', oc.showCorner);
+            setChk('omrShowTimingToggle', oc.showTiming);
+            setChk('omrShowSampleToggle', oc.showSample);
+            setChk('omrShowNegToggle', oc.showNeg);
+            setChk('omrZebraToggle', oc.zebraGroup);
+            setChk('omrShowFooterToggle', oc.showFooter);
+            setChk('omrFillKeyToggle', oc.fillAnswerKey);
+        }
+
+        function initOmrSettingsPanel() {
+            state.omr = getOmrConfig();
+            syncOmrControls();
+            const update = (key, val) => {
+                state.omr = { ...getOmrConfig(), [key]: val };
+                if (key === 'cols') state.omrCols = Number(val) || 2;
+                saveState();
+                renderPreview();
+            };
+            const bindInput = (id, key, isNum = false) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('input', () => update(key, isNum ? Number(el.value) : el.value));
+            };
+            const bindSel = (id, key, isNum = false) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('change', () => update(key, isNum ? Number(el.value) : el.value));
+            };
+            const bindChk = (id, key) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('change', () => update(key, el.checked));
+            };
+            const bindRange = (id, valId, key, unit) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('input', () => {
+                    const num = Number(el.value);
+                    const vEl = document.getElementById(valId);
+                    if (vEl) vEl.textContent = num + unit;
+                    update(key, num);
+                });
+            };
+
+            document.getElementById('omrPresetSel')?.addEventListener('change', e => applyOmrPreset(e.target.value));
+            bindSel('omrFontSel', 'fontFamily');
+            bindInput('omrTitleInput', 'title');
+            bindInput('omrSubtitleInput', 'subtitle');
+            bindInput('omrInstructionInput', 'instruction');
+            bindInput('omrFooterWarnInput', 'footerWarning');
+            document.getElementById('omrColsAdvSel')?.addEventListener('change', e => {
+                const c = Number(e.target.value) || 2;
+                const oldSel = document.getElementById('omrColsSel');
+                if (oldSel) oldSel.value = String(c === 3 ? 3 : 2);
+                update('cols', c);
+            });
+            bindInput('omrQCountInput', 'questionCount', true);
+            bindSel('omrRollDigitsSel', 'rollDigits', true);
+            bindSel('omrRegDigitsSel', 'regDigits', true);
+            bindSel('omrOptLabelSel', 'optLabelMode');
+            bindSel('omrQNumStyleSel', 'qNumStyle');
+            bindSel('omrBubbleShapeSel', 'bubbleShape');
+            bindRange('omrBubbleSizeRange', 'omrBubbleSizeVal', 'bubbleSize', 'mm');
+            bindRange('omrBubbleGapRange', 'omrBubbleGapVal', 'bubbleGap', 'mm');
+            bindRange('omrRowPadRange', 'omrRowPadVal', 'rowPadding', 'mm');
+            bindRange('omrFontSizeRange', 'omrFontSizeVal', 'fontSize', 'pt');
+            bindRange('omrPadVRange', 'omrPadVVal', 'paddingV', 'mm');
+            bindRange('omrPadHRange', 'omrPadHVal', 'paddingH', 'mm');
+            bindInput('omrAccentColor', 'accentColor');
+            bindInput('omrBorderColor', 'borderColor');
+            bindInput('omrBoxBgColor', 'boxBgColor');
+            bindChk('omrShowHeaderToggle', 'showHeader');
+            bindChk('omrShowLogoToggle', 'showLogo');
+            bindChk('omrShowInfoToggle', 'showInfo');
+            bindChk('omrShowRollToggle', 'showRoll');
+            bindChk('omrShowRegToggle', 'showReg');
+            bindChk('omrShowSetToggle', 'showSet');
+            bindChk('omrShowMarksToggle', 'showMarks');
+            bindChk('omrShowSigToggle', 'showSig');
+            bindChk('omrShowCornerToggle', 'showCorner');
+            bindChk('omrShowTimingToggle', 'showTiming');
+            bindChk('omrShowSampleToggle', 'showSample');
+            bindChk('omrShowNegToggle', 'showNeg');
+            bindChk('omrZebraToggle', 'zebraGroup');
+            bindChk('omrShowFooterToggle', 'showFooter');
+            bindChk('omrFillKeyToggle', 'fillAnswerKey');
+
+            document.getElementById('omrOpenPreviewBtn')?.addEventListener('click', () => {
+                state.previewView = 'omr';
+                if (window.innerWidth <= 960) {
+                    document.body.dataset.mobileView = 'preview';
+                    document.querySelectorAll('.mobile-switch button').forEach(b => b.classList.toggle('active', b.dataset.mview === 'preview'));
+                }
+                renderPreview();
+                saveState();
+                toast('OMR বাবল শিট প্রিভিউ চালু হয়েছে');
+            });
+
+            document.getElementById('pvOmrSettingsJumpBtn')?.addEventListener('click', () => {
+                if (window.innerWidth <= 960) {
+                    document.body.dataset.mobileView = 'editor';
+                    document.querySelectorAll('.mobile-switch button').forEach(b => b.classList.toggle('active', b.dataset.mview === 'editor'));
+                }
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'sets'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-sets'));
+                setTimeout(() => document.getElementById('omrSettingsCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            });
+
+            document.getElementById('omrResetSettingsBtn')?.addEventListener('click', () => {
+                state.omr = getDefaultState().omr;
+                state.omrCols = 2;
+                syncOmrControls();
+                saveState();
+                renderPreview();
+                toast('OMR সেটিংস ডিফল্টে রিসেট হয়েছে');
+            });
+        }
+
+                function initV3ProFeatures() {
             const marksEl = document.getElementById('marksPerQInput');
             const negEl = document.getElementById('negativeMarkInput');
             const omrColsEl = document.getElementById('omrColsSel');
@@ -6354,7 +6868,8 @@ render();tick();tmr=setInterval(tick,1000);
             const metaBadgeEl = document.getElementById('showQMetaBadgeToggle');
             if (marksEl) { marksEl.value = state.marksPerQ ?? 1; marksEl.addEventListener('input', () => { state.marksPerQ = Number(marksEl.value) || 1; saveState(); renderPreview(); }); }
             if (negEl) { negEl.value = String(state.negativeMark ?? 0); negEl.addEventListener('change', () => { state.negativeMark = Number(negEl.value) || 0; saveState(); renderPreview(); }); }
-            if (omrColsEl) { omrColsEl.value = String(state.omrCols ?? 2); omrColsEl.addEventListener('change', () => { state.omrCols = Number(omrColsEl.value) || 2; saveState(); renderPreview(); }); }
+            if (omrColsEl) { omrColsEl.value = String(state.omrCols ?? 2); omrColsEl.addEventListener('change', () => { const c = Number(omrColsEl.value) || 2; state.omrCols = c; state.omr = { ...getOmrConfig(), cols: c }; const adv = document.getElementById('omrColsAdvSel'); if (adv) adv.value = String(c); saveState(); renderPreview(); }); }
+            initOmrSettingsPanel();
             if (quizMinEl) { quizMinEl.value = state.quizMinutes ?? 30; quizMinEl.addEventListener('input', () => { state.quizMinutes = Number(quizMinEl.value) || 30; saveState(); }); }
             if (metaBadgeEl) { metaBadgeEl.checked = Boolean(state.showQMetaBadge); metaBadgeEl.addEventListener('change', () => { state.showQMetaBadge = metaBadgeEl.checked; saveState(); renderPreview(); }); }
 
@@ -7472,6 +7987,7 @@ button, input, select, textarea, optgroup, option,
     $('marksPerQInput').value = state.marksPerQ ?? 1;
     $('negativeMarkInput').value = String(state.negativeMark ?? 0);
     $('omrColsSel').value = String(state.omrCols ?? 2);
+    if (typeof syncOmrControls === 'function') syncOmrControls();
     $('quizMinutesInput').value = state.quizMinutes ?? 30;
     $('showQMetaBadgeToggle').checked = Boolean(state.showQMetaBadge);
   };
