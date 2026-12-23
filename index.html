@@ -1833,15 +1833,13 @@
         .m-sqrt-body { border-top: 1.1px solid currentColor; padding: 0 2px; line-height: 1.12; }
         .mcq-stem-box { margin: 2mm 0 2mm; padding: 2mm 3mm; border-left: 2.5px solid #0f172a; background: #f8fafc; font-size: 0.92em; line-height: 1.4; border-radius: 2px; break-inside: avoid; }
         .mcq-meta-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 7.2pt; font-weight: 700; padding: 0.5px 4px; border-radius: 3px; border: 0.6px solid #cbd5e1; color: #334155; background: #f8fafc; margin-left: 4px; vertical-align: middle; }
-        .inline-edit-active .mcq-q-text > span[contenteditable="true"],
-        .inline-edit-active .mcq-opt > span[contenteditable="true"] {
+        .inline-edit-active .paper-sheet [contenteditable="true"] {
             outline: 1.2px dashed rgba(37, 99, 235, 0.55);
             border-radius: 2px;
             cursor: text;
             transition: background 0.12s;
         }
-        .inline-edit-active .mcq-q-text > span[contenteditable="true"]:focus,
-        .inline-edit-active .mcq-opt > span[contenteditable="true"]:focus {
+        .inline-edit-active .paper-sheet [contenteditable="true"]:focus {
             outline: 1.5px solid #2563eb;
             background: rgba(37, 99, 235, 0.08);
         }
@@ -2628,6 +2626,29 @@
                             <span>কলামের মাঝে বিভাজক রেখা দেখান</span>
                             <input type="checkbox" id="colRuleToggle" checked>
                         </label>
+                        <div class="grid-3">
+                            <div class="field">
+                                <label for="colRuleStyleSel">রেখার ধরন</label>
+                                <select id="colRuleStyleSel">
+                                    <option value="solid">সলিড</option>
+                                    <option value="dotted">ডটেড</option>
+                                    <option value="dashed">ড্যাশড</option>
+                                    <option value="double">ডাবল</option>
+                                    <option value="groove">গ্রুভ</option>
+                                    <option value="ridge">রিজ</option>
+                                    <option value="inset">ইনসেট</option>
+                                    <option value="outset">আউটসেট</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="colRuleWidthRange">রেখার পুরুত্ব <span class="val-chip" id="colRuleWidthVal">0.8pt</span></label>
+                                <input type="range" id="colRuleWidthRange" min="0.5" max="5" step="0.25" value="0.8">
+                            </div>
+                            <div class="field">
+                                <label for="colRuleColorInput">রেখার রঙ</label>
+                                <input type="color" id="colRuleColorInput" value="#94a3b8">
+                            </div>
+                        </div>
                         <div class="grid-2">
                             <div class="field">
                                 <label for="marginVRange">উপর-নিচ মার্জিন <span class="val-chip" id="marginVVal">12mm</span></label>
@@ -3607,6 +3628,9 @@
                     orientation: 'portrait',
                     colCount: 2,
                     colRule: true,
+                    colRuleStyle: 'solid',
+                    colRuleWidth: 0.8,
+                    colRuleColor: '#94a3b8',
                     optLayout: 'grid2',
                     headerStyle: 'boxed',
                     pageBorder: 'none',
@@ -3766,41 +3790,50 @@
         function buildGeneratedSets() {
             const sets = [];
             const baseQs = state.questions.slice(0, state.totalQuestions);
+            const buildItems = (orderedQs, rng, isOriginal) => orderedQs.map((q, qIdx) => {
+                const rawOpts = [{ text: q.correct, isCorrect: true }];
+                (q.distractors || []).forEach(d => rawOpts.push({ text: d, isCorrect: false }));
+                const opts = (!isOriginal && state.shuffleOptions) ? seededShuffle(rawOpts, rng) : rawOpts;
+                const correctIndex = opts.findIndex(o => o.isCorrect);
+                return {
+                    id: q.id,
+                    num: qIdx + 1,
+                    text: q.text,
+                    options: opts,
+                    correctIndex,
+                    correctLabel: getOptionLabel(correctIndex, state.optionStyle),
+                    correctText: q.correct,
+                    optLayout: q.optLayout || 'auto',
+                    align: q.align || 'auto',
+                    pageBreakBefore: Boolean(q.pageBreakBefore),
+                    imageDataUrl: q.imageDataUrl || '',
+                    imageWidthMm: q.imageWidthMm || 52,
+                    groupId: q.groupId || '',
+                    stemText: q.stemText || '',
+                    qType: q.qType || '',
+                    statements: Array.isArray(q.statements) ? [...q.statements] : [],
+                    multiPrompt: q.multiPrompt !== undefined ? q.multiPrompt : 'নিচের কোনটি সঠিক?',
+                    topic: q.topic || '',
+                    difficulty: q.difficulty || '',
+                    marks: q.marks !== undefined && q.marks !== '' ? Number(q.marks) : (Number(state.marksPerQ) || 1)
+                };
+            });
+
+            sets.push({
+                index: 0,
+                label: state.setLabelStyle === 'en' ? 'Original' : 'আসল',
+                isOriginal: true,
+                items: buildItems([...baseQs], null, true)
+            });
+
             for (let s = 0; s < state.setCount; s++) {
                 const rng = mulberry32(state.shuffleSeed + s * 7919);
-                const orderedQs = state.shuffleQuestions && s >= 0 ? shuffleQuestionsWithGroups(baseQs, rng) : [...baseQs];
-                const items = orderedQs.map((q, qIdx) => {
-                    const rawOpts = [{ text: q.correct, isCorrect: true }];
-                    (q.distractors || []).forEach(d => rawOpts.push({ text: d, isCorrect: false }));
-                    const opts = state.shuffleOptions ? seededShuffle(rawOpts, rng) : rawOpts;
-                    const correctIndex = opts.findIndex(o => o.isCorrect);
-                    return {
-                        id: q.id,
-                        num: qIdx + 1,
-                        text: q.text,
-                        options: opts,
-                        correctIndex,
-                        correctLabel: getOptionLabel(correctIndex, state.optionStyle),
-                        correctText: q.correct,
-                        optLayout: q.optLayout || 'auto',
-                        align: q.align || 'auto',
-                        pageBreakBefore: Boolean(q.pageBreakBefore),
-                        imageDataUrl: q.imageDataUrl || '',
-                        imageWidthMm: q.imageWidthMm || 52,
-                        groupId: q.groupId || '',
-                        stemText: q.stemText || '',
-                        qType: q.qType || '',
-                        statements: Array.isArray(q.statements) ? [...q.statements] : [],
-                        multiPrompt: q.multiPrompt !== undefined ? q.multiPrompt : 'নিচের কোনটি সঠিক?',
-                        topic: q.topic || '',
-                        difficulty: q.difficulty || '',
-                        marks: q.marks !== undefined && q.marks !== '' ? Number(q.marks) : (Number(state.marksPerQ) || 1)
-                    };
-                });
+                const orderedQs = state.shuffleQuestions ? shuffleQuestionsWithGroups(baseQs, rng) : [...baseQs];
                 sets.push({
-                    index: s,
+                    index: s + 1,
                     label: getSetLabel(s),
-                    items
+                    isOriginal: false,
+                    items: buildItems(orderedQs, rng, false)
                 });
             }
             return sets;
@@ -3975,6 +4008,7 @@
                                      st.pageBorder === 'double' ? `border:3pt double ${bCol};` :
                                      st.pageBorder === 'dashed' ? `border:1.2pt dashed ${bCol};` : '';
 
+            const editableAttr = (typeof pvState !== 'undefined' && pvState.inlineEdit) ? 'contenteditable="true" spellcheck="false"' : '';
             const isBanner = st.headerStyle === 'banner';
             const hdrBg = isBanner ? (st.accentPrintColor || '#0f172a') : (st.headerBgColor || '#ffffff');
             const hdrLineCls = h.showHeaderLine === false ? 'no-hdr-line' : '';
@@ -3984,26 +4018,26 @@
                     <div class="eh-top pos-${h.logoPos}">
                         ${h.logoPos === 'right' ? logoRight : logoLeft}
                         <div class="eh-title-block" style="text-align:${st.headerAlign || 'center'};">
-                            ${h.showInstName !== false && h.instName ? `<div class="eh-inst" style="font-size:${st.titleFontSize}pt;color:${st.accentPrintColor};">${escBr(h.instName)}</div>` : ''}
-                            ${h.showAddr !== false && h.instAddr ? `<div class="eh-addr" style="font-size:${Math.max(7.5, st.metaFontSize - 0.5)}pt;">${escBr(h.instAddr)}</div>` : ''}
-                            ${h.showExamName !== false && h.examName ? `<div class="eh-exam-name" style="font-size:${st.metaFontSize + 1.5}pt;color:${st.accentPrintColor};">${escBr(h.examName)}</div>` : ''}
+                            ${h.showInstName !== false && h.instName ? `<div class="eh-inst" ${editableAttr} data-inline-role="header" data-inline-key="instName" style="font-size:${st.titleFontSize}pt;color:${st.accentPrintColor};">${escBr(h.instName)}</div>` : ''}
+                            ${h.showAddr !== false && h.instAddr ? `<div class="eh-addr" ${editableAttr} data-inline-role="header" data-inline-key="instAddr" style="font-size:${Math.max(7.5, st.metaFontSize - 0.5)}pt;">${escBr(h.instAddr)}</div>` : ''}
+                            ${h.showExamName !== false && h.examName ? `<div class="eh-exam-name" ${editableAttr} data-inline-role="header" data-inline-key="examName" style="font-size:${st.metaFontSize + 1.5}pt;color:${st.accentPrintColor};">${escBr(h.examName)}</div>` : ''}
                         </div>
                         ${h.logoPos === 'both' ? logoRight : ''}
                     </div>
                     ${hasMetaRow ? `
                     <div class="eh-meta" style="font-family:'${esc(st.metaFont || st.headerFont)}','Anek Bangla',sans-serif;font-size:${st.metaFontSize}pt;justify-content:${st.metaAlign || 'space-between'};${h.showMetaDivider === false ? 'border-top:none;' : `border-top-color:${bCol}55;`}">
-                        ${h.showSubject !== false ? `<span>${esc(h.lblSubject || 'বিষয়:')} ${esc(h.subject || '—')}</span>` : ''}
-                        ${h.showClass !== false && h.className ? `<span>${esc(h.lblClass || 'শ্রেণি:')} ${esc(h.className)}</span>` : ''}
-                        ${h.showTime !== false ? `<span>${esc(h.lblTime || 'সময়:')} ${esc(h.time || '—')}</span>` : ''}
-                        ${h.showMarks !== false ? `<span>${esc(h.lblMarks || 'পূর্ণমান:')} ${esc(h.marks || '—')}</span>` : ''}
+                        ${h.showSubject !== false ? `<span><span ${editableAttr} data-inline-role="header" data-inline-key="lblSubject">${esc(h.lblSubject || 'বিষয়:')}</span> <span ${editableAttr} data-inline-role="header" data-inline-key="subject">${esc(h.subject || '—')}</span></span>` : ''}
+                        ${h.showClass !== false && h.className ? `<span><span ${editableAttr} data-inline-role="header" data-inline-key="lblClass">${esc(h.lblClass || 'শ্রেণি:')}</span> <span ${editableAttr} data-inline-role="header" data-inline-key="className">${esc(h.className)}</span></span>` : ''}
+                        ${h.showTime !== false ? `<span><span ${editableAttr} data-inline-role="header" data-inline-key="lblTime">${esc(h.lblTime || 'সময়:')}</span> <span ${editableAttr} data-inline-role="header" data-inline-key="time">${esc(h.time || '—')}</span></span>` : ''}
+                        ${h.showMarks !== false ? `<span><span ${editableAttr} data-inline-role="header" data-inline-key="lblMarks">${esc(h.lblMarks || 'পূর্ণমান:')}</span> <span ${editableAttr} data-inline-role="header" data-inline-key="marks">${esc(h.marks || '—')}</span></span>` : ''}
                         ${h.showSetBadge ? `<span class="eh-set-pill" style="border-color:${bCol};color:${st.accentPrintColor};">${esc(setBadgeText)}</span>` : ''}
                     </div>` : ''}
                     ${h.showStudentLine ? `
                     <div class="eh-student-line" style="font-size:${Math.max(8, st.metaFontSize - 0.5)}pt;">
-                        <span>${esc(h.lblStudent || 'শিক্ষার্থীর নাম:')} </span>
-                        <span style="max-width:45mm;">${esc(h.lblRoll || 'রোল:')} </span>
+                        <span ${editableAttr} data-inline-role="header" data-inline-key="lblStudent">${esc(h.lblStudent || 'শিক্ষার্থীর নাম:')} </span>
+                        <span ${editableAttr} data-inline-role="header" data-inline-key="lblRoll" style="max-width:45mm;">${esc(h.lblRoll || 'রোল:')} </span>
                     </div>` : ''}
-                    ${h.showNote !== false && h.note ? `<div class="eh-note" style="font-family:'${esc(st.metaFont || st.bodyFont)}','Anek Bangla',sans-serif;font-size:${Math.max(7.5, st.metaFontSize - 0.5)}pt;text-align:${st.noteAlign || 'left'};border-left-color:${st.accentPrintColor};">${esc(h.lblNote || 'দ্রষ্টব্য:')} ${escBr(h.note)}</div>` : ''}
+                    ${h.showNote !== false && h.note ? `<div class="eh-note" style="font-family:'${esc(st.metaFont || st.bodyFont)}','Anek Bangla',sans-serif;font-size:${Math.max(7.5, st.metaFontSize - 0.5)}pt;text-align:${st.noteAlign || 'left'};border-left-color:${st.accentPrintColor};"><span ${editableAttr} data-inline-role="header" data-inline-key="lblNote">${esc(h.lblNote || 'দ্রষ্টব্য:')}</span> <span ${editableAttr} data-inline-role="header" data-inline-key="note">${escBr(h.note)}</span></div>` : ''}
                 </div>
             `;
 
@@ -4044,21 +4078,21 @@
                 if (gid && groupStemMap.has(gid) && !renderedGroupsOnPage.has(gid)) {
                     renderedGroupsOnPage.add(gid);
                     const gNums = groupNumsMap.get(gid) || [item.num];
+                    const stemOwner = (setObj.items || []).find(x => (x.groupId || '').trim() === gid && (x.stemText || '').trim()) || item;
                     stemHTML = `<div class="mcq-stem-box" style="border-left-color:${st.accentPrintColor};">
                         <div class="mcq-stem-instruction">${esc(formatRangeInstruction(gNums))}</div>
-                        <div>${formatMathText(groupStemMap.get(gid))}</div>
+                        <div ${editableAttr} data-inline-role="stem" data-inline-qid="${esc(stemOwner.id || '')}">${formatMathText(groupStemMap.get(gid))}</div>
                     </div>`;
                 } else if (!gid && (item.stemText || '').trim()) {
-                    stemHTML = `<div class="mcq-stem-box" style="border-left-color:${st.accentPrintColor};">${formatMathText(item.stemText)}</div>`;
+                    stemHTML = `<div class="mcq-stem-box" ${editableAttr} data-inline-role="stem" data-inline-qid="${esc(item.id || '')}" style="border-left-color:${st.accentPrintColor};">${formatMathText(item.stemText)}</div>`;
                 }
-                const validStmts = Array.isArray(item.statements) ? item.statements.filter(x => (x || '').trim()) : [];
+                const validStmts = Array.isArray(item.statements) ? item.statements.map((x, idx) => ({ txt: x, idx })).filter(o => (o.txt || '').trim()) : [];
                 const stmtsHTML = validStmts.length ? `
                     <div class="mcq-statements" style="font-family:'${esc(st.qFont || st.bodyFont)}','Tiro Bangla','Anek Bangla',serif;font-size:${Math.max(7.5, st.qFontSize - 0.3)}pt;line-height:${st.lineHeight};color:${st.qTextColor};">
-                        ${validStmts.map((stxt, si) => `<div class="mcq-stmt-row"><span class="mcq-stmt-lbl">${ROMAN_NUMS[si] || (si + 1)}.</span><span>${formatMathText(stxt)}</span></div>`).join('')}
+                        ${validStmts.map((o, si) => `<div class="mcq-stmt-row"><span class="mcq-stmt-lbl">${ROMAN_NUMS[si] || (si + 1)}.</span><span ${editableAttr} data-inline-role="stmt" data-inline-qid="${esc(item.id || '')}" data-inline-si="${o.idx}">${formatMathText(o.txt)}</span></div>`).join('')}
                     </div>
-                    ${item.multiPrompt ? `<div class="mcq-multi-prompt" style="font-family:'${esc(st.qFont || st.bodyFont)}','Tiro Bangla','Anek Bangla',serif;font-size:${st.qFontSize}pt;color:${st.qTextColor};">${formatMathText(item.multiPrompt)}</div>` : ''}
+                    ${item.multiPrompt ? `<div class="mcq-multi-prompt" ${editableAttr} data-inline-role="multiPrompt" data-inline-qid="${esc(item.id || '')}" style="font-family:'${esc(st.qFont || st.bodyFont)}','Tiro Bangla','Anek Bangla',serif;font-size:${st.qFontSize}pt;color:${st.qTextColor};">${formatMathText(item.multiPrompt)}</div>` : ''}
                 ` : '';
-                const editableAttr = (typeof pvState !== 'undefined' && pvState.inlineEdit) ? 'contenteditable="true" spellcheck="false"' : '';
                 return `
                 ${stemHTML}
                 <div class="mcq-item${st.qDivider ? ' has-divider' : ''}" style="margin-bottom:${st.qGap}px;" data-item-qid="${esc(item.id || '')}">
@@ -4088,18 +4122,18 @@
                             const hm = pOvr.hdrMode || 'default';
                             if (hideRunningHdr || hm === 'none') return '';
                             if (hm === 'full') return headerHTML;
-                            if (hm === 'custom' && pOvr.customHdr) return `<div class="exam-header hs-minimal" style="font-family:'${esc(st.headerFont)}','Anek Bangla',sans-serif;display:flex;justify-content:space-between;align-items:center;font-size:${st.metaFontSize + 1}pt;font-weight:700;color:${st.accentPrintColor};"><span>${escBr(pOvr.customHdr)}</span><span class="eh-set-pill">${esc(setBadgeText)}</span></div>`;
+                            if (hm === 'custom' && pOvr.customHdr) return `<div class="exam-header hs-minimal" style="font-family:'${esc(st.headerFont)}','Anek Bangla',sans-serif;display:flex;justify-content:space-between;align-items:center;font-size:${st.metaFontSize + 1}pt;font-weight:700;color:${st.accentPrintColor};"><span ${editableAttr} data-inline-role="pageOvr" data-inline-pkey="${esc(pKey)}" data-inline-key="customHdr">${escBr(pOvr.customHdr)}</span><span class="eh-set-pill">${esc(setBadgeText)}</span></div>`;
                             if (hm === 'mini') return `<div class="exam-header hs-minimal" style="font-family:'${esc(st.headerFont)}','Anek Bangla',sans-serif;display:flex;justify-content:space-between;align-items:center;font-size:${st.metaFontSize}pt;font-weight:700;"><span>${esc(h.instName || h.examName || 'প্রশ্নপত্র')} — ${esc(h.subject || '')}</span><span class="eh-set-pill">${esc(setBadgeText)}</span></div>`;
                             if (showFullHeader) return headerHTML;
                             if (h.repeatHeaderMode === 'none') return '';
                             if (h.repeatHeaderMode === 'full') return headerHTML;
                             return `<div class="exam-header hs-minimal" style="font-family:'${esc(st.headerFont)}','Anek Bangla',sans-serif;display:flex;justify-content:space-between;align-items:center;font-size:${st.metaFontSize}pt;font-weight:700;"><span>${esc(h.instName || h.examName || 'প্রশ্নপত্র')} — ${esc(h.subject || '')}</span><span class="eh-set-pill">${esc(setBadgeText)}</span></div>`;
                         })()}
-                        ${pOvr.topNote ? `<div class="eh-note" style="margin:0 0 3mm;font-size:${Math.max(8, st.metaFontSize)}pt;border-left-color:${st.accentPrintColor};">${escBr(pOvr.topNote)}</div>` : ''}
-                        <div class="mcq-body cols-${st.colCount} ${st.colRule && st.colCount > 1 ? 'col-rule' : ''}" style="column-gap:${st.colGap ?? 7}mm;column-rule-color:${bCol}66;font-size:${Math.round(pgScale * 100)}%;">
+                        ${pOvr.topNote ? `<div class="eh-note" ${editableAttr} data-inline-role="pageOvr" data-inline-pkey="${esc(pKey)}" data-inline-key="topNote" style="margin:0 0 3mm;font-size:${Math.max(8, st.metaFontSize)}pt;border-left-color:${st.accentPrintColor};">${escBr(pOvr.topNote)}</div>` : ''}
+                        <div class="mcq-body cols-${st.colCount} ${st.colRule && st.colCount > 1 ? 'col-rule' : ''}" style="column-gap:${st.colGap ?? 7}mm;column-rule:${st.colRule && st.colCount > 1 ? `${st.colRuleWidth ?? 0.8}pt ${st.colRuleStyle || 'solid'} ${st.colRuleColor || '#94a3b8'}` : 'none'};font-size:${Math.round(pgScale * 100)}%;">
                             ${questionsHTML}
                         </div>
-                        ${pOvr.bottomNote ? `<div style="margin-top:2mm;padding-top:1.5mm;font-size:${Math.max(8, st.metaFontSize)}pt;color:#1e293b;">${escBr(pOvr.bottomNote)}</div>` : ''}
+                        ${pOvr.bottomNote ? `<div ${editableAttr} data-inline-role="pageOvr" data-inline-pkey="${esc(pKey)}" data-inline-key="bottomNote" style="margin-top:2mm;padding-top:1.5mm;font-size:${Math.max(8, st.metaFontSize)}pt;color:#1e293b;">${escBr(pOvr.bottomNote)}</div>` : ''}
                         ${(() => {
                             const fm = pOvr.ftrMode || 'default';
                             if (fm === 'none') return '';
@@ -4107,7 +4141,7 @@
                             if (!shouldShow) return '';
                             const fText = fm === 'custom' ? (pOvr.customFtr || '') : (h.footerText || '');
                             return `<div class="sheet-footer" style="font-family:'${esc(st.footerFont || st.headerFont)}','Anek Bangla',sans-serif;font-size:${st.footerSize ?? 8.5}pt;justify-content:${st.footerAlign || 'space-between'};gap:4mm;${st.showFooterLine === false ? 'border-top:none;' : `border-top-color:${bCol}55;`}">
-                                <span>${escBr(fText)}</span>
+                                <span ${editableAttr} data-inline-role="${fm === 'custom' ? 'pageOvr' : 'header'}" ${fm === 'custom' ? `data-inline-pkey="${esc(pKey)}" data-inline-key="customFtr"` : 'data-inline-key="footerText"'}>${escBr(fText)}</span>
                                 <span>${esc(setBadgeText)}${h.showPageNumInFooter !== false ? ` • পৃষ্ঠা ${formatQNum(pageNum)} / ${formatQNum(totalPages)}` : ''}</span>
                             </div>`;
                         })()}
@@ -4202,6 +4236,7 @@
             showGuides: false,
             spreadMode: false,
             fullscreen: false,
+            inlineEdit: true,
             hiddenPages: {},
             pageOverrides: {}
         };
@@ -4267,7 +4302,7 @@
             const switcher = document.getElementById('setSwitcherBar');
             switcher.innerHTML = sets.map(s => `
                 <button type="button" class="chip ${s.index === state.activeSetIdx ? 'active' : ''}" data-set-idx="${s.index}">
-                    ${state.setLabelStyle === 'en' ? `Set ${s.label}` : `সেট ${s.label}`}
+                    ${s.isOriginal ? (state.setLabelStyle === 'en' ? 'Original Set' : 'আসল সেট') : (state.setLabelStyle === 'en' ? `Set ${s.label}` : `সেট ${s.label}`)}
                 </button>
             `).join('');
             switcher.querySelectorAll('[data-set-idx]').forEach(btn => {
@@ -4690,6 +4725,10 @@
             document.getElementById('orientationSel').value = st.orientation;
             document.getElementById('colCountSel').value = st.colCount;
             document.getElementById('colRuleToggle').checked = st.colRule;
+            document.getElementById('colRuleStyleSel').value = st.colRuleStyle || 'solid';
+            document.getElementById('colRuleWidthRange').value = st.colRuleWidth ?? 0.8;
+            document.getElementById('colRuleWidthVal').textContent = (st.colRuleWidth ?? 0.8) + 'pt';
+            document.getElementById('colRuleColorInput').value = st.colRuleColor || '#94a3b8';
             document.getElementById('optLayoutSel').value = st.optLayout;
             document.getElementById('headerStyleSel').value = st.headerStyle;
             document.getElementById('pageBorderSel').value = st.pageBorder;
@@ -5255,6 +5294,14 @@
             bindStyleSel('orientationSel', 'orientation');
             bindStyleSel('colCountSel', 'colCount', true);
             bindStyleSel('colRuleToggle', 'colRule', false, true);
+            bindStyleSel('colRuleStyleSel', 'colRuleStyle');
+            bindRange('colRuleWidthRange', 'colRuleWidthVal', 'colRuleWidth', 'pt');
+            bindStyleSel('colRuleColorInput', 'colRuleColor');
+            document.getElementById('colRuleColorInput').addEventListener('input', e => {
+                state.style.colRuleColor = e.target.value;
+                renderPreview();
+                saveState();
+            });
             bindStyleSel('optLayoutSel', 'optLayout');
             bindStyleSel('headerStyleSel', 'headerStyle');
             bindStyleSel('pageBorderSel', 'pageBorder');
@@ -5854,7 +5901,7 @@
             const cols = Number(state.omrCols) === 3 ? 3 : 2;
             const totalQ = Math.min(state.totalQuestions, state.questions.length);
             const optCount = Math.max(2, Math.min(6, Number(state.defaultOptions) || 4));
-            const setOpts = [];
+            const setOpts = [state.setLabelStyle === 'en' ? 'Orig' : 'আসল'];
             for (let s = 0; s < state.setCount; s++) setOpts.push(getSetLabel(s));
             const digits = [0,1,2,3,4,5,6,7,8,9];
             const perCol = Math.ceil(totalQ / cols);
@@ -6313,6 +6360,8 @@ render();tick();tmr=setInterval(tick,1000);
 
             const inlineBtn = document.getElementById('pvInlineEditBtn');
             if (inlineBtn) {
+                inlineBtn.classList.toggle('active', Boolean(pvState.inlineEdit));
+                document.getElementById('previewStage').classList.toggle('inline-edit-active', Boolean(pvState.inlineEdit));
                 inlineBtn.addEventListener('click', () => {
                     pvState.inlineEdit = !pvState.inlineEdit;
                     inlineBtn.classList.toggle('active', pvState.inlineEdit);
@@ -6324,13 +6373,36 @@ render();tick();tmr=setInterval(tick,1000);
             document.getElementById('previewZoomInner').addEventListener('focusout', e => {
                 const el = e.target;
                 if (!el || !el.dataset || !el.dataset.inlineRole) return;
+                const role = el.dataset.inlineRole;
+                const val = (el.innerText || '').trim();
+                if (role === 'header') {
+                    const key = el.dataset.inlineKey;
+                    if (key) state.header[key] = val;
+                    saveState();
+                    syncSidebarInputs();
+                    return;
+                }
+                if (role === 'pageOvr') {
+                    const pKey = el.dataset.inlinePkey;
+                    const key = el.dataset.inlineKey;
+                    if (pKey && key) {
+                        pvState.pageOverrides[pKey] = pvState.pageOverrides[pKey] || {};
+                        pvState.pageOverrides[pKey][key] = val;
+                    }
+                    return;
+                }
                 const qid = el.dataset.inlineQid;
                 const q = state.questions.find(item => item.id === qid);
                 if (!q) return;
-                const val = (el.innerText || '').trim();
-                if (el.dataset.inlineRole === 'q') q.text = val;
-                else if (el.dataset.inlineRole === 'correct') q.correct = val;
-                else if (el.dataset.inlineRole === 'dist') {
+                if (role === 'q') q.text = val;
+                else if (role === 'stem') q.stemText = val;
+                else if (role === 'stmt') {
+                    const si = Number(el.dataset.inlineSi);
+                    if (Array.isArray(q.statements) && si >= 0) q.statements[si] = val;
+                }
+                else if (role === 'multiPrompt') q.multiPrompt = val;
+                else if (role === 'correct') q.correct = val;
+                else if (role === 'dist') {
                     const orig = el.dataset.inlineOrig;
                     const idx = (q.distractors || []).findIndex(d => d === orig);
                     if (idx >= 0) q.distractors[idx] = val;
@@ -7349,8 +7421,22 @@ button, input, select, textarea, optgroup, option,
   document.addEventListener('focusin', e => {
     const d = e.target.dataset;
     if (!d?.inlineRole) return;
+    if (d.inlineRole === 'header') {
+      e.target.textContent = state.header[d.inlineKey] ?? '';
+      return;
+    }
+    if (d.inlineRole === 'pageOvr') {
+      e.target.textContent = (pvState.pageOverrides[d.inlinePkey] || {})[d.inlineKey] ?? '';
+      return;
+    }
     const q = state.questions.find(x => x.id === d.inlineQid);
-    if (q) e.target.textContent = d.inlineRole === 'q' ? q.text : d.inlineRole === 'correct' ? q.correct : d.inlineOrig;
+    if (!q) return;
+    if (d.inlineRole === 'q') e.target.textContent = q.text;
+    else if (d.inlineRole === 'stem') e.target.textContent = q.stemText || '';
+    else if (d.inlineRole === 'stmt') e.target.textContent = (q.statements || [])[Number(d.inlineSi)] || '';
+    else if (d.inlineRole === 'multiPrompt') e.target.textContent = q.multiPrompt || '';
+    else if (d.inlineRole === 'correct') e.target.textContent = q.correct;
+    else e.target.textContent = d.inlineOrig;
   });
   document.addEventListener('focusout', e => {
     if (!e.target.dataset?.inlineRole) return;
