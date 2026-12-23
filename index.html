@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>MCQ প্রশ্নপত্র জেনারেটর v2 | Re:ABID</title>
+    <title>MCQ প্রশ্ন maker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <style id="dynamicPageStyle">
         @page {
             size: A4 portrait;
@@ -38,7 +40,7 @@
             --ok-soft: rgba(34, 197, 94, 0.14);
             --radius: 6px;
             --radius-lg: 10px;
-            --font-ui: 'Inter', 'Anek Bangla', 'Hind Siliguri', system-ui, sans-serif;
+            --font-ui: 'Anek Bangla', 'Hind Siliguri', 'Inter', system-ui, sans-serif;
             --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.65);
         }
 
@@ -58,7 +60,7 @@
             --accent-ink: #ffffff;
             --accent-soft: rgba(38, 163, 214, 0.16);
             --accent-border: rgba(38, 163, 214, 0.48);
-            --font-ui: 'Nunito', 'Anek Bangla', 'Hind Siliguri', system-ui, sans-serif;
+            --font-ui: 'Anek Bangla', 'Hind Siliguri', 'Inter', system-ui, sans-serif;
         }
 
         [data-theme="light"] {
@@ -1581,7 +1583,7 @@
             border: 1px solid var(--border-color);
             background: var(--bg-input);
             color: var(--text-primary);
-            font-family: 'Cambria Math', 'Noto Sans Bengali', 'Inter', serif;
+            font-family: 'Cambria Math', 'Anek Bangla', 'Hind Siliguri', 'Inter', serif;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -2000,10 +2002,10 @@
             <div class="brand-mark">Q</div>
             <div class="brand-text">
                 <div class="brand-title">
-                    MCQ প্রশ্নপত্র জেনারেটর
+                    MCQ প্রশ্ন maker
                     <span class="brand-badge">Re:ABID</span><span class="v2-badge" title="সংস্করণ ২.০">v2</span>
                 </div>
-                <div class="brand-sub hide-sm"><a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:4px;" title="Facebook: fb.com/abidaljamee">ডেভেলপার <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:-2px;display:inline-block;" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg> আবিদ আল জামী</a></div>
+                <div class="brand-sub dev-credit-bar"><a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:4px;" title="Facebook: fb.com/abidaljamee">ডেভেলপার <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:-2px;display:inline-block;" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg> আবিদ আল জামী</a></div>
             </div>
         </div>
         <div class="top-actions">
@@ -2036,9 +2038,12 @@
             <button type="button" class="btn hide-sm" id="openOmrGraderBtn" title="ছবি থেকে OMR উত্তরপত্র স্ক্যান ও মূল্যায়ন (Beta)">
                 <span class="material-symbols-outlined">document_scanner</span>OMR চেকার
             </button>
-            <button type="button" class="btn btn-primary" id="openDownloadModalBtn">
+            <button type="button" class="btn btn-icon tools-drawer-btn" id="openMobileToolsBtn" title="আরও টুলস (সেভ, লোড, গণিত, চেকার, OMR)" aria-label="টুলস মেনু">
+                <span class="material-symbols-outlined">apps</span>
+            </button>
+            <button type="button" class="btn btn-primary pdf-cta-btn" id="openDownloadModalBtn" title="PDF ডাউনলোড / প্রিন্ট">
                 <span class="material-symbols-outlined">picture_as_pdf</span>
-                PDF ডাউনলোড
+                <span class="pdf-cta-label">PDF ডাউনলোড</span>
             </button>
         </div>
     </header>
@@ -2124,6 +2129,12 @@
                         <div class="chip-group">
                             <button type="button" class="btn btn-sm btn-primary" id="addQuestionBtn">
                                 <span class="material-symbols-outlined" style="font-size:15px;">add</span>নতুন প্রশ্ন
+                            </button>
+                            <button type="button" class="btn btn-sm" id="addMultiQBtn" title="i, ii, iii বিবৃতিসহ বহুপদী সমাপ্তিসূচক MCQ যোগ করুন">
+                                <span class="material-symbols-outlined" style="font-size:15px;">format_list_numbered</span>বহুপদী প্রশ্ন
+                            </button>
+                            <button type="button" class="btn btn-sm" id="addStimulusQBtn" title="একই উদ্দীপকের অধীনে ২টি যুক্ত MCQ প্রশ্ন যোগ করুন">
+                                <span class="material-symbols-outlined" style="font-size:15px;">article</span>উদ্দীপক প্রশ্ন
                             </button>
                             <button type="button" class="btn btn-sm" id="loadSampleBtn">নমুনা ৩০টি প্রশ্ন</button>
                             <button type="button" class="btn btn-sm btn-danger" id="clearAllQBtn">সব ফাঁকা করুন</button>
@@ -2749,6 +2760,13 @@
                     </div>
                 </div>
             </div>
+                    <div class="dev-credit-footer">
+                <a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" class="dev-credit-link" title="Facebook: fb.com/abidaljamee">
+                    <span>ডেভেলপার</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+                    <span>আবিদ আল জামী</span>
+                </a>
+            </div>
         </aside>
 
         <!-- Right Live Preview -->
@@ -2927,6 +2945,7 @@
             <button type="button" class="chip" data-mcat="trig">ত্রিকোণমিতি</button>
             <button type="button" class="chip" data-mcat="ops">চিহ্ন ও সেট</button>
             <button type="button" class="chip" data-mcat="tpl">সূত্র টেমপ্লেট</button>
+            <button type="button" class="chip" data-mcat="latex">LaTeX</button>
         </div>
         <div class="math-pop-grid" id="mathPopGrid"></div>
     </div>
@@ -2991,7 +3010,7 @@
                 <button type="button" class="mini-icon-btn" id="closeShareModalBtn"><span class="material-symbols-outlined">close</span></button>
             </div>
             <div class="modal-body">
-                <div style="font-size:12.5px;color:var(--text-secondary);">বন্ধু বা শিক্ষকদের সাথে এই MCQ প্রশ্নপত্র জেনারেটরটি শেয়ার করুন:</div>
+                <div style="font-size:12.5px;color:var(--text-secondary);">বন্ধু বা শিক্ষকদের সাথে এই MCQ প্রশ্ন maker টি শেয়ার করুন:</div>
                 <div style="display:flex;gap:6px;">
                     <input type="text" id="shareUrlInput" readonly value="">
                     <button type="button" class="btn btn-primary btn-sm" id="copyShareUrlBtn" style="height:32px;flex-shrink:0;">কপি</button>
@@ -3075,7 +3094,7 @@
         <div class="modal-card" style="max-width:560px;">
             <div class="modal-head">
                 <span id="v2NoticeTitle" style="display:inline-flex;align-items:center;gap:6px;">
-                    নতুন আপডেট! MCQ প্রশ্নপত্র জেনারেটর <span class="v2-badge">v2</span>
+                    নতুন আপডেট! MCQ প্রশ্ন maker <span class="v2-badge">v2</span>
                 </span>
                 <button type="button" class="mini-icon-btn" id="closeV2NoticeBtn" title="বন্ধ করুন"><span class="material-symbols-outlined">close</span></button>
             </div>
@@ -3093,7 +3112,7 @@
                 </div>
             </div>
             <div class="modal-foot" style="justify-content:space-between;align-items:center;">
-                <span style="font-size:11px;color:var(--text-muted);">ডেভেলপার: আবিদ আল জামী • fb.com/abidaljamee</span>
+                <a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" class="dev-credit-link" style="font-size:11.5px;"><span>ডেভেলপার</span><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg><span>আবিদ আল জামী</span></a>
                 <button type="button" class="btn btn-primary" id="v2NoticeAckBtn">শুরু করুন (বুঝেছি)</button>
             </div>
         </div>
@@ -3146,6 +3165,70 @@
                 <button type="button" class="btn btn-danger btn-sm" id="peResetPageBtn">রিসেট</button>
                 <button type="button" class="btn" id="peCancelBtn">বাতিল</button>
                 <button type="button" class="btn btn-primary" id="peSaveBtn">সংরক্ষণ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Responsive Tools Menu Modal (Mobile & Tablet) -->
+    <div class="modal-backdrop" id="mobileToolsModal" role="dialog" aria-label="টুলস মেনু">
+        <div class="modal-card tools-modal-card">
+            <div class="modal-head">
+                <span style="display:inline-flex;align-items:center;gap:6px;">
+                    <span class="material-symbols-outlined" style="color:var(--accent);">apps</span>
+                    MCQ প্রশ্ন maker — টুলস
+                </span>
+                <button type="button" class="mini-icon-btn" id="closeMobileToolsBtn" aria-label="বন্ধ করুন">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tools-zoom-bar">
+                    <span style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">প্রিভিউ জুম</span>
+                    <div class="zoom-cluster">
+                        <button type="button" id="mZoomOutBtn" title="জুম কমান"><span class="material-symbols-outlined">remove</span></button>
+                        <span class="zoom-val" id="mZoomReadout">80%</span>
+                        <button type="button" id="mZoomInBtn" title="জুম বাড়ান"><span class="material-symbols-outlined">add</span></button>
+                    </div>
+                </div>
+                <div class="tools-menu-grid">
+                    <button type="button" class="tool-tile" data-proxy-click="saveJsonBtn">
+                        <span class="material-symbols-outlined">save</span>
+                        <strong>সেভ (JSON)</strong>
+                        <small>প্রজেক্ট সংরক্ষণ করুন</small>
+                    </button>
+                    <button type="button" class="tool-tile" data-proxy-click="loadJsonBtn">
+                        <span class="material-symbols-outlined">folder_open</span>
+                        <strong>লোড (JSON)</strong>
+                        <small>প্রজেক্ট খুলুন</small>
+                    </button>
+                    <button type="button" class="tool-tile" data-proxy-click="topMathBtn">
+                        <span class="material-symbols-outlined">functions</span>
+                        <strong>গণিত টুলবার</strong>
+                        <small>∑ √ x² ত্রিকোণমিতি</small>
+                    </button>
+                    <button type="button" class="tool-tile" data-proxy-click="openSmartAuditBtn">
+                        <span class="material-symbols-outlined">fact_check</span>
+                        <strong>স্মার্ট চেকার</strong>
+                        <small>ভুল ও স্ট্রিক যাচাই</small>
+                    </button>
+                    <button type="button" class="tool-tile" data-proxy-click="openOmrGraderBtn">
+                        <span class="material-symbols-outlined">document_scanner</span>
+                        <strong>OMR চেকার</strong>
+                        <small>ছবি থেকে মূল্যায়ন</small>
+                    </button>
+                    <button type="button" class="tool-tile" data-proxy-click="openShareModalBtn">
+                        <span class="material-symbols-outlined">share</span>
+                        <strong>শেয়ার করুন</strong>
+                        <small>লিংক পাঠান</small>
+                    </button>
+                </div>
+                <div class="dev-credit-footer">
+                <a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" class="dev-credit-link" title="Facebook: fb.com/abidaljamee">
+                    <span>ডেভেলপার</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+                    <span>আবিদ আল জামী</span>
+                </a>
+            </div>
             </div>
         </div>
     </div>
@@ -3340,16 +3423,69 @@
             return esc(str).replace(/\n/g, '<br>');
         }
 
+        const ROMAN_NUMS = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'];
+        function renderLatexSnippet(tex, displayMode) {
+            const clean = String(tex || '').trim();
+            if (!clean) return '';
+            if (window.katex && typeof window.katex.renderToString === 'function') {
+                try {
+                    return window.katex.renderToString(clean, {
+                        displayMode: Boolean(displayMode),
+                        throwOnError: false,
+                        strict: false,
+                        trust: false
+                    });
+                } catch (e) {}
+            }
+            // Offline/fallback formatter
+            let fb = esc(clean);
+            fb = fb.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="m-frac"><span class="m-num">$1</span><span class="m-den">$2</span></span>');
+            fb = fb.replace(/\\sqrt\{([^{}]+)\}/g, '<span class="m-sqrt"><span class="m-sqrt-rad">√</span><span class="m-sqrt-body">$1</span></span>');
+            fb = fb.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>').replace(/\^([A-Za-z0-9]+)/g, '<sup>$1</sup>');
+            fb = fb.replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>').replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>');
+            return displayMode ? `<div style="text-align:center;margin:2px 0;">${fb}</div>` : fb;
+        }
+
         function formatMathText(raw) {
-            let s = esc(raw || '');
-            s = s.replace(/\$([^$]{2,120})\$/g, '$1');
+            const src = String(raw || '');
+            const tokens = [];
+            const stash = (html) => {
+                const key = `@@MATH_${tokens.length}@@`;
+                tokens.push(html);
+                return key;
+            };
+            // Block LaTeX $$...$$
+            let out = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => stash(renderLatexSnippet(tex, true)));
+            // Inline LaTeX $...$
+            out = out.replace(/\$([^$\n]{1,220}?)\$/g, (_, tex) => stash(renderLatexSnippet(tex, false)));
+            // \(...\) and \[...\]
+            out = out.replace(/\\\[([\s\S]+?)\\\]/g, (_, tex) => stash(renderLatexSnippet(tex, true)));
+            out = out.replace(/\\\((.+?)\\\)/g, (_, tex) => stash(renderLatexSnippet(tex, false)));
+
+            let s = esc(out);
             s = s.replace(/\[\[frac:([^|\]]+)\|([^\]]+)\]\]/g, '<span class="m-frac"><span class="m-num">$1</span><span class="m-den">$2</span></span>');
             s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="m-frac"><span class="m-num">$1</span><span class="m-den">$2</span></span>');
             s = s.replace(/\[\[sqrt:([^\]]+)\]\]/g, '<span class="m-sqrt"><span class="m-sqrt-rad">√</span><span class="m-sqrt-body">$1</span></span>');
             s = s.replace(/\\sqrt\{([^{}]+)\}/g, '<span class="m-sqrt"><span class="m-sqrt-rad">√</span><span class="m-sqrt-body">$1</span></span>');
             s = s.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>');
             s = s.replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>');
-            return s.replace(/\n/g, '<br>');
+            s = s.replace(/\n/g, '<br>');
+            s = s.replace(/@@MATH_(\d+)@@/g, (_, idx) => tokens[Number(idx)] ?? '');
+            return s;
+        }
+
+        function formatRangeInstruction(nums) {
+            const formatted = nums.map(n => formatQNum(n));
+            if (state.qNumStyle === 'en') {
+                const label = formatted.length === 1 ? formatted[0]
+                    : formatted.length === 2 ? `${formatted[0]} & ${formatted[1]}`
+                    : `${formatted[0]}–${formatted[formatted.length - 1]}`;
+                return `Read the passage below and answer question${formatted.length > 1 ? 's' : ''} ${label}:`;
+            }
+            const label = formatted.length === 1 ? formatted[0]
+                : formatted.length === 2 ? `${formatted[0]} ও ${formatted[1]}`
+                : `${formatted[0]}–${formatted[formatted.length - 1]}`;
+            return `নিচের উদ্দীপকটি পড় এবং ${label} নং প্রশ্নের উত্তর দাও:`;
         }
 
         function shuffleQuestionsWithGroups(baseQs, rng) {
@@ -3653,6 +3789,9 @@
                         imageWidthMm: q.imageWidthMm || 52,
                         groupId: q.groupId || '',
                         stemText: q.stemText || '',
+                        qType: q.qType || '',
+                        statements: Array.isArray(q.statements) ? [...q.statements] : [],
+                        multiPrompt: q.multiPrompt !== undefined ? q.multiPrompt : 'নিচের কোনটি সঠিক?',
                         topic: q.topic || '',
                         difficulty: q.difficulty || '',
                         marks: q.marks !== undefined && q.marks !== '' ? Number(q.marks) : (Number(state.marksPerQ) || 1)
@@ -3791,7 +3930,10 @@
                 const lineMm = st.qFontSize * 0.3527 * st.lineHeight;
                 const optLineMm = st.optFontSize * 0.3527 * st.lineHeight;
                 const figMm = item.imageDataUrl ? Math.min(48, (item.imageWidthMm || 52) * 0.56 + 4) : 0;
-                const estMm = (qLines * lineMm) + figMm + (optRows * optLineMm) + (st.qGap * 0.28) + 2.8;
+                const stmtCount = Array.isArray(item.statements) ? item.statements.filter(x => (x || '').trim()).length : 0;
+                const stmtMm = stmtCount ? (stmtCount * lineMm) + lineMm + 2.5 : 0;
+                const stemMm = item.stemText ? Math.max(10, Math.ceil(item.stemText.length / (cols === 1 ? 75 : 38)) * lineMm + 6) : 0;
+                const estMm = stemMm + (qLines * lineMm) + stmtMm + figMm + (optRows * optLineMm) + (st.qGap * 0.28) + 2.8;
 
                 if (curPage.length > 0 && (item.pageBreakBefore || used + estMm > cap)) {
                     pages.push(curPage);
@@ -3873,6 +4015,20 @@
             const hideRunningHdr = pOvr.hideHeader === true;
             const pgScale = pOvr.fontScale || 1;
             const qSep = h.qNumSep || '।';
+            // Map groupId -> question numbers in this shuffled set, and shared stem text
+            const groupNumsMap = new Map();
+            const groupStemMap = new Map();
+            (setObj.items || []).forEach(it => {
+                const gid = (it.groupId || '').trim();
+                if (!gid) return;
+                if (!groupNumsMap.has(gid)) groupNumsMap.set(gid, []);
+                groupNumsMap.get(gid).push(it.num);
+                if (!groupStemMap.has(gid) && (it.stemText || '').trim()) {
+                    groupStemMap.set(gid, it.stemText.trim());
+                }
+            });
+            const renderedGroupsOnPage = new Set();
+
             const questionsHTML = pageItems.map(item => {
                 const effLayout = (item.optLayout && item.optLayout !== 'auto') ? item.optLayout : st.optLayout;
                 const diffMap = { easy: 'সহজ', med: 'মধ্যম', hard: 'কঠিন' };
@@ -3883,7 +4039,25 @@
                     if (item.marks && item.marks !== 1) metaBits.push(toBnDigits(item.marks) + ' নম্বর');
                 }
                 const metaHTML = metaBits.length ? `<span class="mcq-meta-badge">${metaBits.join(' • ')}</span>` : '';
-                const stemHTML = item.stemText ? `<div class="mcq-stem-box" style="border-left-color:${st.accentPrintColor};">${formatMathText(item.stemText)}</div>` : '';
+                const gid = (item.groupId || '').trim();
+                let stemHTML = '';
+                if (gid && groupStemMap.has(gid) && !renderedGroupsOnPage.has(gid)) {
+                    renderedGroupsOnPage.add(gid);
+                    const gNums = groupNumsMap.get(gid) || [item.num];
+                    stemHTML = `<div class="mcq-stem-box" style="border-left-color:${st.accentPrintColor};">
+                        <div class="mcq-stem-instruction">${esc(formatRangeInstruction(gNums))}</div>
+                        <div>${formatMathText(groupStemMap.get(gid))}</div>
+                    </div>`;
+                } else if (!gid && (item.stemText || '').trim()) {
+                    stemHTML = `<div class="mcq-stem-box" style="border-left-color:${st.accentPrintColor};">${formatMathText(item.stemText)}</div>`;
+                }
+                const validStmts = Array.isArray(item.statements) ? item.statements.filter(x => (x || '').trim()) : [];
+                const stmtsHTML = validStmts.length ? `
+                    <div class="mcq-statements" style="font-family:'${esc(st.qFont || st.bodyFont)}','Tiro Bangla','Anek Bangla',serif;font-size:${Math.max(7.5, st.qFontSize - 0.3)}pt;line-height:${st.lineHeight};color:${st.qTextColor};">
+                        ${validStmts.map((stxt, si) => `<div class="mcq-stmt-row"><span class="mcq-stmt-lbl">${ROMAN_NUMS[si] || (si + 1)}.</span><span>${formatMathText(stxt)}</span></div>`).join('')}
+                    </div>
+                    ${item.multiPrompt ? `<div class="mcq-multi-prompt" style="font-family:'${esc(st.qFont || st.bodyFont)}','Tiro Bangla','Anek Bangla',serif;font-size:${st.qFontSize}pt;color:${st.qTextColor};">${formatMathText(item.multiPrompt)}</div>` : ''}
+                ` : '';
                 const editableAttr = (typeof pvState !== 'undefined' && pvState.inlineEdit) ? 'contenteditable="true" spellcheck="false"' : '';
                 return `
                 ${stemHTML}
@@ -3892,6 +4066,7 @@
                         <span class="mcq-q-num${st.qNumBadge === 'box' ? ' badge-box' : (st.qNumBadge === 'circle' ? ' badge-circle' : '')}" style="color:${st.qNumPrintColor || st.qTextColor};">${formatQNum(item.num)}${st.qNumBadge === 'plain' || !st.qNumBadge ? esc(qSep) : ''}</span>
                         <span ${editableAttr} data-inline-role="q" data-inline-qid="${esc(item.id || '')}">${formatMathText(item.text || 'প্রশ্ন লিখুন...')}</span>${metaHTML}
                     </div>
+                    ${stmtsHTML}
                     ${item.imageDataUrl ? `<div class="mcq-q-fig"><img src="${item.imageDataUrl}" style="width:${item.imageWidthMm || 52}mm;" alt="চিত্র"></div>` : ''}
                     <div class="mcq-options layout-${effLayout}" style="font-family:'${esc(st.optFont || st.bodyFont)}','Tiro Bangla','Anek Bangla',serif;font-size:${st.optFontSize}pt;line-height:${st.lineHeight};margin-top:${st.optTopGap ?? 4}px;gap:${st.optRowGap ?? 2}px 4mm;padding-left:${st.optIndent ?? 4.5}mm;color:${st.optPrintColor || '#1e293b'};font-weight:${st.optBold ? 600 : 400};text-align:${st.optAlign || 'left'};">
                         ${item.options.map((opt, oi) => `
@@ -4343,7 +4518,38 @@
                             </select>
                             <input type="number" step="0.25" min="0.25" data-field="marks" value="${q.marks !== undefined && q.marks !== '' ? esc(q.marks) : ''}" placeholder="মান" title="প্রশ্নের নম্বর">
                         </div>
-                        ${q.groupId ? `<input type="text" data-field="stemText" value="${esc(q.stemText || '')}" placeholder="উদ্দীপক লিখুন (ঐচ্ছিক — এই প্রশ্নের উপরে বক্স আকারে দেখাবে)" style="height:26px;font-size:11px;margin-top:3px;">` : ''}
+                        <div class="q-type-row">
+                            <button type="button" class="chip ${(!Array.isArray(q.statements) || !q.statements.length) && !q.groupId ? 'active' : ''}" data-act="qtype-simple" style="padding:3px 8px;font-size:10.5px;">সাধারণ</button>
+                            <button type="button" class="chip ${(Array.isArray(q.statements) && q.statements.length) ? 'active' : ''}" data-act="qtype-multi" style="padding:3px 8px;font-size:10.5px;">বহুপদী (i,ii,iii)</button>
+                            <button type="button" class="chip ${q.groupId ? 'active' : ''}" data-act="qtype-stim" style="padding:3px 8px;font-size:10.5px;">উদ্দীপক${q.groupId ? ' (' + esc(q.groupId) + ')' : ''}</button>
+                            <span style="font-size:10px;color:var(--text-muted);margin-left:auto;">LaTeX: <code>$x^2$</code></span>
+                        </div>
+                        ${q.groupId ? `
+                        <div class="q-stim-editor">
+                            <div class="q-stim-head">
+                                <span>উদ্দীপক গ্রুপ: ${esc(q.groupId)} (একই গ্রুপের প্রশ্নগুলো একসাথে থাকবে)</span>
+                                <button type="button" class="btn btn-sm" data-act="add-child-stim" style="height:24px;padding:0 7px;font-size:10.5px;">+ আরেকটি প্রশ্ন</button>
+                            </div>
+                            <textarea data-field="stemText" rows="2" placeholder="উদ্দীপক / অনুচ্ছেদ লিখুন (একই গ্রুপের প্রথম প্রশ্নে লিখলেই যথেষ্ট; LaTeX: $...$ সাপোর্টেড)">${esc(q.stemText || '')}</textarea>
+                        </div>` : ''}
+                        ${(Array.isArray(q.statements) && q.statements.length) ? `
+                        <div class="q-multi-editor">
+                            <div class="q-multi-head">
+                                <span>বহুপদী বিবৃতিসমূহ (i, ii, iii...)</span>
+                                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                                    <button type="button" class="btn btn-sm" data-act="multi-preset-opts" style="height:24px;padding:0 7px;font-size:10.5px;" title="স্বয়ংক্রিয়ভাবে i ও ii, i ও iii, ii ও iii, i, ii ও iii অপশন বসান">রেডি অপশন</button>
+                                    <button type="button" class="btn btn-sm" data-act="add-stmt" style="height:24px;padding:0 7px;font-size:10.5px;">+ বিবৃতি</button>
+                                </div>
+                            </div>
+                            ${q.statements.map((stxt, si) => `
+                                <div class="q-stmt-edit-row">
+                                    <span class="q-stmt-tag">${ROMAN_NUMS[si] || (si + 1)}.</span>
+                                    <input type="text" data-field="stmt" data-si="${si}" value="${esc(stxt)}" placeholder="বিবৃতি ${ROMAN_NUMS[si] || (si + 1)} লিখুন...">
+                                    ${q.statements.length > 2 ? `<button type="button" class="mini-icon-btn del" data-act="rm-stmt" data-si="${si}" title="বিবৃতি মুছুন"><span class="material-symbols-outlined">close</span></button>` : ''}
+                                </div>
+                            `).join('')}
+                            <input type="text" data-field="multiPrompt" value="${esc(q.multiPrompt !== undefined ? q.multiPrompt : 'নিচের কোনটি সঠিক?')}" placeholder="প্রশ্ন বাক্য (যেমন: নিচের কোনটি সঠিক?)" style="height:28px;font-size:11.5px;">
+                        </div>` : ''}
                         ${q.imageDataUrl ? `
                         <div class="q-fig-preview">
                             <img src="${q.imageDataUrl}" alt="figure">
@@ -4773,6 +4979,11 @@
                 else if (field === 'dist') q.distractors[Number(e.target.dataset.di)] = e.target.value;
                 else if (field === 'optLayout') q.optLayout = e.target.value;
                 else if (field === 'align') q.align = e.target.value;
+                else if (field === 'stmt') {
+                    if (!Array.isArray(q.statements)) q.statements = [];
+                    q.statements[Number(e.target.dataset.si)] = e.target.value;
+                }
+                else if (field === 'multiPrompt') q.multiPrompt = e.target.value;
                 else if (field === 'imageWidthMm') {
                     q.imageWidthMm = Number(e.target.value);
                     const lbl = e.target.parentElement?.querySelector('strong');
@@ -4821,6 +5032,60 @@
                 } else if (act === 'add-opt') {
                     state.questions[idx].distractors.push('');
                     renderAll();
+                } else if (act === 'qtype-simple') {
+                    state.questions[idx].statements = [];
+                    state.questions[idx].groupId = '';
+                    state.questions[idx].stemText = '';
+                    renderAll();
+                } else if (act === 'qtype-multi') {
+                    const qObj = state.questions[idx];
+                    if (!Array.isArray(qObj.statements) || !qObj.statements.length) {
+                        qObj.statements = ['', '', ''];
+                    }
+                    if (qObj.multiPrompt === undefined) qObj.multiPrompt = 'নিচের কোনটি সঠিক?';
+                    renderAll();
+                } else if (act === 'qtype-stim') {
+                    const qObj = state.questions[idx];
+                    if (!qObj.groupId) {
+                        let maxG = 0;
+                        state.questions.forEach(item => {
+                            const m = String(item.groupId || '').match(/^G(\d+)$/i);
+                            if (m) maxG = Math.max(maxG, Number(m[1]));
+                        });
+                        qObj.groupId = 'G' + (maxG + 1);
+                    }
+                    renderAll();
+                } else if (act === 'add-stmt') {
+                    const qObj = state.questions[idx];
+                    if (!Array.isArray(qObj.statements)) qObj.statements = [];
+                    if (qObj.statements.length >= 6) return toast('সর্বোচ্চ ৬টি বিবৃতি দেওয়া যাবে');
+                    qObj.statements.push('');
+                    renderAll();
+                } else if (act === 'rm-stmt') {
+                    state.questions[idx].statements.splice(Number(btn.dataset.si), 1);
+                    renderAll();
+                } else if (act === 'multi-preset-opts') {
+                    const qObj = state.questions[idx];
+                    qObj.correct = 'i, ii ও iii';
+                    qObj.distractors = ['i ও ii', 'i ও iii', 'ii ও iii'];
+                    renderAll();
+                    toast('বহুপদী রেডি অপশন বসানো হয়েছে (সঠিক উত্তর পরিবর্তন করে নিন)');
+                } else if (act === 'add-child-stim') {
+                    const parent = state.questions[idx];
+                    const distCount = Math.max(1, (state.defaultOptions || 4) - 1);
+                    const child = {
+                        id: uid(),
+                        text: '',
+                        correct: '',
+                        distractors: Array(distCount).fill(''),
+                        groupId: parent.groupId || 'G1',
+                        stemText: ''
+                    };
+                    state.questions.splice(idx + 1, 0, child);
+                    state.totalQuestions = Math.max(state.totalQuestions, state.questions.length);
+                    document.getElementById('totalQCount').value = state.totalQuestions;
+                    renderAll();
+                    toast(`উদ্দীপক গ্রুপ ${child.groupId}-এ নতুন প্রশ্ন যোগ হয়েছে`);
                 } else if (act === 'rm-opt') {
                     state.questions[idx].distractors.splice(Number(btn.dataset.di), 1);
                     renderAll();
@@ -5239,7 +5504,8 @@
             power: ['²', '³', '⁴', 'ⁿ', 'ˣ', '⁻¹', '⁻²', '√', '∛', '∜', '√()', '|x|', '½', '⅓', '¼', '⅔', '¾', 'x₁', 'x₂', 'y₁', 'y₂', 'ⁿCᵣ', 'ⁿPᵣ', 'a/b'],
             trig: ['sin θ', 'cos θ', 'tan θ', 'cot θ', 'sec θ', 'cosec θ', 'sin²θ', 'cos²θ', 'tan⁻¹', 'θ', 'α', 'β', 'γ', 'φ', 'π', '°', '∠', '△', '⊥', '∥', '≅', '∼', '∠ABC', '△ABC'],
             ops: ['+', '−', '×', '÷', '±', '∓', '=', '≠', '≈', '≡', '<', '>', '≤', '≥', '∝', '∞', '∴', '∵', '⇒', '⇔', '→', '∈', '∉', '⊂', '⊆', '∪', '∩', '∅', '∑', '∫', 'Δ', 'λ', 'μ', 'σ', 'ω', 'Ω'],
-            tpl: ['(a+b)²', '(a−b)²', 'a²−b²', '(a+b)³', 'sin²θ + cos²θ = 1', 'x = (-b ± √(b²-4ac))/2a', 'log₁₀(x)', 'ln(x)', 'lim(x→0)', 'πr²', '2πr', '½×ভুমি×উচ্চতা']
+            tpl: ['(a+b)²', '(a−b)²', 'a²−b²', '(a+b)³', 'sin²θ + cos²θ = 1', 'x = (-b ± √(b²-4ac))/2a', 'log₁₀(x)', 'ln(x)', 'lim(x→0)', 'πr²', '2πr', '½×ভুমি×উচ্চতা'],
+            latex: ['$x^2$', '$x_1$', '$\\frac{a}{b}$', '$\\sqrt{x}$', '$\\sqrt[3]{x}$', '$\\pm$', '$\\neq$', '$\\leq$', '$\\geq$', '$\\infty$', '$\\sin\\theta$', '$\\cos\\theta$', '$\\tan\\theta$', '$\\pi$', '$\\alpha$', '$\\beta$', '$\\theta$', '$\\Delta$', '$\\vec{a}$', '$\\sum_{i=1}^{n} i$', '$\\int_{a}^{b} f(x)\\,dx$', '$\\lim_{x\\to 0}$', '$$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$$', '$H_2SO_4$']
         };
 
         document.addEventListener('focusin', e => {
@@ -5521,12 +5787,12 @@
             document.getElementById('nativeShareBtn').addEventListener('click', () => {
                 const url = getShareUrl();
                 if (navigator.share) {
-                    navigator.share({ title: 'MCQ প্রশ্নপত্র জেনারেটর | Re:ABID', text: 'মাল্টি-সেট MCQ প্রশ্নপত্র ও উত্তরপত্র তৈরি করুন সহজেই!', url }).catch(() => {});
+                    navigator.share({ title: 'MCQ প্রশ্ন maker', text: 'মাল্টি-সেট MCQ প্রশ্নপত্র ও উত্তরপত্র তৈরি করুন সহজেই!', url }).catch(() => {});
                 } else {
                     toast('এই ব্রাউজারে সরাসরি শেয়ার চালু নেই — লিংক কপি করুন');
                 }
             });
-            const shareText = encodeURIComponent('MCQ প্রশ্নপত্র জেনারেটর | Re:ABID — সহজেই মাল্টি-সেট প্রশ্ন ও উত্তরপত্র তৈরি করুন!');
+            const shareText = encodeURIComponent('MCQ প্রশ্ন maker — সহজেই মাল্টি-সেট প্রশ্ন ও উত্তরপত্র তৈরি করুন!');
             document.getElementById('shareFbBtn').addEventListener('click', () => {
                 window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getShareUrl())}`, '_blank', 'noopener');
             });
@@ -5662,7 +5928,7 @@
                     </div>
                     <div class="omr-inst-note">
                         <span>সতর্কতা: OMR শিট ভাঁজ করবেন না এবং প্রতিটি প্রশ্নে একটির বেশি বৃত্ত ভরাট করবেন না।</span>
-                        <span>ডেভেলপার: আবিদ আল জামী</span>
+                        <a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:3px;">ডেভেলপার <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg> আবিদ আল জামী</a>
                     </div>
                 </div>
             `;
@@ -5821,6 +6087,9 @@
                 items: cur.items.map(it => ({
                     q: it.text,
                     stem: it.stemText || '',
+                    groupId: it.groupId || '',
+                    statements: Array.isArray(it.statements) ? it.statements.filter(x => (x || '').trim()) : [],
+                    multiPrompt: it.multiPrompt || '',
                     img: it.imageDataUrl || '',
                     marks: Number(it.marks) || (Number(state.marksPerQ) || 1),
                     opts: it.options.map(o => o.text),
@@ -5828,7 +6097,7 @@
                 }))
             };
             const safeJson = JSON.stringify(quizData).replace(/</g, '\\u003c');
-            const html = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(quizData.title)}</title>
+            const html = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(quizData.title)}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Anek Bangla','Hind Siliguri',system-ui,sans-serif}
 body{background:#0b1220;color:#e2e8f0;min-height:100vh;padding:18px;display:flex;justify-content:center}
@@ -5855,18 +6124,27 @@ body{background:#0b1220;color:#e2e8f0;min-height:100vh;padding:18px;display:flex
 <div class="hdr"><div><div style="font-weight:800;font-size:17px" id="qTitle"></div><div style="font-size:12px;color:#94a3b8" id="qSub"></div></div><div class="timer" id="qTimer">--:--</div></div>
 <div id="resBox"></div><div id="qList"></div>
 <div style="display:flex;gap:10px;justify-content:center;margin:16px 0"><button class="btn" id="submitBtn">ফলাফল দেখুন</button><button class="btn btn-sec" id="resetBtn" style="display:none">আবার পরীক্ষা দিন</button></div>
-<div class="foot">তৈরি হয়েছে MCQ প্রশ্নপত্র জেনারেটর দিয়ে • ডেভেলপার: আবিদ আল জামী</div>
+<div class="foot">তৈরি হয়েছে MCQ প্রশ্ন maker দিয়ে • <a href="https://www.fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" style="color:#84cc16;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:4px;">ডেভেলপার <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:-2px;"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg> আবিদ আল জামী</a></div>
 </div><script>
 const D=${safeJson};
 let sel={},done=false,left=D.minutes*60,tmr=null;
 document.getElementById('qTitle').textContent=D.title;
 document.getElementById('qSub').textContent=(D.inst?D.inst+' • ':'')+'সেট: '+D.setLabel+' • মোট প্রশ্ন: '+D.items.length+(D.negativeMark>0?' • নেগেটিভ: -'+D.negativeMark:'');
+const RM=['i','ii','iii','iv','v','vi'];
+function fmtTex(t){
+  var str=String(t||'');
+  if(!window.katex)return str;
+  str=str.replace(/\$\$([\s\S]+?)\$\$/g,function(_,x){try{return katex.renderToString(x,{displayMode:true,throwOnError:false});}catch(e){return x;}});
+  str=str.replace(/\$([^$\n]{1,220}?)\$/g,function(_,x){try{return katex.renderToString(x,{displayMode:false,throwOnError:false});}catch(e){return x;}});
+  return str;
+}
 function render(){
   document.getElementById('qList').innerHTML=D.items.map((it,i)=>{
-    return '<div class="card">'+(it.stem?'<div class="stem">'+it.stem+'</div>':'')+'<div class="qtxt">'+(i+1)+'. '+it.q+'</div>'+(it.img?'<img class="qimg" src="'+it.img+'">':'')+'<div class="opts">'+it.opts.map((o,oi)=>{
+    var stmts=(it.statements&&it.statements.length)?'<div style="margin:6px 0 8px 14px;line-height:1.6;">'+it.statements.map(function(s,si){return '<div><b>'+RM[si]+'.</b> '+fmtTex(s)+'</div>';}).join('')+(it.multiPrompt?'<div style="margin-top:4px;font-weight:700;font-style:italic;">'+fmtTex(it.multiPrompt)+'</div>':'')+'</div>':'';
+    return '<div class="card">'+(it.stem?'<div class="stem">'+fmtTex(it.stem)+'</div>':'')+'<div class="qtxt">'+(i+1)+'. '+fmtTex(it.q)+'</div>'+stmts+(it.img?'<img class="qimg" src="'+it.img+'">':'')+'<div class="opts">'+it.opts.map((o,oi)=>{
       let cls='opt';if(!done&&sel[i]===oi)cls+=' sel';
       if(done){if(oi===it.ans)cls+=' ok';else if(sel[i]===oi&&oi!==it.ans)cls+=' bad';}
-      return '<button type="button" class="'+cls+'" onclick="pick('+i+','+oi+')">'+['ক','খ','গ','ঘ','ঙ','চ'][oi]+') '+o+'</button>';
+      return '<button type="button" class="'+cls+'" onclick="pick('+i+','+oi+')">'+['ক','খ','গ','ঘ','ঙ','চ'][oi]+') '+fmtTex(o)+'</button>';
     }).join('')+'</div></div>';
   }).join('');
 }
@@ -6178,6 +6456,55 @@ render();tick();tmr=setInterval(tick,1000);
             }
         }
 
+        document.getElementById('addMultiQBtn')?.addEventListener('click', () => {
+            state.questions.push({
+                id: uid(),
+                text: 'নিচের তথ্যের ভিত্তিতে উত্তর দাও:',
+                statements: ['বিবৃতি ১ লিখুন', 'বিবৃতি ২ লিখুন', 'বিবৃতি ৩ লিখুন'],
+                multiPrompt: 'নিচের কোনটি সঠিক?',
+                correct: 'i, ii ও iii',
+                distractors: ['i ও ii', 'i ও iii', 'ii ও iii']
+            });
+            state.totalQuestions = Math.max(state.totalQuestions, state.questions.length);
+            document.getElementById('totalQCount').value = state.totalQuestions;
+            renderAll();
+            saveState();
+            toast('নতুন বহুপদী সমাপ্তিসূচক প্রশ্ন যোগ হয়েছে');
+        });
+
+        document.getElementById('addStimulusQBtn')?.addEventListener('click', () => {
+            let maxG = 0;
+            state.questions.forEach(item => {
+                const m = String(item.groupId || '').match(/^G(\d+)$/i);
+                if (m) maxG = Math.max(maxG, Number(m[1]));
+            });
+            const gid = 'G' + (maxG + 1);
+            const distCount = Math.max(1, (state.defaultOptions || 4) - 1);
+            state.questions.push(
+                {
+                    id: uid(),
+                    groupId: gid,
+                    stemText: 'এখানে উদ্দীপক বা অনুচ্ছেদটি লিখুন... (LaTeX: $a^2+b^2=c^2$)',
+                    text: 'উদ্দীপকের প্রথম প্রশ্ন লিখুন...',
+                    correct: '',
+                    distractors: Array(distCount).fill('')
+                },
+                {
+                    id: uid(),
+                    groupId: gid,
+                    stemText: '',
+                    text: 'উদ্দীপকের দ্বিতীয় প্রশ্ন লিখুন...',
+                    correct: '',
+                    distractors: Array(distCount).fill('')
+                }
+            );
+            state.totalQuestions = Math.max(state.totalQuestions, state.questions.length);
+            document.getElementById('totalQCount').value = state.totalQuestions;
+            renderAll();
+            saveState();
+            toast(`নতুন উদ্দীপক গ্রুপ ${gid} (২টি যুক্ত প্রশ্নসহ) যোগ হয়েছে`);
+        });
+
         initShareAndPageEdit();
 
         /* =========================================================
@@ -6237,24 +6564,638 @@ render();tick();tmr=setInterval(tick,1000);
         renderAll();
     </script>
 
-<!-- MCQ v2 bugfix patch: paste just above the LAST </body> in your file -->
-<style>
-:root { --border: var(--border-color); --bg-panel-2: var(--bg-surface-2); }
+<!-- MCQ প্রশ্ন maker — Responsive & UI Experience Upgrade -->
+<style id="ui-responsive-upgrade">
+:root {
+  --border: var(--border-color);
+  --bg-panel-2: var(--bg-surface-2);
+  --radius-md: 10px;
+  --radius-xl: 16px;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --topbar-h: 60px;
+  --mobile-nav-h: 58px;
+}
+
 #previewZoomInner .bookfold-sheet { zoom: var(--pz, 1); }
 [contenteditable="true"]:focus { white-space: pre-wrap; }
+
+/* Focus accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth layout frame */
 @media screen {
-  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  html, body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    font-feature-settings: "kern" 1;
+    text-rendering: optimizeLegibility;
+  }
   .top-bar, .mobile-switch { flex-shrink: 0; }
-  .workspace { flex: 1; min-height: 0; height: auto; grid-template-rows: minmax(0, 1fr); }
-  .preview-stage, .preview-zoom-inner { align-items: safe center; }
-  .top-actions { min-width: 0; }
+
+  /* Polished Top Bar */
+  .top-bar {
+    height: var(--topbar-h);
+    padding: 0 16px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+    gap: 12px;
+  }
+  .brand {
+    gap: 10px;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 17px;
+    box-shadow: 0 4px 12px var(--accent-soft);
+    transition: transform 0.2s var(--ease-ui);
+  }
+  .brand-mark:hover { transform: scale(1.05) rotate(-3deg); }
+  .brand-title {
+    font-size: 15.5px;
+    letter-spacing: -0.01em;
+    gap: 6px;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  .btn {
+    height: 36px;
+    border-radius: 8px;
+    transition: transform 0.14s var(--ease-ui), background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    box-shadow: 0 4px 14px var(--accent-soft);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 6px 18px var(--accent-border);
+  }
+  .btn-icon { width: 36px; }
+  .tools-drawer-btn { display: none; }
+
+  /* Fluid Workspace Grid */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    display: grid;
+    grid-template-columns: clamp(325px, 34vw, 440px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  /* Sidebar & Tabs Polish */
+  .sidebar {
+    box-shadow: 2px 0 18px rgba(0, 0, 0, 0.08);
+    z-index: 5;
+  }
+  .tabs-bar {
+    padding: 5px 6px 0;
+    gap: 3px;
+    background: var(--bg-surface-2);
+  }
+  .tab-btn {
+    padding: 9px 4px 8px;
+    border-radius: 8px 8px 0 0;
+    font-size: 11px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.16s var(--ease-ui);
+  }
+  .tab-btn .material-symbols-outlined {
+    font-size: 19px;
+    transition: transform 0.16s var(--ease-ui);
+  }
+  .tab-btn.active {
+    background: var(--bg-surface);
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+  }
+  .tab-btn.active .material-symbols-outlined {
+    transform: translateY(-1px);
+  }
+  .sidebar-body {
+    padding: 14px 12px 24px;
+    gap: 13px;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+  }
+
+  /* Cards & Question Editor Experience */
+  .card, .q-card {
+    border-radius: var(--radius-md);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card { padding: 13px; }
+  .q-card { padding: 12px; gap: 9px; }
+  .q-card:hover { border-color: var(--border-strong); }
+  .q-card:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .q-card-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .q-card-actions {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .q-num-badge {
+    border-radius: 6px;
+    padding: 3px 9px;
+  }
+  .q-correct-box {
+    border-radius: 8px;
+    padding: 8px 9px;
+  }
+  .stats-strip { gap: 8px; }
+  .stat-pill {
+    border-radius: 8px;
+    padding: 8px 6px;
+    transition: transform 0.15s var(--ease-ui);
+  }
+  .stat-pill:hover { transform: translateY(-1px); }
+
+  /* Preview Stage & Toolbar Polish */
+  .preview-toolbar {
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    background: var(--bg-surface);
+  }
+  .preview-toolbar::-webkit-scrollbar { display: none; }
+  .preview-tool-group {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .preview-stage, .preview-zoom-inner {
+    align-items: safe center;
+  }
+  .preview-stage {
+    padding: 22px 20px 56px;
+    overscroll-behavior: contain;
+  }
+  .page-mgr-strip {
+    scrollbar-width: thin;
+    padding: 7px 14px;
+    gap: 6px;
+  }
+  .pm-pill {
+    border-radius: 999px;
+    padding: 4px 11px;
+    transition: all 0.15s ease;
+  }
+  .pm-pill:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Smooth Modal Animations */
+  .modal-backdrop {
+    animation: modalFadeIn 0.18s ease;
+  }
+  .modal-card {
+    border-radius: 14px;
+    animation: modalPopIn 0.2s var(--ease-ui);
+  }
+  @keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modalPopIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes sheetSlideUp {
+    from { opacity: 0.7; transform: translateY(100%); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Tools Menu Modal Styles */
+  .tools-modal-card { max-width: 440px; }
+  .tools-zoom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-color);
+  }
+  .tools-menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .tool-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-ui);
+  }
+  .tool-tile .material-symbols-outlined {
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .tool-tile strong {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .tool-tile small {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.25;
+  }
+  .tool-tile:hover,
+  .tool-tile:active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+  }
+
+  /* Toast refinement */
+  .toast {
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 13px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Tablet / Compact Laptop (<= 1180px): Move secondary top-bar actions into Tools drawer */
+@media screen and (max-width: 1180px) {
+  .top-actions .hide-sm { display: none !important; }
+  .tools-drawer-btn { display: inline-flex !important; }
+  }
+
+/* Mobile & Narrow Side Panel (<= 960px) */
+@media screen and (max-width: 960px) {
+  :root { --topbar-h: 56px; }
+  .top-bar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+  .brand-text { display: block !important; min-width: 0; }
+  .brand-title {
+    font-size: 14.5px;
+    line-height: 1.15;
+  }
+  .brand-badge { display: none; }
+  .v2-badge {
+    font-size: 9.5px;
+    padding: 1px 5px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+  .sidebar {
+    border-right: none;
+    box-shadow: none;
+  }
+  .preview-column { display: none; }
+  body[data-mobile-view="preview"] .sidebar { display: none; }
+  body[data-mobile-view="preview"] .preview-column { display: flex; }
+
+  /* Sleek Bottom Navigation Dock */
+  .mobile-switch {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    height: auto;
+    min-height: var(--mobile-nav-h);
+    padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.22);
+    z-index: 30;
+  }
+  .mobile-switch button {
+    border-radius: 10px;
+    min-height: 42px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.16s var(--ease-ui);
+  }
+  .mobile-switch button.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent-border);
+  }
+
+  /* Touch-friendly inputs (prevents iOS auto-zoom) */
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px !important;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .btn { height: 38px; }
+  .btn-icon { width: 38px; }
+  .btn-sm { min-height: 32px; padding: 0 10px; }
+
+  /* Responsive question meta strip */
+  .q-meta-strip {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px;
+  }
+  .q-meta-strip input,
+  .q-meta-strip select {
+    min-height: 34px;
+    height: 34px;
+    font-size: 14px !important;
+  }
+
+  /* Preview stage mobile spacing */
+  .preview-stage {
+    padding: 16px 12px 28px;
+  }
+  .preview-toolbar {
+    padding: 8px 10px;
+  }
+
+  /* Math popover docked above bottom nav */
+  .math-popover {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: calc(var(--mobile-nav-h) + 12px + env(safe-area-inset-bottom, 0px));
+    max-height: 46dvh;
+    border-radius: 12px;
+  }
+
+  .toast {
+    bottom: calc(var(--mobile-nav-h) + 14px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 24px);
+    text-align: center;
+  }
+
+  #smartAuditBody > div:first-child { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* Bottom-sheet Modals on Mobile Phones (<= 640px) */
+@media screen and (max-width: 640px) {
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-card,
+  .tools-modal-card {
+    max-width: 100% !important;
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+    max-height: 90dvh;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    animation: sheetSlideUp 0.22s var(--ease-ui);
+  }
+  .modal-head {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+  .modal-body {
+    padding: 14px 16px;
+  }
+  .modal-foot {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    flex-wrap: wrap;
+  }
+  .download-grid { grid-template-columns: 1fr; }
+  .tab-btn {
+    font-size: 10.5px;
+    padding: 8px 2px 7px;
+  }
+}
+
+/* Compact Phones (<= 420px) */
+@media screen and (max-width: 420px) {
+  .pdf-cta-label { display: none; }
+  .pdf-cta-btn {
+    width: 38px;
+    padding: 0;
+  }
+  .brand-title { font-size: 13.5px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .theme-grid { grid-template-columns: 1fr; }
+  .tpl-grid { grid-template-columns: 1fr; }
+  .tools-menu-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media print {
+  .tools-drawer-btn, #mobileToolsModal { display: none !important; }
+}
+
+/* === LaTeX (KaTeX), বহুপদী সমাপ্তিসূচক ও উদ্দীপক ভিত্তিক MCQ Styles === */
+.katex { font-size: 1.02em; }
+.katex-display { margin: 0.35em 0 !important; overflow-x: auto; overflow-y: hidden; }
+.mcq-statements {
+  margin: 1.2mm 0 1mm 4.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+  font-weight: 500;
+}
+.mcq-stmt-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.6mm;
+}
+.mcq-stmt-lbl {
+  font-weight: 700;
+  min-width: 5.5mm;
+  flex-shrink: 0;
+}
+.mcq-multi-prompt {
+  margin: 1mm 0 0.8mm 4.5mm;
+  font-weight: 700;
+  font-style: italic;
+}
+.mcq-stem-box {
+  margin: 2.5mm 0 2mm;
+  padding: 2.2mm 3mm;
+  border: 0.8pt solid #94a3b8;
+  border-left: 3pt solid #0f172a;
+  background: #f8fafc !important;
+  font-size: 0.93em;
+  line-height: 1.42;
+  border-radius: 1.5mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.mcq-stem-instruction {
+  font-weight: 700;
+  margin-bottom: 1mm;
+  color: #0f172a;
+  font-size: 0.95em;
+}
+.q-type-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.q-multi-editor {
+  background: var(--bg-input);
+  border: 1px dashed var(--accent-border);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.q-multi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.q-stmt-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.q-stmt-tag {
+  min-width: 24px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.q-stim-editor {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.q-stim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+@media print {
+  .katex { font-size: 1em; }
+  .mcq-stem-box { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+
+/* Consistent UI typography across every control & theme */
+html, body,
+button, input, select, textarea, optgroup, option,
+.modal-card, .toast, .math-popover, .mobile-switch,
+.tab-btn, .chip, .btn, .sheet-meta-bar, .pm-pill, .pv-icon-toggle,
+.v2-feat-item, .pf-item, .dl-option-card, .tpl-card, .theme-btn,
+.tool-tile, .stat-pill, .saved-bank-item, .q-num-badge {
+  font-family: var(--font-ui) !important;
+}
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+}
+/* Enforce dev credit visibility & crisp styling on all screens */
+.dev-credit-bar {
+  display: block !important;
+  font-size: 11px;
+  line-height: 1.2;
+  margin-top: 1px;
+}
+.dev-credit-bar a:hover,
+.dev-credit-link:hover {
+  text-decoration: underline !important;
+  opacity: 0.92;
+}
+.dev-credit-footer {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dev-credit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
 }
 @media screen and (max-width: 960px) {
-  .top-actions .btn.hide-sm, .top-actions .zoom-cluster.hide-sm { display: inline-flex !important; flex-shrink: 0; }
-  .brand-text { display: none; }
-  .preview-toolbar { max-height: 30dvh; overflow-y: auto; }
-  input, select, textarea { font-size: 16px !important; }
-  #smartAuditBody > div:first-child { grid-template-columns: 1fr 1fr !important; }
+  .dev-credit-bar {
+    font-size: 10.5px;
+  }
+}
+@media screen and (max-width: 420px) {
+  .dev-credit-bar {
+    font-size: 10px;
+  }
+}
+@media print {
+  .dev-credit-footer { display: none !important; }
 }
 </style>
 <script>
@@ -6272,6 +7213,8 @@ render();tick();tmr=setInterval(tick,1000);
       q.text = str(q.text);
       q.correct = str(q.correct);
       q.distractors = Array.isArray(q.distractors) ? q.distractors.map(str) : [''];
+      if (Array.isArray(q.statements)) q.statements = q.statements.map(str);
+      if (q.multiPrompt !== undefined) q.multiPrompt = str(q.multiPrompt);
       q.imageDataUrl = safeImg(q.imageDataUrl);
       q.imageWidthMm = Number(q.imageWidthMm) || 52;
     });
@@ -6454,6 +7397,45 @@ render();tick();tmr=setInterval(tick,1000);
     if (m?.id === 'confirmModal') $('confirmCancelBtn').click();
     else if (m) m.classList.remove('open');
     else $('mathPopover').classList.remove('open');
+  });
+
+  // Responsive Tools Menu Modal wiring
+  const toolsModal = $('mobileToolsModal');
+  const openTools = () => {
+    const mz = $('mZoomReadout');
+    if (mz) mz.textContent = Math.round(state.zoom * 100) + '%';
+    toolsModal?.classList.add('open');
+  };
+  const closeTools = () => toolsModal?.classList.remove('open');
+  $('openMobileToolsBtn')?.addEventListener('click', openTools);
+  $('closeMobileToolsBtn')?.addEventListener('click', closeTools);
+  toolsModal?.addEventListener('click', e => { if (e.target === toolsModal) closeTools(); });
+  toolsModal?.querySelectorAll('[data-proxy-click]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.proxyClick;
+      closeTools();
+      setTimeout(() => $(targetId)?.click(), 80);
+    });
+  });
+  const syncZoomReadouts = () => {
+    const pct = Math.round(state.zoom * 100) + '%';
+    if ($('zoomReadout')) $('zoomReadout').textContent = pct;
+    if ($('mZoomReadout')) $('mZoomReadout').textContent = pct;
+  };
+  $('mZoomInBtn')?.addEventListener('click', () => {
+    $('zoomInBtn')?.click();
+    setTimeout(syncZoomReadouts, 110);
+  });
+  $('mZoomOutBtn')?.addEventListener('click', () => {
+    $('zoomOutBtn')?.click();
+    setTimeout(syncZoomReadouts, 110);
+  });
+  const _prevRenderPreviewForZoom = renderPreview;
+  renderPreview = () => { _prevRenderPreviewForZoom(); setTimeout(syncZoomReadouts, 110); };
+
+  // Re-render once deferred KaTeX finishes loading so initial LaTeX renders crisply
+  window.addEventListener('load', () => {
+    if (window.katex) setTimeout(renderPreview, 60);
   });
 
   renderAll();
